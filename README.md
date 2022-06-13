@@ -3,9 +3,6 @@
 
 ```mermaid
 graph LR
-  classDef default fill: #fff,stroke: #333,stroke-width: 1px;
-  style Client fill: #fff,stroke: #333,stroke-width: 1px;
-
   サーバ --相手の操作情報--> 通信
   subgraph Client [クライアント]
     subgraph cb [バックエンド]
