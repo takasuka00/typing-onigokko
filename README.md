@@ -66,6 +66,7 @@ sequenceDiagram
     end
     描画&Tel->>Sender: 自分の名前
     Receiver->>描画&Tel: 相手の名前
+    Note over 描画&Tel: ゲームスタート
     描画&Tel->>Sender: 自分の操作情報
     Receiver->>描画&Tel: 相手の操作情報
     Receiver->>描画&Tel: 相手の操作情報
