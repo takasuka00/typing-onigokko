@@ -1,6 +1,6 @@
 # PL2
 2022プロジェクトラーニング G班
-
+## 大まかなクラス図
 ```mermaid
 graph LR
   サーバ --相手の操作情報--> 通信
@@ -14,84 +14,71 @@ graph LR
 
 ```
 
-
-
-
-
-
+## 通信(サーバ)クラス図
+* 通信方式はServer-ClientかP2Pか
+  - 現時点ではどちらにも対応してるクラス図書いたつもり
+* 相手を指定して対戦する機能はいるか 
+  - サーバ実装になる
+  - ルーム機能
+  - アカウント機能
+* P2Pを採用した場合、同一LAN、同一ポートなら2人までしかできない？
 ```mermaid
-stateDiagram-v2
-[*] --> Still
-Still --> [*]
-Still --> Moving
-Moving --> Still
-Moving --> Crash
-Crash --> [*]
+classDiagram
+  class Thread {
+    C#のスレッドライブラリ
+    +void start()
+    -void run() 
+  }
+
+  class Sender {
+    +string myCommand: 自身の操作情報を記録する変数
+    +void send（string s）: 自身の操作情報を送信する。スレッドで使う予定()
+    +void sendName（string name）: 自身の名前を送信する()
+    \@Override -void run() 
+  }
+  class Receiver {
+    +string opponentCommand: 相手の操作情報
+    +void makeHost（） ホストコンピュータとしてサーバを建てる()
+    +Pair interpretMsg（）: プロトコルに基づいて受信メッセージを解釈する()
+    +string receive（）:受信する。スレッドで使う予定()
+    +string getName（）:対戦相手の名前を取得する()
+    \@Override -void run() 
+  }
+  Thread <|-- Sender : extends
+  Thread <|-- Receiver : extends
+
+  class TelCommunication{
+    +Sender sender
+    +Receiver receive
+    +TelCommunication(string myName)
+    +string getOpponentName()
+  }
+
 ```
-### mermaidクラス図テスト
+## 擬似 アクティビティ図
 ```mermaid
- classDiagram
-      Animal <|-- Duck
-      Animal <|-- Fish
-      Animal <|-- Zebra
-      Animal : +int age
-      Animal : +String gender
-      Animal: +isMammal()
-      Animal: +mate()
-      class Duck{
-          +String beakColor
-          +swim()
-          +quack()
-      }
-      class Fish{
-          -int sizeInFeet
-          -canEat()
-      }
-      class Zebra{
-          +bool is_wild
-          +run()
-      }
+sequenceDiagram
+    participant Sender
+    participant 描画&Tel
+    participant Receiver
+    loop 通信確認
+      描画&Tel->>描画&Tel: ACKNOWLEDGE
+    end
+    描画&Tel->>Sender: 自分の名前
+    Receiver->>描画&Tel: 相手の名前
+    描画&Tel->>Sender: 自分の操作情報
+    Receiver->>描画&Tel: 相手の操作情報
+    Receiver->>描画&Tel: 相手の操作情報
+    描画&Tel->>Sender: 自分の操作情報 
 ```
+ターン制ゲームではないので必ずしも自分->相手の順でなくて良い。
+描画フロントエンド側からはTelCommunicationだけ使えばいい。
 
-### mermaid画面遷移図テスト
-```mermaid
-graph LR
-  classDef default fill: #fff,stroke: #333,stroke-width: 1px;
-  style funcA fill: #fff,stroke: #333,stroke-width: 1px;
-  style funcB fill: #fff,stroke: #333,stroke-width: 1px;
-  style funcC fill: #fff,stroke: #333,stroke-width: 1px;
-  style funcD fill: #fff,stroke: #333,stroke-width: 1px;
-  style header fill: #fff,stroke: #333,stroke-width: 1px;
 
-  ログイン--ID/パスワード認証-->メニュー
-
-  メニュー-->機能A-1
-  メニュー-->機能B-1
-  メニュー-->機能C-1
-  メニュー-->機能D-1
-
-  subgraph funcA [機能A]
-    機能A-1
-  end
-
-  subgraph funcB [機能B]
-    機能B-1-->機能B-2
-  end
-
-  subgraph funcC [機能C]
-    機能C-1-->機能C-2
-    機能C-1-->機能C-3
-  end
-
-  subgraph funcD [機能D]
-    機能D-1-->機能D-2-->機能D-3
-  end
-
-  subgraph header [ヘッダ]
-    設定
-    ログアウト
-  end
-```
+### 実装候補
+アカウント管理 パスワード、ID
+アカウントによるタイピングのランキング 精度、タイム
+自動 鬼 (オフライン対戦の実装) CPUのような高度なものではなく、逃げる側に ランダムに動く程度
 
 ### タイピング鬼ごっこ
 出現するアルファベットは
