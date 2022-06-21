@@ -1,0 +1,110 @@
+# PL2
+2022プロジェクトラーニング G班
+## 大まかなクラス図
+```mermaid
+graph LR
+  サーバ --相手の操作情報--> 通信
+  subgraph Client [クライアント]
+    subgraph cb [バックエンド]
+      通信 --> ゲームモデル
+      入力受付 --自分の操作情報--> ゲームモデル
+    end
+      ゲームモデル --> 描画フロントエンド
+  end
+
+```
+
+## 通信(サーバ)クラス図
+* 通信方式はServer-ClientかP2Pか
+  - 現時点ではどちらにも対応してるクラス図書いたつもり
+* 相手を指定して対戦する機能はいるか 
+  - サーバ実装になる
+  - ルーム機能
+  - アカウント機能
+* P2Pを採用した場合、同一LAN、同一ポートなら2人までしかできない？
+```mermaid
+classDiagram
+  class Thread {
+    C#のスレッドライブラリ
+    +void start()
+    -void run() 
+  }
+
+  class Receiver {
+    +string opponentCommand: 相手の操作情報
+    +void makeHost（） ホストコンピュータとしてサーバを建てる()
+    +Pair interpretMsg（）: プロトコルに基づいて受信メッセージを解釈する()
+    +string receive（）:受信する。スレッドで使う予定()
+    +string getName（）:対戦相手の名前を取得する()
+    \@Override -void run() 
+  }
+  Thread <|-- Receiver : extends
+
+  class TelCommunication{
+    +string myCommand: 自身の操作情報を記録する変数
+    +void send（string s）: 自身の操作情報を送信する。()
+    +void sendName（string name）: 自身の名前を送信する()
+    +void sendPart（int part） : 自分の役鬼か逃走者か()
+    +Sender sender
+    +Receiver receive
+    +TelCommunication(string myName)
+    +string getOpponentName()
+  }
+
+```
+## 擬似 アクティビティ図
+Senderの左、そしてReceiverの右に対戦相手のコンピュータがいるイメージ。
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant 描画&Tel
+    participant Receiver
+    loop 通信確認
+      描画&Tel->>描画&Tel: ACKNOWLEDGE
+    Note over 描画&Tel: エラー出たら接続失敗表示
+    end
+    描画&Tel->>Sender: 自分の名前
+    Receiver->>描画&Tel: 相手の名前
+    Note over 描画&Tel: ゲームスタート
+    描画&Tel->>Sender: 自分の操作情報
+    Receiver->>描画&Tel: 相手の操作情報
+    Receiver->>描画&Tel: 相手の操作情報
+    描画&Tel->>Sender: 自分の操作情報 
+```
+ターン制ゲームではないので必ずしも自分->相手の順でなくて良い。
+描画フロントエンド側からはTelCommunicationだけ使えばいい。
+
+
+### 実装候補
+アカウント管理 パスワード、ID
+アカウントによるタイピングのランキング 精度、タイム
+自動 鬼 (オフライン対戦の実装) CPUのような高度なものではなく、逃げる側に ランダムに動く程度
+
+### タイピング鬼ごっこ
+出現するアルファベットは
+意味のある並びつまり単語になるように
+ランダムなアルファベットならばたいぴんぐこうじょうになるのか
+
+### 花
+普段遣いしているスマホであることw検知できるように。サブスマホでズルできる
+他アプリが通信しているかをAndroidで確認。
+デジタルデトックス
+
+
+### 6月21日ヒアリング
+・移動するときにはどういう動きになる？
+→クラス図に含まれているので問題なし
+
+・出靴側で人と触れているかを常に確認する
+
+・鬼が人にタッチするのを確認するクラス？メソッド？が必要
+
+・逃げる人の表記は逃走者で統一
+
+・ゲームコントローラーの役割は？
+→ゲームマスター的な存在、盤面情報を所持したりなど、オセロクラスにあたるようなもの、出口だったり鬼に捕まったものの受け手
+
+・タイムアウトはどうする？
+→相手を永遠に待ちつつづける仕様に
+
+・ボンバーマンのイメージで、視点は固定⇒スーパーボンバーマンRオンライン
