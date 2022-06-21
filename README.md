@@ -30,12 +30,6 @@ classDiagram
     -void run() 
   }
 
-  class Sender {
-    +string myCommand: 自身の操作情報を記録する変数
-    +void send（string s）: 自身の操作情報を送信する。スレッドで使う予定()
-    +void sendName（string name）: 自身の名前を送信する()
-    \@Override -void run() 
-  }
   class Receiver {
     +string opponentCommand: 相手の操作情報
     +void makeHost（） ホストコンピュータとしてサーバを建てる()
@@ -44,10 +38,13 @@ classDiagram
     +string getName（）:対戦相手の名前を取得する()
     \@Override -void run() 
   }
-  Thread <|-- Sender : extends
   Thread <|-- Receiver : extends
 
   class TelCommunication{
+    +string myCommand: 自身の操作情報を記録する変数
+    +void send（string s）: 自身の操作情報を送信する。()
+    +void sendName（string name）: 自身の名前を送信する()
+    +void sendPart（int part） : 自分の役鬼か逃走者か()
     +Sender sender
     +Receiver receive
     +TelCommunication(string myName)
@@ -56,6 +53,7 @@ classDiagram
 
 ```
 ## 擬似 アクティビティ図
+Senderの左、そしてReceiverの右に対戦相手のコンピュータがいるイメージ。
 ```mermaid
 sequenceDiagram
     participant Sender
@@ -63,6 +61,7 @@ sequenceDiagram
     participant Receiver
     loop 通信確認
       描画&Tel->>描画&Tel: ACKNOWLEDGE
+    Note over 描画&Tel: エラー出たら接続失敗表示
     end
     描画&Tel->>Sender: 自分の名前
     Receiver->>描画&Tel: 相手の名前
