@@ -97,7 +97,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 47e636d612d41d04b987ae5e6dc53fb2, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -561,7 +561,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1227583489}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fe8f1d5410dea44db34a682fc10f45b, type: 3}
+  m_Script: {fileID: 11500000, guid: 3a96af34fe206484b981e87281902731, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1262185444
