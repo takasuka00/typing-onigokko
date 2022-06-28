@@ -15,9 +15,14 @@ public class GameScript : MonoBehaviour
     //　タイマー表示用テキスト
     public TextMeshProUGUI timerText;
 
+    public GameObject fugitive;
+
     int i = 0, j = 0;
 
-    StgElm[,] field = new StgElm[19, 19]{
+    public int fugitiveI;
+    public int fugitiveJ;
+
+    public StgElm[,] field = new StgElm[19, 19]{
         { StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   },
         { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
         { StgElm.Block   ,StgElm.Block   ,StgElm.Fugitive,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
@@ -65,12 +70,16 @@ public class GameScript : MonoBehaviour
                 switch (field[i, j])
                 {
                     case StgElm.Block   :
-                        Instantiate(obj, new Vector3(i * 10 - 90, 0.0f, j * 10 - 90), Quaternion.identity);
+                        Instantiate(obj, new Vector3(i * 10 - 90, 5.0f, j * 10 - 90), Quaternion.identity);
                         break;
                     case StgElm.None    :
                         break;
                     case StgElm.Fugitive:
                         //Instantiate(obj2, new Vector3(i * 10 - 90, 0.0f, j * 10 - 90), Quaternion.identity);
+                        fugitive.transform.position = new Vector3(i * 10 - 90, 0.0f, j * 10 - 90);
+                        fugitiveI = i;
+                        fugitiveJ = j;
+
                         break;
                     case StgElm.Orga    :
                         //Instantiate(obj3, new Vector3(i * 10 - 90, 0.0f, j * 10 - 90), Quaternion.identity);
