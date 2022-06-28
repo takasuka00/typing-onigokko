@@ -21,6 +21,7 @@ public class GameScript : MonoBehaviour
 
     public int fugitiveI;
     public int fugitiveJ;
+    public int fugitiveRotation;
 
     public StgElm[,] field = new StgElm[19, 19]{
         { StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   },
@@ -95,6 +96,9 @@ public class GameScript : MonoBehaviour
 
     void Update()
     {
+
+
+
         seconds += Time.deltaTime;
         if (seconds >= 60f)
         {
