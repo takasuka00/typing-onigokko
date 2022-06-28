@@ -1,7 +1,11 @@
 fileFormatVersion: 2
-guid: 960849bf4398a1c4ab12c8db1cc67de1
+guid: 216712663bc7e43a5bc5aafeee997c5a
+labels:
+- Unitychan
+- 2d
+timeCreated: 1452669879
+licenseType: Pro
 MonoImporter:
-  externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
