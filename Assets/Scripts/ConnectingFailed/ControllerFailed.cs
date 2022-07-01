@@ -16,7 +16,7 @@ public class ControllerFailed : MonoBehaviour
     {
         //spaceが押されたら、sceneがConnectingSceneに変更される。
         if(Input.GetKey(KeyCode.Space)){
-            SceneManager.LoadScene("Game");
+            SceneManager.LoadScene("login");
         }
     }
 }
