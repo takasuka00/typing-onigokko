@@ -54,7 +54,7 @@ public class GameScript : MonoBehaviour
     TextMeshProUGUI enemyName;
     static int enemyX = 10, enemyY = 10;
     [SerializeField]
-    GameObject testDemon;
+    public GameObject testDemon;
     void Start()
     {
         if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
@@ -62,19 +62,19 @@ public class GameScript : MonoBehaviour
             myname.text = TeleCommunicator.name;
             enemyName.text = TeleCommunicator.opponent;
         }
-        Task.Run(() =>
-        {
-            while (true)
-            {
-                string tmp;
-                tmp = ControllerConnecting.tc.Read();
-                var strs = tmp.Split(',');
-                enemyX = int.Parse(strs[0]);
-                enemyY = int.Parse(strs[1]);
-                Debug.Log("in Task " + enemyX + ", " + enemyY);
-            }
-        });
-        testDemon.transform.position = new Vector3(enemyX, testDemon.transform.position.y, enemyY);
+        // Task.Run(() =>
+        // {
+        //     while (true)
+        //     {
+        //         string tmp;
+        //         tmp = ControllerConnecting.tc.Read();
+        //         var strs = tmp.Split(',');
+        //         enemyX = int.Parse(strs[0]);
+        //         enemyY = int.Parse(strs[1]);
+        //         Debug.Log("in Task " + enemyX + ", " + enemyY);
+        //     }
+        // });
+        // testDemon.transform.position = new Vector3(enemyX, testDemon.transform.position.y, enemyY);
 
 
 
@@ -142,26 +142,10 @@ public class GameScript : MonoBehaviour
                 timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
             }
             oldSeconds = seconds;
-            if (enemyX != 10 && enemyY != 10)
-                Debug.Log(enemyX + ", " + enemyY);
-            testDemon.transform.position = new Vector3(enemyX, testDemon.transform.position.y, enemyY);
-
-            if (Input.GetKey(KeyCode.UpArrow))
-            {
-                testDemon.transform.position = new Vector3(testDemon.transform.position.x, testDemon.transform.position.y, testDemon.transform.position.z+10);
-            }
-            if (Input.GetKey(KeyCode.DownArrow))
-            {
-                testDemon.transform.position = new Vector3(testDemon.transform.position.x, testDemon.transform.position.y , testDemon.transform.position.z-10);
-            }
-            if (Input.GetKey(KeyCode.LeftArrow))
-            {
-                testDemon.transform.position = new Vector3(testDemon.transform.position.x - 10, testDemon.transform.position.y, testDemon.transform.position.z);
-            }
-            if (Input.GetKey(KeyCode.RightArrow))
-            {
-                testDemon.transform.position = new Vector3(testDemon.transform.position.x + 10, testDemon.transform.position.y, testDemon.transform.position.z);
-            }
+            // if (enemyX != 10 && enemyY != 10)
+            //     Debug.Log(enemyX + ", " + enemyY);
+    
+            // testDemon.transform.position = new Vector3(enemyX, testDemon.transform.position.y, enemyY);
         }
         catch (Exception)
         {
