@@ -3,11 +3,11 @@ using System.IO;
 using System.Net.Sockets;
 using System.Text;
 
-internal class TeleCommunicator
+public class TeleCommunicator
     {
         public const int portNum = 1333;
         public const string hostName = "localhost";
-        public static string name, opponent;
+        public static string name="自分", opponent="相手";
         NetworkStream ns;
         public TeleCommunicator(NetworkStream NS)
         {

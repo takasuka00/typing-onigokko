@@ -11,7 +11,7 @@ using System.Threading;
 public class ControllerConnecting : MonoBehaviour
 {
     // Start is called before the first frame update
-    static TeleCommunicator tc;
+    static public TeleCommunicator tc;
     TcpListener listener;
     bool isGoGame = false, isGoConnectFail = false;
     bool isNameOk = false;

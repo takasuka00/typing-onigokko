@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System.Threading.Tasks;
+using System;
 
 public class GameScript : MonoBehaviour
 {
@@ -46,19 +48,48 @@ public class GameScript : MonoBehaviour
     };
 
     // Use this for initialization
+    [SerializeField]
+    TextMeshProUGUI myname;
+    [SerializeField]
+    TextMeshProUGUI enemyName;
+    static int enemyX = 10, enemyY = 10;
+    [SerializeField]
+    GameObject testDemon;
     void Start()
     {
+        if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
+        {
+            myname.text = TeleCommunicator.name;
+            enemyName.text = TeleCommunicator.opponent;
+        }
+        Task.Run(() =>
+        {
+            while (true)
+            {
+                string tmp;
+                tmp = ControllerConnecting.tc.Read();
+                var strs = tmp.Split(',');
+                enemyX = int.Parse(strs[0]);
+                enemyY = int.Parse(strs[1]);
+                Debug.Log("in Task " + enemyX + ", " + enemyY);
+            }
+        });
+        testDemon.transform.position = new Vector3(enemyX, testDemon.transform.position.y, enemyY);
+
+
 
         minute = 0;
         seconds = 0f;
         oldSeconds = 0f;
-   //     timerText = GetComponentInChildren<TextMeshProUGUI>();
+        //     timerText = GetComponentInChildren<TextMeshProUGUI>();
 
 
         // �v���n�u��GameObject�^�Ŏ擾
         GameObject obj = (GameObject)Resources.Load("Cube");
         GameObject obj1 = (GameObject)Resources.Load("Plane");
         GameObject obj2 = (GameObject)Resources.Load("StgElm.Fugitive");
+        testDemon = (GameObject)Resources.Load("TestDemon");
+        testDemon.transform.position = new Vector3(30, 0, 50);
 
 
         // �v���n�u�����ɁA�C���X�^���X�𐶐��A
@@ -70,10 +101,10 @@ public class GameScript : MonoBehaviour
             {
                 switch (field[i, j])
                 {
-                    case StgElm.Block   :
+                    case StgElm.Block:
                         Instantiate(obj, new Vector3(i * 10 - 90, 5.0f, j * 10 - 90), Quaternion.identity);
                         break;
-                    case StgElm.None    :
+                    case StgElm.None:
                         break;
                     case StgElm.Fugitive:
                         //Instantiate(obj2, new Vector3(i * 10 - 90, 0.0f, j * 10 - 90), Quaternion.identity);
@@ -82,41 +113,68 @@ public class GameScript : MonoBehaviour
                         fugitiveJ = j;
 
                         break;
-                    case StgElm.Orga    :
+                    case StgElm.Orga:
                         //Instantiate(obj3, new Vector3(i * 10 - 90, 0.0f, j * 10 - 90), Quaternion.identity);
                         break;
-                    case StgElm.Exit    :
+                    case StgElm.Exit:
 
                         break;
                 }
             }
             j = 0;
         }
+
     }
 
     void Update()
     {
-        seconds += Time.deltaTime;
-        if (seconds >= 60f)
+        try
         {
-            minute++;
-            seconds = seconds - 60;
-        }
-        //�@�l���ς�����������e�L�X�gUI���X�V
-        if ((int)seconds != (int)oldSeconds)
-        {
-            timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
-        }
-        oldSeconds = seconds;
-    }
+            seconds += Time.deltaTime;
+            if (seconds >= 60f)
+            {
+                minute++;
+                seconds = seconds - 60;
+            }
+            //�@�l���ς�����������e�L�X�gUI���X�V
+            if ((int)seconds != (int)oldSeconds)
+            {
+                timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
+            }
+            oldSeconds = seconds;
+            if (enemyX != 10 && enemyY != 10)
+                Debug.Log(enemyX + ", " + enemyY);
+            testDemon.transform.position = new Vector3(enemyX, testDemon.transform.position.y, enemyY);
 
+            if (Input.GetKey(KeyCode.UpArrow))
+            {
+                testDemon.transform.position = new Vector3(testDemon.transform.position.x, testDemon.transform.position.y, testDemon.transform.position.z+10);
+            }
+            if (Input.GetKey(KeyCode.DownArrow))
+            {
+                testDemon.transform.position = new Vector3(testDemon.transform.position.x, testDemon.transform.position.y , testDemon.transform.position.z-10);
+            }
+            if (Input.GetKey(KeyCode.LeftArrow))
+            {
+                testDemon.transform.position = new Vector3(testDemon.transform.position.x - 10, testDemon.transform.position.y, testDemon.transform.position.z);
+            }
+            if (Input.GetKey(KeyCode.RightArrow))
+            {
+                testDemon.transform.position = new Vector3(testDemon.transform.position.x + 10, testDemon.transform.position.y, testDemon.transform.position.z);
+            }
+        }
+        catch (Exception)
+        {
+
+        }
+    }
 }
 
 public enum StgElm
 {
-    Block   ,
-    None    ,
+    Block,
+    None,
     Fugitive,
-    Orga    ,
-    Exit    
+    Orga,
+    Exit
 }
