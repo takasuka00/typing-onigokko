@@ -18,6 +18,7 @@ public class StartBattle : MonoBehaviour
         if(name==""){
                     obj.SetActive(true);
         } else {
+            TeleCommunicator.name=name;
             SceneManager.LoadScene("ConnectingScene");
         }
     }

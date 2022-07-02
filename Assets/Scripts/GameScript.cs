@@ -10,9 +10,9 @@ public class GameScript : MonoBehaviour
     private int minute;
     [SerializeField]
     private float seconds;
-    //@‘O‚ÌUpdate‚Ì‚Ì•b”
+    //ï¿½@ï¿½Oï¿½ï¿½Updateï¿½Ìï¿½ï¿½Ì•bï¿½ï¿½
     private float oldSeconds;
-    //@ƒ^ƒCƒ}[•\¦—pƒeƒLƒXƒg
+    //ï¿½@ï¿½^ï¿½Cï¿½}ï¿½[ï¿½\ï¿½ï¿½ï¿½pï¿½eï¿½Lï¿½Xï¿½g
     public TextMeshProUGUI timerText;
 
     public GameObject fugitive;
@@ -55,13 +55,13 @@ public class GameScript : MonoBehaviour
    //     timerText = GetComponentInChildren<TextMeshProUGUI>();
 
 
-        // ƒvƒŒƒnƒu‚ğGameObjectŒ^‚Åæ“¾
+        // ï¿½vï¿½ï¿½ï¿½nï¿½uï¿½ï¿½GameObjectï¿½^ï¿½Åæ“¾
         GameObject obj = (GameObject)Resources.Load("Cube");
         GameObject obj1 = (GameObject)Resources.Load("Plane");
         GameObject obj2 = (GameObject)Resources.Load("StgElm.Fugitive");
 
 
-        // ƒvƒŒƒnƒu‚ğŒ³‚ÉAƒCƒ“ƒXƒ^ƒ“ƒX‚ğ¶¬A
+        // ï¿½vï¿½ï¿½ï¿½nï¿½uï¿½ï¿½ï¿½ï¿½ï¿½ÉAï¿½Cï¿½ï¿½ï¿½Xï¿½^ï¿½ï¿½ï¿½Xï¿½ğ¶ï¿½ï¿½A
         //Instantiate(obj1, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity);
 
         for (i = 0; i < 19; i++)
@@ -96,16 +96,13 @@ public class GameScript : MonoBehaviour
 
     void Update()
     {
-
-
-
         seconds += Time.deltaTime;
         if (seconds >= 60f)
         {
             minute++;
             seconds = seconds - 60;
         }
-        //@’l‚ª•Ï‚í‚Á‚½‚¾‚¯ƒeƒLƒXƒgUI‚ğXV
+        //ï¿½@ï¿½lï¿½ï¿½ï¿½Ï‚ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½eï¿½Lï¿½Xï¿½gUIï¿½ï¿½ï¿½Xï¿½V
         if ((int)seconds != (int)oldSeconds)
         {
             timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
