@@ -62,21 +62,6 @@ public class GameScript : MonoBehaviour
             myname.text = TeleCommunicator.name;
             enemyName.text = TeleCommunicator.opponent;
         }
-        // Task.Run(() =>
-        // {
-        //     while (true)
-        //     {
-        //         string tmp;
-        //         tmp = ControllerConnecting.tc.Read();
-        //         var strs = tmp.Split(',');
-        //         enemyX = int.Parse(strs[0]);
-        //         enemyY = int.Parse(strs[1]);
-        //         Debug.Log("in Task " + enemyX + ", " + enemyY);
-        //     }
-        // });
-        // testDemon.transform.position = new Vector3(enemyX, testDemon.transform.position.y, enemyY);
-
-
 
         minute = 0;
         seconds = 0f;
@@ -88,8 +73,6 @@ public class GameScript : MonoBehaviour
         GameObject obj = (GameObject)Resources.Load("Cube");
         GameObject obj1 = (GameObject)Resources.Load("Plane");
         GameObject obj2 = (GameObject)Resources.Load("StgElm.Fugitive");
-        testDemon = (GameObject)Resources.Load("TestDemon");
-        testDemon.transform.position = new Vector3(30, 0, 50);
 
 
         // �v���n�u�����ɁA�C���X�^���X�𐶐��A
@@ -145,7 +128,6 @@ public class GameScript : MonoBehaviour
             // if (enemyX != 10 && enemyY != 10)
             //     Debug.Log(enemyX + ", " + enemyY);
     
-            // testDemon.transform.position = new Vector3(enemyX, testDemon.transform.position.y, enemyY);
         }
         catch (Exception)
         {

@@ -87,8 +87,9 @@ public class ControllerConnecting : MonoBehaviour
             SceneManager.LoadScene("ConnectingFailed");
             listener.Stop();
         }
-        else if (Input.GetKey(KeyCode.A))
+        else if (Input.GetKey(KeyCode.A))// デバッグ用 aを押したら通信相手がいなくてもGameシーンに遷移する
         {
+            TeleCommunicator.isGameDebugInput=true;
             SceneManager.LoadScene("Game");
         }
     }
