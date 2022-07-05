@@ -12,9 +12,9 @@ public class GameScript : MonoBehaviour
     private int minute;
     [SerializeField]
     private float seconds;
-    //�@�O��Update�̎��̕b��
+    //?��@?��O?��?��Update?��̎�?��̕b?��?��
     private float oldSeconds;
-    //�@�^�C�}�[�\���p�e�L�X�g
+    //?��@?��^?��C?��}?��[?��\?��?��?��p?��e?��L?��X?��g
     public TextMeshProUGUI timerText;
 
     public GameObject fugitive;
@@ -54,7 +54,7 @@ public class GameScript : MonoBehaviour
     TextMeshProUGUI enemyName;
     static int enemyX = 10, enemyY = 10;
     [SerializeField]
-    public GameObject testDemon;
+
     void Start()
     {
         if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
@@ -69,13 +69,13 @@ public class GameScript : MonoBehaviour
         //     timerText = GetComponentInChildren<TextMeshProUGUI>();
 
 
-        // �v���n�u��GameObject�^�Ŏ擾
+        // ?��v?��?��?��n?��u?��?��GameObject?��^?��Ŏ擾
         GameObject obj = (GameObject)Resources.Load("Cube");
         GameObject obj1 = (GameObject)Resources.Load("Plane");
         GameObject obj2 = (GameObject)Resources.Load("StgElm.Fugitive");
 
 
-        // �v���n�u�����ɁA�C���X�^���X�𐶐��A
+        // ?��v?��?��?��n?��u?��?��?��?��?��ɁA?��C?��?��?��X?��^?��?��?��X?��?���?��A
         //Instantiate(obj1, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity);
 
         for (i = 0; i < 19; i++)
@@ -119,7 +119,7 @@ public class GameScript : MonoBehaviour
                 minute++;
                 seconds = seconds - 60;
             }
-            //�@�l���ς�����������e�L�X�gUI���X�V
+            //?��@?��l?��?��?��ς�?��?��?��?��?��?��?��?��?��?��e?��L?��X?��gUI?��?��?��X?��V
             if ((int)seconds != (int)oldSeconds)
             {
                 timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
@@ -144,3 +144,4 @@ public enum StgElm
     Orga,
     Exit
 }
+
