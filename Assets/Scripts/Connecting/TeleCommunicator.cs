@@ -22,7 +22,7 @@ public class TeleCommunicator
         try
         {
             byte[] bytes = Encoding.ASCII.GetBytes(str);
-            ns?.Write(bytes);
+            ns?.Write(bytes,0,bytes.Length);
         }
         catch (Exception e)
         {
@@ -53,13 +53,15 @@ public class TeleCommunicator
     }
     public bool isGameEnd=false;
     public static bool isGameDebugInput = false;
-    static String[] debugInput = { "30,40", "30,50", "30,60", "20,60", "10,60","-30, -40", "-20, 50","60, -40" };
+    static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1"};
     static int di=0;
     public static string ReadDebug()
     {
-        Thread.Sleep(1000);
+        Thread.Sleep(10);
+        System.Random r = new System.Random();
+        di = r.Next(0, debugInput.Length);
         String ret = debugInput[di];
-        di++; di %= debugInput.Length;
+        Debug.Log(ret);
         return ret;
     }
 }
