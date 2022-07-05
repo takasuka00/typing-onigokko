@@ -14,7 +14,10 @@ public class testdemon : MonoBehaviour
             while (true)
             {
                 string tmp;
-                tmp = ControllerConnecting.tc.Read();
+                if(TeleCommunicator.isGameDebugInput){
+                    tmp=TeleCommunicator.ReadDebug();
+                }else
+                    tmp = ControllerConnecting.tc.Read();
                 var strs = tmp.Split(',');
                 enemyX = int.Parse(strs[0]);
                 enemyY = int.Parse(strs[1]);
@@ -25,9 +28,9 @@ public class testdemon : MonoBehaviour
 
     // Update is called once per frame
      void Update () {
-        var x = 5 * Mathf.Sin(Time.time);
-        var z = 5 * Mathf.Cos(Time.time);
-        transform.position = new Vector3(x, 0.5f, z);
+        // var x = 5 * Mathf.Sin(Time.time);
+        // var z = 5 * Mathf.Cos(Time.time);
+        // transform.position = new Vector3(x, 0.5f, z);
         transform.position = new Vector3(enemyX, transform.position.y, enemyY);
     }
 }
