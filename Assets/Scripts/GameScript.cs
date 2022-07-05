@@ -8,6 +8,12 @@ using System;
 
 public class GameScript : MonoBehaviour
 {
+    public int interval{
+        set{}
+        get{return 10;}
+    }
+    static public StgElm tmp = StgElm.Orga;
+    public StgElm operationUnit = tmp;
     [SerializeField]
     private int minute;
     [SerializeField]
@@ -17,13 +23,16 @@ public class GameScript : MonoBehaviour
     //�@�^�C�}�[�\���p�e�L�X�g
     public TextMeshProUGUI timerText;
 
-    public GameObject fugitive;
+    public FugitiveScript fugitive;
+    public OrgaScript orga;
+    public bool isTeleCommunicatorBreakFlag = true;
 
-    int i = 0, j = 0;
+    public int playerI;
+    public int playerJ;
+    public int playerRotation;
+    private (int, int) firstOrgaPosition=(-1,-1);
+    private (int, int) firstFugitivePosition = (-1, -1);
 
-    public int fugitiveI;
-    public int fugitiveJ;
-    public int fugitiveRotation;
 
     public StgElm[,] field = new StgElm[19, 19]{
         { StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   },
@@ -59,8 +68,8 @@ public class GameScript : MonoBehaviour
     {
         if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
         {
-            myname.text = TeleCommunicator.name;
-            enemyName.text = TeleCommunicator.opponent;
+        //    myname.text = TeleCommunicator.name;
+        //    enemyName.text = TeleCommunicator.opponent;
         }
 
         minute = 0;
@@ -70,47 +79,65 @@ public class GameScript : MonoBehaviour
 
 
         // �v���n�u��GameObject�^�Ŏ擾
-        GameObject obj = (GameObject)Resources.Load("Cube");
-        GameObject obj1 = (GameObject)Resources.Load("Plane");
-        GameObject obj2 = (GameObject)Resources.Load("StgElm.Fugitive");
-
+        GameObject cube = (GameObject)Resources.Load("Cube");
 
         // �v���n�u�����ɁA�C���X�^���X�𐶐��A
         //Instantiate(obj1, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity);
-
-        for (i = 0; i < 19; i++)
+        
+        for (int i = 0; i < 19; i++)
         {
-            for (j = 0; j < 19; j++)
+            for (int j = 0; j < 19; j++)
             {
                 switch (field[i, j])
                 {
                     case StgElm.Block:
-                        Instantiate(obj, new Vector3(i * 10 - 90, 5.0f, j * 10 - 90), Quaternion.identity);
+                        Instantiate(cube, new Vector3(i * interval - 90, 5.0f, j * interval - 90), Quaternion.identity);
                         break;
                     case StgElm.None:
                         break;
                     case StgElm.Fugitive:
-                        //Instantiate(obj2, new Vector3(i * 10 - 90, 0.0f, j * 10 - 90), Quaternion.identity);
-                        fugitive.transform.position = new Vector3(i * 10 - 90, 0.0f, j * 10 - 90);
-                        fugitiveI = i;
-                        fugitiveJ = j;
-
+                        if (operationUnit == StgElm.Fugitive)
+                        {
+                            playerI = i;
+                            playerJ = j;
+                        }
+                        firstOrgaPosition = (i,j);
                         break;
                     case StgElm.Orga:
-                        //Instantiate(obj3, new Vector3(i * 10 - 90, 0.0f, j * 10 - 90), Quaternion.identity);
+                        if (operationUnit == StgElm.Orga)
+                        {
+                            playerI = i;
+                            playerJ = j;
+                        }
+                        firstFugitivePosition = (i, j);
                         break;
                     case StgElm.Exit:
 
                         break;
                 }
             }
-            j = 0;
+
         }
 
     }
-
     void Update()
     {
+        
+        switch (getKey())
+        {
+            case 'a':
+                movePlayer(Vect.LEFT);
+                break;
+            case 's':
+                movePlayer(Vect.DOWN);
+                break;
+            case 'd':
+                movePlayer(Vect.RIGHT);
+                break;
+            case 'w':
+                movePlayer(Vect.UP);
+                break;
+        }
         try
         {
             seconds += Time.deltaTime;
@@ -134,8 +161,112 @@ public class GameScript : MonoBehaviour
 
         }
     }
+    char getKey()
+    {
+        if (Input.GetKeyDown(KeyCode.A))
+            return 'a';
+        if (Input.GetKeyDown(KeyCode.B))
+            return 'b';
+        if (Input.GetKeyDown(KeyCode.C))
+            return 'c';
+        if (Input.GetKeyDown(KeyCode.D))
+            return 'd';
+        if (Input.GetKeyDown(KeyCode.E))
+            return 'e';
+        if (Input.GetKeyDown(KeyCode.F))
+            return 'f';
+        if (Input.GetKeyDown(KeyCode.G))
+            return 'g';
+        if (Input.GetKeyDown(KeyCode.H))
+            return 'h';
+        if (Input.GetKeyDown(KeyCode.I))
+            return 'i';
+        if (Input.GetKeyDown(KeyCode.J))
+            return 'j';
+        if (Input.GetKeyDown(KeyCode.K))
+            return 'k';
+        if (Input.GetKeyDown(KeyCode.L))
+            return 'l';
+        if (Input.GetKeyDown(KeyCode.M))
+            return 'm';
+        if (Input.GetKeyDown(KeyCode.N))
+            return 'n';
+        if (Input.GetKeyDown(KeyCode.O))
+            return 'o';
+        if (Input.GetKeyDown(KeyCode.P))
+            return 'p';
+        if (Input.GetKeyDown(KeyCode.Q))
+            return 'q';
+        if (Input.GetKeyDown(KeyCode.R))
+            return 'r';
+        if (Input.GetKeyDown(KeyCode.S))
+            return 's';
+        if (Input.GetKeyDown(KeyCode.T))
+            return 't';
+        if (Input.GetKeyDown(KeyCode.U))
+            return 'u';
+        if (Input.GetKeyDown(KeyCode.V))
+            return 'v';
+        if (Input.GetKeyDown(KeyCode.W))
+            return 'w';
+        if (Input.GetKeyDown(KeyCode.X))
+            return 'x';
+        if (Input.GetKeyDown(KeyCode.Y))
+            return 'y';
+        if (Input.GetKeyDown(KeyCode.Z))
+            return 'z';
+        return ' ';
+    }
+    void movePlayer(Vect vect)
+    {
+        Dictionary<Vect,(int, int) > dic = new Dictionary<Vect, (int, int)>
+        {
+            { Vect.LEFT  ,(-1,0) },
+            { Vect.DOWN  ,(0,-1) },
+            { Vect.RIGHT ,(1,0) },
+            { Vect.UP    ,(0,1) },
+
+        };
+        switch (vect)
+        {
+            case Vect.LEFT:
+                playerRotation = 3;
+                break;
+            case Vect.DOWN:
+                playerRotation = 2;
+                break;
+            case Vect.RIGHT:
+                playerRotation = 1;
+                break;
+            case Vect.UP:
+                playerRotation = 0;
+                break;
+                
+        }
+        playerI += dic[vect].Item1;
+        playerJ += dic[vect].Item2;
+
+        if (field[playerI, playerJ] == StgElm.Block)
+        {
+            playerI -= dic[vect].Item1;
+            playerJ -= dic[vect].Item2;
+        }
+      //  ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
+    }
+    private void OnDestroy()
+    {
+        isTeleCommunicatorBreakFlag = false;
+    }
 }
 
+enum Vect
+{
+    UP,
+    RIGHT,
+    DOWN,
+    LEFT
+
+}
 public enum StgElm
 {
     Block,
