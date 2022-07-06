@@ -58,7 +58,6 @@ public class TeleCommunicator
         System.Random r = new System.Random();
         di = r.Next(0, debugInput.Length);
         String ret = debugInput[di];
-        Debug.Log(ret);
         return ret;
     }
     string fileName;

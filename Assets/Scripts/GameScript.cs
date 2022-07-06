@@ -1,94 +1,176 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using UnityEngine.UI;
-using System.Threading.Tasks;
 using System;
 
 public class GameScript : MonoBehaviour
 {
-    public int interval{
-        set{}
-        get{return 10;}
-    }
+    public Dictionary<Vect, String> textDictionary
+        = new Dictionary<Vect, string>
+        {
+            { Vect.Down, "constantandnextgeneration" },
+            { Vect.Up, "applebanananational" },
+            { Vect.Right, "singingtestnight" },
+            { Vect.Left, "dictionaryloadtest" },
+        };
+
+    public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
+    {
+        { Vect.Left, (-1, 0) },
+        { Vect.Down, (0, -1) },
+        { Vect.Right, (1, 0) },
+        { Vect.Up, (0, 1) },
+    };
+
+    private Vect preVect;
+
+    public bool updateFlag;
+
+
+    public readonly int interval = 10;
+
     static public StgElm tmp = StgElm.Orga;
     public StgElm operationUnit = tmp;
-    [SerializeField]
-    private int minute;
-    [SerializeField]
-    private float seconds;
-    //�@�O��Update�̎��̕b��
-    private float oldSeconds;
-    //�@�^�C�}�[�\���p�e�L�X�g
+    [SerializeField] private int minute;
+    [SerializeField] private float seconds;
+    private float _oldSeconds;
     public TextMeshProUGUI timerText;
-
-    public FugitiveScript fugitive;
-    public OrgaScript orga;
     public bool isTeleCommunicatorBreakFlag = true;
 
     public int playerI;
     public int playerJ;
     public int playerRotation;
-    private (int, int) firstOrgaPosition=(-1,-1);
-    private (int, int) firstFugitivePosition = (-1, -1);
 
-
-    public StgElm[,] field = new StgElm[19, 19]{
-        { StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.Block   ,StgElm.Fugitive,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Exit    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.Block   ,StgElm.None    ,StgElm.Orga    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.None    ,StgElm.Block   },
-        { StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Exit    ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   ,StgElm.Block   }
+    public StgElm[,] fieldList = new StgElm[19, 19]
+    {
+        {
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Exit, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.Block, StgElm.None, StgElm.Orga, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block,
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
+        }
     };
 
     // Use this for initialization
-    [SerializeField]
-    TextMeshProUGUI myname;
-    [SerializeField]
-    TextMeshProUGUI enemyName;
-    static int enemyX = 10, enemyY = 10;
-    [SerializeField]
-    public GameObject testDemon;
+    [SerializeField] TextMeshProUGUI myname;
+    [SerializeField] TextMeshProUGUI enemyName;
+
+    private static int _enemyX = 10, _enemyY = 10;
+    [SerializeField] public GameObject testDemon;
+
     void Start()
     {
+        updateFlag = false;
         if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
         {
-        //    myname.text = TeleCommunicator.name;
-        //    enemyName.text = TeleCommunicator.opponent;
+            //    myname.text = TeleCommunicator.name;
+            //    enemyName.text = TeleCommunicator.opponent;
         }
 
         minute = 0;
         seconds = 0f;
-        oldSeconds = 0f;
+        _oldSeconds = 0f;
         //     timerText = GetComponentInChildren<TextMeshProUGUI>();
-
-
         // �v���n�u��GameObject�^�Ŏ擾
         GameObject cube = (GameObject)Resources.Load("Cube");
-
+        GameObject exit = (GameObject)Resources.Load("CubeExit");
         // �v���n�u�����ɁA�C���X�^���X�𐶐��A
         //Instantiate(obj1, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity);
-        
+
         for (int i = 0; i < 19; i++)
         {
             for (int j = 0; j < 19; j++)
             {
-                switch (field[i, j])
+                switch (fieldList[i, j])
                 {
                     case StgElm.Block:
                         Instantiate(cube, new Vector3(i * interval - 90, 5.0f, j * interval - 90), Quaternion.identity);
@@ -101,7 +183,7 @@ public class GameScript : MonoBehaviour
                             playerI = i;
                             playerJ = j;
                         }
-                        firstOrgaPosition = (i,j);
+
                         break;
                     case StgElm.Orga:
                         if (operationUnit == StgElm.Orga)
@@ -109,34 +191,28 @@ public class GameScript : MonoBehaviour
                             playerI = i;
                             playerJ = j;
                         }
-                        firstFugitivePosition = (i, j);
+
                         break;
                     case StgElm.Exit:
-
+                        Instantiate(exit, new Vector3(i * interval - 90, 5.0f, j * interval - 90), Quaternion.identity);
                         break;
                 }
             }
-
         }
-
     }
+
     void Update()
     {
-        
-        switch (getKey())
+        var c = GetKey();
+        updateFlag = c != ' ';
+        foreach (var vector in vectorDictionary)
         {
-            case 'a':
-                movePlayer(Vect.LEFT);
+            if (textDictionary[vector.Key][0] == c)
+            {
+                MovePlayer(vector.Key);
+                textDictionary[vector.Key]= textDictionary[vector.Key].Remove(0, 1);
                 break;
-            case 's':
-                movePlayer(Vect.DOWN);
-                break;
-            case 'd':
-                movePlayer(Vect.RIGHT);
-                break;
-            case 'w':
-                movePlayer(Vect.UP);
-                break;
+            }
         }
         try
         {
@@ -146,22 +222,21 @@ public class GameScript : MonoBehaviour
                 minute++;
                 seconds = seconds - 60;
             }
+
             //�@�l���ς�����������e�L�X�gUI���X�V
-            if ((int)seconds != (int)oldSeconds)
+            if ((int)seconds != (int)_oldSeconds)
             {
                 timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
             }
-            oldSeconds = seconds;
+
+            _oldSeconds = seconds;
             // if (enemyX != 10 && enemyY != 10)
             //     Debug.Log(enemyX + ", " + enemyY);
-    
         }
-        catch (Exception)
-        {
-
-        }
+        catch (Exception) { }
     }
-    char getKey()
+
+    char GetKey()
     {
         if (Input.GetKeyDown(KeyCode.A))
             return 'a';
@@ -217,56 +292,50 @@ public class GameScript : MonoBehaviour
             return 'z';
         return ' ';
     }
-    void movePlayer(Vect vect)
-    {
-        Dictionary<Vect,(int, int) > dic = new Dictionary<Vect, (int, int)>
-        {
-            { Vect.LEFT  ,(-1,0) },
-            { Vect.DOWN  ,(0,-1) },
-            { Vect.RIGHT ,(1,0) },
-            { Vect.UP    ,(0,1) },
 
-        };
+    void MovePlayer(Vect vect)
+    {
         switch (vect)
         {
-            case Vect.LEFT:
+            case Vect.Left:
                 playerRotation = 3;
                 break;
-            case Vect.DOWN:
+            case Vect.Down:
                 playerRotation = 2;
                 break;
-            case Vect.RIGHT:
+            case Vect.Right:
                 playerRotation = 1;
                 break;
-            case Vect.UP:
+            case Vect.Up:
                 playerRotation = 0;
                 break;
-                
         }
-        playerI += dic[vect].Item1;
-        playerJ += dic[vect].Item2;
 
-        if (field[playerI, playerJ] == StgElm.Block)
+        playerI += vectorDictionary[vect].Item1;
+        playerJ += vectorDictionary[vect].Item2;
+
+        if (fieldList[playerI, playerJ] == StgElm.Block)
         {
-            playerI -= dic[vect].Item1;
-            playerJ -= dic[vect].Item2;
+            playerI -= vectorDictionary[vect].Item1;
+            playerJ -= vectorDictionary[vect].Item2;
         }
-      //  ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
+        //  ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
     }
+
     private void OnDestroy()
     {
         isTeleCommunicatorBreakFlag = false;
     }
 }
 
-enum Vect
+public enum Vect
 {
-    UP,
-    RIGHT,
-    DOWN,
-    LEFT
-
+    Up,
+    Right,
+    Down,
+    Left
 }
+
 public enum StgElm
 {
     Block,
