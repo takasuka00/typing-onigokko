@@ -38,6 +38,8 @@ public class OrgaScript : PyayerScript
     {
         if (gameScript.operationUnit == StgElm.Orga)
         {
+            if (gameScript.preVect == Vect.None)
+                UpdateText();
             if (gameScript.updateFlag)
             {
                 gameScript.updateFlag = false;
