@@ -13,7 +13,7 @@ public class ControllerConnecting : MonoBehaviour
     // Start is called before the first frame update
     static public TeleCommunicator tc;
     TcpListener listener;
-    bool isGoGame = false, isGoConnectFail = false;
+    bool canGoGame = false, isGoConnectFail = false;
     bool isNameOk = false;
 
     void Start()
@@ -37,7 +37,7 @@ public class ControllerConnecting : MonoBehaviour
                         isNameOk = true;
                     });
                 Thread.Sleep(3000);
-                isGoGame = true;
+                canGoGame = true;
             }
             catch (Exception e) // まだサーバがなければ自分でサーバを作って待つ。
             {
@@ -61,7 +61,7 @@ public class ControllerConnecting : MonoBehaviour
                         TeleCommunicator.opponent = tc.Read();
                         isNameOk = true;
                     });
-                    isGoGame = true;
+                    canGoGame = true;
                 }
                 catch (Exception e2)
                 {
@@ -77,9 +77,10 @@ public class ControllerConnecting : MonoBehaviour
 
     void Update()
     {
-        if (isGoGame && isNameOk)
+        if (canGoGame && isNameOk)
         {
             Debug.Log("opponent name is " + TeleCommunicator.opponent);
+            TeleCommunicator.isGameDebugInput=false;
             SceneManager.LoadScene("Game");
         }
         else if (isGoConnectFail)
