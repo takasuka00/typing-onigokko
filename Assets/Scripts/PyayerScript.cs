@@ -16,7 +16,7 @@ public class PyayerScript : MonoBehaviour
     {
         var (i, j) = gameScript.vectorDictionary[vect];
         var obj = Instantiate(textObject,
-            new Vector3(gameScript.interval * i * (index + 1) + transform.position.x, 0, gameScript.interval * j * (index + 1) + transform.position.z), Quaternion.identity);
+            new Vector3(gameScript.interval * i * (index + 1) + transform.position.x, 1f, gameScript.interval * j * (index + 1) + transform.position.z), Quaternion.identity);
         obj.transform.SetParent(transform);
         obj.transform.Rotate(90, 0.0f, 0f);
         return obj;
