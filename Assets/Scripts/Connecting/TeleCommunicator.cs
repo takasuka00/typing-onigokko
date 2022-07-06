@@ -29,9 +29,6 @@ public class TeleCommunicator
             Console.WriteLine(e.ToString());
         }
     }
-    public static void WriteDebug(string str){
-        ;
-    }
     public string Read()
     {
         byte[] bytes = new byte[1024];
@@ -52,9 +49,9 @@ public class TeleCommunicator
         }
     }
     public bool isGameEnd=false;
-    public static bool isGameDebugInput = false;
-    static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1"};
-    static int di=0;
+    public static bool isGameDebugInput = true;
+    private static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1"};
+    private static int di=0;
     public static string ReadDebug()
     {
         Thread.Sleep(10);
@@ -62,5 +59,9 @@ public class TeleCommunicator
         di = r.Next(0, debugInput.Length);
         String ret = debugInput[di];
         return ret;
+    }
+    private static string fileName="receiveLog.txt";
+    public static void WriteDebug(string str){
+        File.AppendAllText(fileName, name + " -> "+opponent+": "+str+"\n");
     }
 }
