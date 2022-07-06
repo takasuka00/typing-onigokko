@@ -11,8 +11,7 @@ public class TeleCommunicator
     public const int portNum = 1333;
     public const string hostName = "localhost";
     public static string name = "自分", opponent = "相手";
-
-    public static bool isGameDebugInput = false;
+    public StgElm part;
     NetworkStream ns;
     public TeleCommunicator(NetworkStream NS)
     {
@@ -23,16 +22,18 @@ public class TeleCommunicator
         try
         {
             byte[] bytes = Encoding.ASCII.GetBytes(str);
-            ns?.Write(bytes);
+            ns?.Write(bytes,0,bytes.Length);
         }
         catch (Exception e)
         {
             Console.WriteLine(e.ToString());
         }
     }
+    public static void WriteDebug(string str){
+        ;
+    }
     public string Read()
     {
-        Debug.Log("OKK");
         byte[] bytes = new byte[1024];
         try
         {
@@ -50,26 +51,16 @@ public class TeleCommunicator
             return "00000000_ERROR";
         }
     }
-    static String[] debugInput = { "30,40", "30,50", "30,60", "20,60", "10,60","-30, -40", "-20, 50","60, -40" };
+    public bool isGameEnd=false;
+    public static bool isGameDebugInput = false;
+    static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1"};
     static int di=0;
     public static string ReadDebug()
     {
-        Thread.Sleep(1000);
+        Thread.Sleep(10);
+        System.Random r = new System.Random();
+        di = r.Next(0, debugInput.Length);
         String ret = debugInput[di];
-        di++; di %= debugInput.Length;
         return ret;
-    }
-    string fileName;
-    void setFile(string str)
-    { // unity用では削除
-        fileName = str;
-    }
-    public void receiver()
-    {
-        while (true)
-        {
-            File.AppendAllText(fileName!, Read());
-            File.AppendAllText(fileName!, "\n");
-        }
     }
 }

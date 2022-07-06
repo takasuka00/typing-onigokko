@@ -1,73 +1,65 @@
-using System.Collections;
-using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
-public class FugitiveScript : MonoBehaviour
+public class FugitiveScript : PyayerScript
 {
-    public GameScript gameScript;
-
-    private Dictionary<Vect, TupleInt> vectList = new Dictionary<Vect, TupleInt>()
-    {
-        //エラーはいたので以下コメントアウトした。
-        //{Vect.UP,TupleInt(0,0)},
-    };
-       
-
-
     // Start is called before the first frame update
     void Start()
     {
+        textObject = (GameObject)Resources.Load("Alphabet");
+        int i, j = 0;
+        for (i = 0; i < 19; i++)
+        {
+            for (j = 0; j < 19; j++)
+                if (gameScript.fieldList[i, j] == StgElm.Fugitive)
+                    break;
 
+            if (j < 19 && gameScript.fieldList[i, j] == StgElm.Fugitive)
+                break;
+        }
 
+        enemyI = i;
+        enemyJ = j;
+        if (gameScript.operationUnit == StgElm.Orga)
+        {
+            Run();
+        }
+        else
+        {
+            InitList();
+            UpdateText();
+        }
+        transform.position = new Vector3(i * gameScript.interval - 90, 0.0f, j * gameScript.interval - 90);
     }
 
     // Update is called once per frame
     void Update()
     {
-        gameScript.fugitive.transform.position = new Vector3(gameScript.fugitiveI * 10 - 90, 0.0f, gameScript.fugitiveJ * 10 - 90);
-        gameScript.fugitive.transform.rotation = Quaternion.Euler(0.0f, 90.0f*gameScript.fugitiveRotation, 0.0f);
-
-        if (Input.GetKeyDown(KeyCode.A)){
-            gameScript.fugitiveI--;
-            gameScript.fugitiveRotation = 3;
-        }
-        if (Input.GetKeyDown(KeyCode.S)){
-            gameScript.fugitiveJ--;
-            gameScript.fugitiveRotation = 2;
-        }
-        if (Input.GetKeyDown(KeyCode.D))
+        if (gameScript.operationUnit == StgElm.Fugitive)
         {
-            gameScript.fugitiveI++;
-            gameScript.fugitiveRotation = 1;
+            if (gameScript.updateFlag)
+            {
+                gameScript.updateFlag = false;
+                UpdateText();
+                transform.position = new Vector3(gameScript.playerI * 10 - 90, 0.0f, gameScript.playerJ * 10 - 90);
+                transform.rotation = Quaternion.Euler(0.0f, 90.0f * gameScript.playerRotation, 0.0f);
+            }
         }
-        if (Input.GetKeyDown(KeyCode.W))
+        else if (gameScript.operationUnit == StgElm.Orga)
         {
-            gameScript.fugitiveJ++;
-            gameScript.fugitiveRotation = 0;
-        }
-    }
-    void judggeAble(Vect vector)
-    {
-        
-    }
-    enum Vect
-    {
-        UP,
-        RIGHT,
-        DOWN,
-        LEFT
-        
-    }
-    public class TupleInt
-    {
-        public int first { get; private set; }
-        public int second { get; private set; }
-
-        public TupleInt(int item1, int item2)
-        {
-            first = item1;
-            second = item2;
+            transform.position = new Vector3(enemyI * 10 - 90, 0.0f, enemyJ * 10 - 90);
         }
     }
 
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.name == "SD_unitychan_generic")
+        {
+            Debug.Log("追跡者の勝利");
+        }
+        else if (other.name == "CubeExit(Clone)")
+        {
+            Debug.Log("逃走者の勝利");
+        }
+    }
 }

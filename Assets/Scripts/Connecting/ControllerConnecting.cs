@@ -24,14 +24,18 @@ public class ControllerConnecting : MonoBehaviour
             {
                 var client = new TcpClient(TeleCommunicator.hostName, TeleCommunicator.portNum);
                 tc = new TeleCommunicator(client.GetStream());
-                tc.Write(TeleCommunicator.name);
                 Debug.Log("succes connection as client");
-                // SceneManager.LoadScene("Game");
+
+                StgElm[] partName = { StgElm.Fugitive, StgElm.Orga };
+                System.Random r = new System.Random();
+                tc.part = partName[r.Next(0, 2)];
+                tc.Write(name + "," + tc.part);
+
                 Task.Run(() =>
-                {
-                    TeleCommunicator.opponent = tc.Read();
-                    isNameOk = true;
-                });
+                    {
+                        TeleCommunicator.opponent = tc.Read();
+                        isNameOk = true;
+                    });
                 Thread.Sleep(3000);
                 isGoGame = true;
             }
@@ -48,8 +52,10 @@ public class ControllerConnecting : MonoBehaviour
                     TcpClient client = listener.AcceptTcpClient();
                     Debug.Log("succes connection as server");
                     tc = new TeleCommunicator(client.GetStream());
-                    tc.Write(TeleCommunicator.name);
-                    // SceneManager.LoadScene("Game"); これはエラー.メインスレッドから以外だとUnity関連メソッドは使えないみたい
+
+                    System.Random r = new System.Random();
+                    tc.part = r.Next(0, 2) == 0 ? StgElm.Fugitive : StgElm.Orga;
+                    tc.Write(TeleCommunicator.name + tc.part);
                     Task.Run(() =>
                     {
                         TeleCommunicator.opponent = tc.Read();
@@ -69,12 +75,11 @@ public class ControllerConnecting : MonoBehaviour
         Debug.Log("スレッドOK");
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isGoGame && isNameOk)
         {
-            Debug.Log("opponent name is "+TeleCommunicator.opponent);
+            Debug.Log("opponent name is " + TeleCommunicator.opponent);
             SceneManager.LoadScene("Game");
         }
         else if (isGoConnectFail)
@@ -89,7 +94,7 @@ public class ControllerConnecting : MonoBehaviour
         }
         else if (Input.GetKey(KeyCode.A))// デバッグ用 aを押したら通信相手がいなくてもGameシーンに遷移する
         {
-            TeleCommunicator.isGameDebugInput=true;
+            TeleCommunicator.isGameDebugInput = true;
             SceneManager.LoadScene("Game");
         }
     }
