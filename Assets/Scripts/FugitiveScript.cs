@@ -43,13 +43,13 @@ public class FugitiveScript : PyayerScript
                 UpdateText();
                 transform.position = new Vector3(gameScript.playerI * 10 - 90, 0.0f, gameScript.playerJ * 10 - 90);
                 transform.rotation = Quaternion.Euler(0.0f, 90.0f * gameScript.playerRotation, 0.0f);
-                TeleCommunicator.WriteDebug((gameScript.playerI * 10 - 90) + ", "+(gameScript.playerJ * 10 - 90));
+            TeleCommunicator.WriteDebug((gameScript.playerI * 10 - 90),(gameScript.playerJ * 10 - 90));
             }
         }
         else if (gameScript.operationUnit == StgElm.Orga)
         {
             transform.position = new Vector3(enemyI * 10 - 90, 0.0f, enemyJ * 10 - 90);
-            TeleCommunicator.WriteDebug((gameScript.playerI * 10 - 90) + ", "+(gameScript.playerJ * 10 - 90));
+            TeleCommunicator.WriteDebug((gameScript.playerI * 10 - 90),(gameScript.playerJ * 10 - 90));
 
         }
     }

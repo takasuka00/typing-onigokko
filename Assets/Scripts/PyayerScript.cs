@@ -52,19 +52,6 @@ public class PyayerScript : MonoBehaviour
                     preY = enemyJ;
                     enemyI += int.Parse(strings[0]);
                     enemyJ += int.Parse(strings[1]);
-                    if (enemyI < 0)
-                        enemyI = 1;
-                    if (enemyJ < 0)
-                        enemyJ = 1;
-                    if (enemyI > 18)
-                        enemyI = 17;
-                    if (enemyJ > 18)
-                        enemyJ = 17;
-                    if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block)
-                    {
-                        enemyI = preX;
-                        enemyJ = preY;
-                    }
                 }
                 else
                 {
@@ -75,6 +62,19 @@ public class PyayerScript : MonoBehaviour
                     enemyI = int.Parse(strings[0]);
                     enemyJ = int.Parse(strings[1]);
                     //Debug.Log("in Task " + enemyI + ", " + enemyJ);
+                }
+                if (enemyI < 0)
+                    enemyI = 1;
+                if (enemyJ < 0)
+                    enemyJ = 1;
+                if (enemyI > 18)
+                    enemyI = 17;
+                if (enemyJ > 18)
+                    enemyJ = 17;
+                if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block)
+                {
+                    enemyI = preX;
+                    enemyJ = preY;
                 }
             }
         });
