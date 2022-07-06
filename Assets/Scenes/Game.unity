@@ -447,6 +447,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  preVect: 0
   updateFlag: 0
   operationUnit: 2
   minute: 0
@@ -1880,6 +1881,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  preVect: 0
   updateFlag: 0
   operationUnit: 2
   minute: 0
@@ -2270,6 +2272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  preVect: 0
   updateFlag: 0
   operationUnit: 2
   minute: 0
@@ -2311,8 +2314,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  preVect: 0
   updateFlag: 0
-  operationUnit: 3
+  operationUnit: 2
   minute: 0
   seconds: 0
   timerText: {fileID: 1235150575}

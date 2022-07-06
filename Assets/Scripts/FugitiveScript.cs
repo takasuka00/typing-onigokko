@@ -35,8 +35,12 @@ public class FugitiveScript : PyayerScript
     // Update is called once per frame
     void Update()
     {
+        
         if (gameScript.operationUnit == StgElm.Fugitive)
         {
+            if (gameScript.preVect == Vect.None)
+                UpdateText();
+            
             if (gameScript.updateFlag)
             {
                 gameScript.updateFlag = false;
