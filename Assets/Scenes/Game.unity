@@ -196,9 +196,15 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 160994517}
+<<<<<<< HEAD
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.01, y: 1.01, z: 1.01}
+=======
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: -150}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+>>>>>>> 62c524bc41cb259b8b5bcb42e8f06217fc4b3abc
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 838639526}
@@ -428,7 +434,11 @@ RectTransform:
   m_GameObject: {fileID: 251788094}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
   m_LocalScale: {x: 1, y: 1, z: 1}
+=======
+  m_LocalScale: {x: 0.7967099, y: 0.79671013, z: 0.79671013}
+>>>>>>> 62c524bc41cb259b8b5bcb42e8f06217fc4b3abc
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 433325374}
@@ -451,6 +461,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  preVect: 0
   updateFlag: 0
   operationUnit: 2
   minute: 0
@@ -1685,6 +1696,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9500000, guid: e39dd657be7298d408f1a135c76c3d9a, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: ca1365f35cb024012a0c1cbcd19057ad, type: 2}
     - target: {fileID: 11400000, guid: e39dd657be7298d408f1a135c76c3d9a, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -2322,6 +2337,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9500606, guid: ada6fe60e74b3c84f852f19a76d76872, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: abe0ddf68d74772439bcf00f18917d26, type: 2}
     - target: {fileID: 11418208, guid: ada6fe60e74b3c84f852f19a76d76872, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -2526,6 +2545,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  preVect: 0
   updateFlag: 0
   operationUnit: 2
   minute: 0
@@ -2918,6 +2938,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  preVect: 0
   updateFlag: 0
   operationUnit: 2
   minute: 0
@@ -2959,8 +2980,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  preVect: 0
   updateFlag: 0
-  operationUnit: 3
+  operationUnit: 2
   minute: 0
   seconds: 0
   timerText: {fileID: 1235150575}
@@ -3062,14 +3084,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1865066499}
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 180, z: 0}
+  m_LocalRotation: {x: 0.6427876, y: 0, z: 0, w: 0.7660445}
+  m_LocalPosition: {x: 0, y: 180, z: -35}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 80, y: 0, z: 0}
 --- !u!1 &1910708943
 GameObject:
   m_ObjectHideFlags: 0
