@@ -28,7 +28,7 @@ public class PyayerScript : MonoBehaviour
         {
             for (int i = 0; i < 10; i++)
             {
-                var text = gameScript.textDictionary[vector.Key];
+                var text = gameScript.WordList[vector.Key];
                 if (text.Length > i)
                     textObjectList[vector.Key][i].GetComponentInChildren<TextMeshProUGUI>().text = text[i].ToString();
                 else
