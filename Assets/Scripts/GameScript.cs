@@ -2,10 +2,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using System;
-using Random = UnityEngine.Random;
 
 public class GameScript : MonoBehaviour
 {
+    public Dictionary<Vect, String> textDictionary
+        = new Dictionary<Vect, string>
+        {
+            { Vect.Down, "constantandnextgeneration" },
+            { Vect.Up, "applebanananational" },
+            { Vect.Right, "singingtestnight" },
+            { Vect.Left, "dictionaryloadtest" },
+        };
+
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
     {
         { Vect.Left, (-1, 0) },
@@ -14,13 +22,13 @@ public class GameScript : MonoBehaviour
         { Vect.Up, (0, 1) },
     };
 
-    public Vect preVect;
+    private Vect preVect;
 
     public bool updateFlag;
 
 
     public readonly int interval = 10;
-    public readonly int fieldSize = 19;
+
     static public StgElm tmp = StgElm.Orga;
     public StgElm operationUnit = tmp;
     [SerializeField] private int minute;
@@ -32,483 +40,6 @@ public class GameScript : MonoBehaviour
     public int playerI;
     public int playerJ;
     public int playerRotation;
-
-    List<List<string>> EnglishList = new List<List<string>>
-    {
-        new List<string>
-        {
-            "act",
-            "age",
-            "aim",
-            "ant",
-            "ache",
-            "acid",
-            "able",
-            "again",
-            "about",
-            "angry",
-            "academic",
-            "abstraction",
-            "achievement"
-        },
-        new List<string>
-        {
-            "bad",
-            "bee",
-            "buy",
-            "baby",
-            "back",
-            "blue",
-            "book",
-            "busy",
-            "basic",
-            "blank",
-            "bride",
-            "bronze",
-            "benefit"
-        },
-        new List<string>
-        {
-            "cab",
-            "cow",
-            "cry",
-            "city",
-            "clap",
-            "coin",
-            "cold",
-            "cube",
-            "chair",
-            "carry",
-            "class",
-            "cattle",
-            "choose"
-        },
-        new List<string>
-        {
-            "die",
-            "due",
-            "dye",
-            "deep",
-            "door",
-            "duck",
-            "devil",
-            "drink",
-            "death",
-            "decide",
-            "danger",
-            "dailect",
-            "deadline"
-        },
-        new List<string>
-        {
-            "ear",
-            "eat",
-            "eye",
-            "edit",
-            "easy",
-            "emit",
-            "exit",
-            "elite",
-            "enjoy",
-            "extra",
-            "escape",
-            "economy",
-            "education"
-        },
-        new List<string>
-        {
-            "far",
-            "few",
-            "fix",
-            "fare",
-            "free",
-            "fine",
-            "flat",
-            "first",
-            "flame",
-            "focus",
-            "famouse"
-        },
-        new List<string>
-        {
-            "go",
-            "get",
-            "guy",
-            "gain",
-            "gift",
-            "glad",
-            "good",
-            "globe",
-            "greed",
-            "ground",
-            "gently"
-        },
-        new List<string>
-        {
-            "hug",
-            "hut",
-            "home",
-            "hide",
-            "half",
-            "haste",
-            "habit",
-            "house",
-            "human",
-            "health",
-            "happiness"
-        },
-        new List<string>
-        {
-            "ill",
-            "idea",
-            "iron",
-            "item",
-            "idea",
-            "issue",
-            "impact",
-            "ignore",
-            "island"
-        },
-        new List<string>
-        {
-            "jam",
-            "jaw",
-            "joy",
-            "job",
-            "join",
-            "just",
-            "judge",
-            "joint",
-            "jewel",
-            "joyful",
-            "junior",
-            "jealous",
-            "justice"
-        },
-        new List<string> { "key", "kin", "keep", "know", "kind", "kneel", "kindergarten" },
-        new List<string>
-        {
-            "lag",
-            "lap",
-            "law",
-            "leg",
-            "low",
-            "late",
-            "like",
-            "later",
-            "light",
-            "loose",
-            "lunch",
-            "little",
-            "launch"
-        },
-        new List<string>
-        {
-            "mad",
-            "mob",
-            "mud",
-            "make",
-            "melt",
-            "move",
-            "myth",
-            "major",
-            "month",
-            "music",
-            "marvel",
-            "master",
-            "machine"
-        },
-        new List<string>
-        {
-            "nap",
-            "net",
-            "new",
-            "neat",
-            "nose",
-            "note",
-            "never",
-            "noise",
-            "novel",
-            "normal",
-            "notice",
-            "narrow",
-            "necessary"
-        },
-        new List<string>
-        {
-            "odd",
-            "owe",
-            "owl",
-            "only",
-            "oral",
-            "ocean",
-            "offer",
-            "order",
-            "obtain",
-            "output",
-            "octopus",
-            "offense",
-            "objection"
-        },
-        new List<string>
-        {
-            "pay",
-            "put",
-            "pass",
-            "path",
-            "pose",
-            "peace",
-            "phase",
-            "pilot",
-            "place",
-            "people",
-            "phrase",
-            "poetry",
-            "public"
-        },
-        new List<string> { "quote", "quiet", "quote", "quick", "queen", "question" },
-        new List<string>
-        {
-            "raw",
-            "rob",
-            "row",
-            "race",
-            "real",
-            "rice",
-            "rock",
-            "rule",
-            "reach",
-            "rhyme",
-            "radius",
-            "reason",
-            "rainbow"
-        },
-        new List<string>
-        {
-            "sad",
-            "saw",
-            "shy",
-            "sky",
-            "son",
-            "safe",
-            "ship",
-            "slow",
-            "shade",
-            "sight",
-            "slave",
-            "season",
-            "school"
-        },
-        new List<string>
-        {
-            "tax",
-            "tie",
-            "try",
-            "task",
-            "tear",
-            "throw",
-            "tired",
-            "trace",
-            "trend",
-            "target",
-            "travel",
-            "turkey",
-            "thermometer"
-        },
-        new List<string> { "use", "ugly", "unity", "uncle", "upset", "update", "unique" },
-        new List<string>
-        {
-            "vie",
-            "vow",
-            "very",
-            "vote",
-            "view",
-            "voice",
-            "visit",
-            "vanish",
-            "voyage",
-            "variale",
-            "vegetable"
-        },
-        new List<string>
-        {
-            "war",
-            "way",
-            "web",
-            "win",
-            "walk",
-            "wide",
-            "waste",
-            "water",
-            "wallet",
-            "window",
-            "weight"
-        },
-        new List<string> { "yet", "yard", "yell", "young", "youth", "yellow", "yesterday" },
-        new List<string> { "zoom", "zeal", "zero", "zone", "zebra" }
-    };
-
-
-    public Dictionary<Vect, string> WordList = new Dictionary<Vect, string>()
-    {
-        { Vect.Up, " " },
-        { Vect.Down, " " },
-        { Vect.Right, " " },
-        { Vect.Left, " " },
-    };
-
-    Vect NowVect = Vect.None;
-
-    List<Vect> selectVect(Vect vector)
-    {
-        List<Vect> Vector = new List<Vect> { Vect.Up, Vect.Right, Vect.Down, Vect.Left };
-
-        Vector.Remove(vector);
-
-        return Vector;
-    }
-
-    Vect selectEnglish(char i)
-    {
-        List<Vect> Vector = new List<Vect> { Vect.Up, Vect.Right, Vect.Down, Vect.Left };
-
-        // 初期状態の時
-        if (NowVect == Vect.None)
-        {
-            // 頭文字が被らないようにランダムで単語設定
-            for (int a = 0; a < 4; a++)
-            {
-                // 初めに一度抽選
-                int n = EnglishList.Count;
-                int j = Random.Range(0, n);
-                int m = EnglishList[j].Count;
-                int k = Random.Range(0, m);
-
-                WordList[Vector[a]] = EnglishList[j][k];
-
-                List<Vect> SelectedVector = selectVect(Vector[a]);
-
-                // 被っていたら再抽選
-                while (
-                    WordList[Vector[a]][0] == WordList[SelectedVector[0]][0]
-                    | WordList[Vector[a]][0] == WordList[SelectedVector[1]][0]
-                    | WordList[Vector[a]][0] == WordList[SelectedVector[2]][0]
-                )
-                {
-                    j = Random.Range(0, n);
-                    m = EnglishList[j].Count;
-                    k = Random.Range(0, m);
-
-                    WordList[Vector[a]] = EnglishList[j][k];
-                }
-            }
-
-            //  仮でRightに設定
-            NowVect = Vect.Right;
-            return NowVect;
-        }
-
-        // それ以外の時
-        for (int a = 0; a < 4; a++)
-        {
-            if (WordList[Vector[a]][0] == i)
-            {
-                // 確かめている方向以外の方向をリストに
-                List<Vect> SelectedVector = selectVect(Vector[a]);
-
-                // 始めの一文字消す
-                WordList[Vector[a]] = WordList[Vector[a]].Remove(0, 1);
-
-                // もし単語が打ち終わったら
-                if (WordList[Vector[a]] == "")
-                {
-                    // 初めに一度抽選
-                    int n = EnglishList.Count;
-                    int j = Random.Range(0, n);
-                    int m = EnglishList[j].Count;
-                    int k = Random.Range(0, m);
-
-                    WordList[Vector[a]] = EnglishList[j][k];
-
-                    // 被っていたら再抽選
-                    while (
-                        WordList[Vector[a]][0] == WordList[SelectedVector[0]][0]
-                        | WordList[Vector[a]][0] == WordList[SelectedVector[1]][0]
-                        | WordList[Vector[a]][0] == WordList[SelectedVector[2]][0]
-                    )
-                    {
-                        j = Random.Range(0, n);
-                        m = EnglishList[j].Count;
-                        k = Random.Range(0, m);
-
-                        WordList[Vector[a]] = EnglishList[j][k];
-                    }
-                }
-                else
-                {
-                    // 前回と違う方向に進むとき
-                    if (NowVect != Vector[a])
-                    {
-                        // 前回の方向以外をリストに
-                        List<Vect> SelectedNowVector = selectVect(NowVect);
-
-                        // 一度抽選
-                        int n = EnglishList.Count;
-                        int j = Random.Range(0, n);
-                        int m = EnglishList[j].Count;
-                        int k = Random.Range(0, m);
-
-                        WordList[NowVect] = EnglishList[j][k];
-
-                        // 前回進んだ方向の単語を被ってたら再抽選
-                        while (
-                            WordList[NowVect][0] == WordList[SelectedNowVector[0]][0]
-                            | WordList[NowVect][0] == WordList[SelectedNowVector[1]][0]
-                            | WordList[NowVect][0] == WordList[SelectedNowVector[2]][0]
-                        )
-                        {
-                            j = Random.Range(0, n);
-                            m = EnglishList[j].Count;
-                            k = Random.Range(0, m);
-
-                            WordList[NowVect] = EnglishList[j][k];
-                        }
-                    }
-
-                    // 一文字消した後、他の単語の一文字目と被っていたら
-                    for (int b = 0; b < 3; b++)
-                    {
-                        if (WordList[Vector[a]][0] == WordList[SelectedVector[b]][0])
-                        {
-                            // 確かめている方向以外をリストに
-                            List<Vect> SVector = selectVect(Vector[b]);
-                            List<int> list = new List<int>
-                            {
-                                WordList[SVector[0]][0],
-                                WordList[SVector[1]][0],
-                                WordList[SVector[2]][0],
-                            };
-                            list.Sort();
-                            int num = Random.Range(0, EnglishList.Count - 3);
-                            foreach (var n in list)
-                                if (n <= num)
-                                    num++;
-                            int m = EnglishList[num].Count;
-                            int k = Random.Range(0, m);
-                            WordList[SelectedVector[b]] = EnglishList[num][k];
-                        }
-                    }
-                }
-
-
-                NowVect = Vector[a];
-
-                return NowVect;
-            }
-        }
-
-        return Vect.None;
-    }
 
     public StgElm[,] fieldList = new StgElm[19, 19]
     {
@@ -618,9 +149,7 @@ public class GameScript : MonoBehaviour
 
     void Start()
     {
-        selectEnglish(' ');
         updateFlag = false;
-
         if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
         {
             //    myname.text = TeleCommunicator.name;
@@ -675,8 +204,16 @@ public class GameScript : MonoBehaviour
     void Update()
     {
         var c = GetKey();
-        updateFlag = MovePlayer(selectEnglish(c));
-
+        updateFlag = c != ' ';
+        foreach (var vector in vectorDictionary)
+        {
+            if (textDictionary[vector.Key][0] == c)
+            {
+                MovePlayer(vector.Key);
+                textDictionary[vector.Key]= textDictionary[vector.Key].Remove(0, 1);
+                break;
+            }
+        }
         try
         {
             seconds += Time.deltaTime;
@@ -696,24 +233,67 @@ public class GameScript : MonoBehaviour
             // if (enemyX != 10 && enemyY != 10)
             //     Debug.Log(enemyX + ", " + enemyY);
         }
-        catch (Exception)
-        {
-        }
+        catch (Exception) { }
     }
 
     char GetKey()
     {
-        if (Input.anyKeyDown)
-        {
-            string keyString = Input.inputString;
-            char i = keyString[0];
-            return i;
-        }
-
+        if (Input.GetKeyDown(KeyCode.A))
+            return 'a';
+        if (Input.GetKeyDown(KeyCode.B))
+            return 'b';
+        if (Input.GetKeyDown(KeyCode.C))
+            return 'c';
+        if (Input.GetKeyDown(KeyCode.D))
+            return 'd';
+        if (Input.GetKeyDown(KeyCode.E))
+            return 'e';
+        if (Input.GetKeyDown(KeyCode.F))
+            return 'f';
+        if (Input.GetKeyDown(KeyCode.G))
+            return 'g';
+        if (Input.GetKeyDown(KeyCode.H))
+            return 'h';
+        if (Input.GetKeyDown(KeyCode.I))
+            return 'i';
+        if (Input.GetKeyDown(KeyCode.J))
+            return 'j';
+        if (Input.GetKeyDown(KeyCode.K))
+            return 'k';
+        if (Input.GetKeyDown(KeyCode.L))
+            return 'l';
+        if (Input.GetKeyDown(KeyCode.M))
+            return 'm';
+        if (Input.GetKeyDown(KeyCode.N))
+            return 'n';
+        if (Input.GetKeyDown(KeyCode.O))
+            return 'o';
+        if (Input.GetKeyDown(KeyCode.P))
+            return 'p';
+        if (Input.GetKeyDown(KeyCode.Q))
+            return 'q';
+        if (Input.GetKeyDown(KeyCode.R))
+            return 'r';
+        if (Input.GetKeyDown(KeyCode.S))
+            return 's';
+        if (Input.GetKeyDown(KeyCode.T))
+            return 't';
+        if (Input.GetKeyDown(KeyCode.U))
+            return 'u';
+        if (Input.GetKeyDown(KeyCode.V))
+            return 'v';
+        if (Input.GetKeyDown(KeyCode.W))
+            return 'w';
+        if (Input.GetKeyDown(KeyCode.X))
+            return 'x';
+        if (Input.GetKeyDown(KeyCode.Y))
+            return 'y';
+        if (Input.GetKeyDown(KeyCode.Z))
+            return 'z';
         return ' ';
     }
 
-    bool MovePlayer(Vect vect)
+    void MovePlayer(Vect vect)
     {
         switch (vect)
         {
@@ -729,28 +309,17 @@ public class GameScript : MonoBehaviour
             case Vect.Up:
                 playerRotation = 0;
                 break;
-            default:
-                return false;
         }
 
         playerI += vectorDictionary[vect].Item1;
         playerJ += vectorDictionary[vect].Item2;
-        if (playerI < 0)
-            playerI = 0;
-        if (playerJ < 0)
-            playerJ = 0;
-        if (playerI >= fieldSize)
-            playerI = fieldSize-1;
-        if (playerJ >= fieldSize)
-            playerJ = fieldSize-1;
+
         if (fieldList[playerI, playerJ] == StgElm.Block)
         {
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
         }
-
         //  ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
-        return true;
     }
 
     private void OnDestroy()
@@ -761,7 +330,6 @@ public class GameScript : MonoBehaviour
 
 public enum Vect
 {
-    None,
     Up,
     Right,
     Down,

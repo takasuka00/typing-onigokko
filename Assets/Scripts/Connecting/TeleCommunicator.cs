@@ -22,12 +22,15 @@ public class TeleCommunicator
         try
         {
             byte[] bytes = Encoding.ASCII.GetBytes(str);
-            ns?.Write(bytes, 0, bytes.Length);
+            ns?.Write(bytes,0,bytes.Length);
         }
         catch (Exception e)
         {
             Console.WriteLine(e.ToString());
         }
+    }
+    public static void WriteDebug(string str){
+        ;
     }
     public string Read()
     {
@@ -48,10 +51,10 @@ public class TeleCommunicator
             return "00000000_ERROR";
         }
     }
-    public bool isGameEnd = false;
-    public static bool isGameDebugInput = true;
-    private static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1" };
-    private static int di = 0;
+    public bool isGameEnd=false;
+    public static bool isGameDebugInput = false;
+    static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1"};
+    static int di=0;
     public static string ReadDebug()
     {
         Thread.Sleep(10);
@@ -59,23 +62,5 @@ public class TeleCommunicator
         di = r.Next(0, debugInput.Length);
         String ret = debugInput[di];
         return ret;
-    }
-    private static string fileName = "receiveLog.txt";
-    private static bool isFirst = true;
-    private static int preX, preY;
-    public static void WriteDebug(int x, int y)
-    {
-        if (isFirst)
-        {
-            File.WriteAllText(fileName, name + " -> " + opponent + ": " + x + ", " + y + "\n");
-            isFirst = false;
-        }
-        else{
-            if(!(preX==x && preY == y)){
-                File.AppendAllText(fileName, name + " -> " + opponent + ": " + x+", " + y+ "\n");
-                preX=x;preY=y;
-            }
-
-        } 
     }
 }
