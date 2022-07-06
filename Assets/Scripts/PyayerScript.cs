@@ -16,7 +16,7 @@ public class PyayerScript : MonoBehaviour
     {
         var (i, j) = gameScript.vectorDictionary[vect];
         var obj = Instantiate(textObject,
-            new Vector3(gameScript.interval * i * (index + 1) + transform.position.x, 0, gameScript.interval * j * (index + 1) + transform.position.z), Quaternion.identity);
+            new Vector3(gameScript.interval * i * (index + 1) + transform.position.x, 1f, gameScript.interval * j * (index + 1) + transform.position.z), Quaternion.identity);
         obj.transform.SetParent(transform);
         obj.transform.Rotate(90, 0.0f, 0f);
         return obj;
@@ -28,7 +28,7 @@ public class PyayerScript : MonoBehaviour
         {
             for (int i = 0; i < 10; i++)
             {
-                var text = gameScript.textDictionary[vector.Key];
+                var text = gameScript.WordList[vector.Key];
                 if (text.Length > i)
                     textObjectList[vector.Key][i].GetComponentInChildren<TextMeshProUGUI>().text = text[i].ToString();
                 else
@@ -52,19 +52,6 @@ public class PyayerScript : MonoBehaviour
                     preY = enemyJ;
                     enemyI += int.Parse(strings[0]);
                     enemyJ += int.Parse(strings[1]);
-                    if (enemyI < 0)
-                        enemyI = 1;
-                    if (enemyJ < 0)
-                        enemyJ = 1;
-                    if (enemyI > 18)
-                        enemyI = 17;
-                    if (enemyJ > 18)
-                        enemyJ = 17;
-                    if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block)
-                    {
-                        enemyI = preX;
-                        enemyJ = preY;
-                    }
                 }
                 else
                 {
@@ -75,6 +62,19 @@ public class PyayerScript : MonoBehaviour
                     enemyI = int.Parse(strings[0]);
                     enemyJ = int.Parse(strings[1]);
                     //Debug.Log("in Task " + enemyI + ", " + enemyJ);
+                }
+                if (enemyI < 0)
+                    enemyI = 1;
+                if (enemyJ < 0)
+                    enemyJ = 1;
+                if (enemyI > 18)
+                    enemyI = 17;
+                if (enemyJ > 18)
+                    enemyJ = 17;
+                if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block)
+                {
+                    enemyI = preX;
+                    enemyJ = preY;
                 }
             }
         });
