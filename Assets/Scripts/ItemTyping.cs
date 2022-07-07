@@ -11,7 +11,7 @@ public class ItemTyping
     {
         Normal, Freez, BindDirect
     }
-    int EffectN = 3;
+    private const int EffectN = 3;
     public Dictionary<ItemEffects, string> EffectString = new Dictionary<ItemEffects, string>(){
         {ItemEffects.Normal, "ITEM"},
         {ItemEffects.Freez,"FREEZ"},
@@ -33,9 +33,8 @@ public class ItemTyping
                 break;
         }
     }
-    void fillItemString()
+    void fillItemString(string keyString)
     {
-        string keyString = Input.inputString;
         if (0 > itemWordIndex || itemWordIndex >= EffectString[UsingItem].Length || keyString.Length == 0)
         {
 
@@ -45,10 +44,11 @@ public class ItemTyping
             itemWordIndex++;
             if (itemWordIndex == EffectString[ItemEffects.Freez].Length)
             {
-                itemWordIndex = 0;
                 // 効果の発動 Activate the effect
+                itemWordIndex = 0;
                 ActivateEffect(UsingItem);
                 UsingItem++;
+                UsingItem=(ItemEffects)((int)UsingItem%EffectN);
                 Debug.Log("Effect!!");
             }else{
                 // テキストの文字の色を変える
