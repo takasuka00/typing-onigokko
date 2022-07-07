@@ -6,6 +6,8 @@ using Random = UnityEngine.Random;
 
 public class GameScript : MonoBehaviour
 {
+    public ItemTyping item;
+
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
     {
         { Vect.Left, (-1, 0) },
@@ -672,10 +674,30 @@ public class GameScript : MonoBehaviour
         }
     }
 
+
     void Update()
     {
-        var c = GetKey();
-        updateFlag = MovePlayer(selectEnglish(c));
+        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+        {
+            // use item
+
+        }
+        else
+        {
+            // move ido
+            // var c = GetKey();
+            char c;
+            if (Input.anyKeyDown)
+            {
+                string keyString = Input.inputString;
+                if (keyString.Length != 0)
+                {
+                    c = keyString[0];
+                    updateFlag = MovePlayer(selectEnglish(c));
+                }
+            }
+
+        }
 
         try
         {
@@ -700,7 +722,6 @@ public class GameScript : MonoBehaviour
         {
         }
     }
-
     char GetKey()
     {
         if (Input.anyKeyDown)
@@ -709,7 +730,6 @@ public class GameScript : MonoBehaviour
             char i = keyString[0];
             return i;
         }
-
         return ' ';
     }
 
@@ -740,9 +760,9 @@ public class GameScript : MonoBehaviour
         if (playerJ < 0)
             playerJ = 0;
         if (playerI >= fieldSize)
-            playerI = fieldSize-1;
+            playerI = fieldSize - 1;
         if (playerJ >= fieldSize)
-            playerJ = fieldSize-1;
+            playerJ = fieldSize - 1;
         if (fieldList[playerI, playerJ] == StgElm.Block)
         {
             playerI -= vectorDictionary[vect].Item1;
@@ -757,6 +777,8 @@ public class GameScript : MonoBehaviour
     {
         isTeleCommunicatorBreakFlag = false;
     }
+
+    
 }
 
 public enum Vect
