@@ -1,6 +1,17 @@
 # PL2 タイピング鬼ごっこ
 2022プロジェクトラーニング G班
-# 参考資料
+
+## アイテム
+現時点の仕様
+* Shiftを押しながら、該当文字列を押すことでアイテムの発動ができる。  
+つまり小文字を入力したら移動、大文字を入力したらアイテム、という区別。
+他の案としてエスケープ文字として記号を使う等がある。つまり'_'を使うとして"\_item\_"という入力があったらアイテム入力とみなす。
+* 次の3つのアイテム単語、機能を想定。追加したい。
+"ITEM"   提案書にあったから入れた。
+"FREEZ"  相手の動きをn秒止める
+"BIND"   相手は上下左右4方向のうち1方向進めなくなる。
+* 逃走者側もアイテムを使えるのか？
+## 参考資料
 * [Github, プルリクエスト, branch](https://docs.google.com/presentation/d/1EwjQnoqzzYsijrMNEsWGAj54yfQlbr2mvuxrDtKl-Ww/edit#slide=id.gcda03b9aa0_1_1208)
 めちゃ長いパワポだが、144~233ページが参考になると思う
 * [mixiの新人研修資料 Unity](https://github.com/mixigroup/2021BeginnerTrainingUnityPublic)
