@@ -616,10 +616,11 @@ public class GameScript : MonoBehaviour
     [SerializeField] TextMeshProUGUI enemyName;
 
     private static int _enemyX = 10, _enemyY = 10;
-    [SerializeField] public GameObject testDemon;
+    // [SerializeField] public GameObject testDemon;
 
     void Start()
     {
+        item = new ItemTyping();
         selectEnglish(' ');
         updateFlag = false;
 
@@ -674,30 +675,47 @@ public class GameScript : MonoBehaviour
         }
     }
 
-
     void Update()
     {
-        if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+    
+        if (Input.anyKeyDown)
         {
-            // use item
-
-        }
-        else
-        {
-            // move ido
-            // var c = GetKey();
-            char c;
-            if (Input.anyKeyDown)
+            string keyString = Input.inputString;
+            if (keyString.Length != 0)
             {
-                string keyString = Input.inputString;
-                if (keyString.Length != 0)
+                Debug.Log(keyString + " is pushed");
+                char c = keyString[0];
+                if (isCapital(c))
                 {
-                    c = keyString[0];
+                    item.fillItemString(c);
+                }
+                else
+                {
                     updateFlag = MovePlayer(selectEnglish(c));
                 }
             }
-
         }
+        // if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift))
+        // {
+        //     // use item
+        //     string keyString = Input.inputString;
+        //     item.fillItemString(keyString);
+        // }
+        // else
+        // {
+        //     // move ido
+        //     // var c = GetKey();
+        //     char c;
+        //     if (Input.anyKeyDown)
+        //     {
+        //         string keyString = Input.inputString;
+        //         if (keyString.Length != 0)
+        //         {
+        //             c = keyString[0];
+        //             updateFlag = MovePlayer(selectEnglish(c));
+        //         }
+        //     }
+        // }
 
         try
         {
@@ -763,7 +781,7 @@ public class GameScript : MonoBehaviour
             playerI = fieldSize - 1;
         if (playerJ >= fieldSize)
             playerJ = fieldSize - 1;
-        if (fieldList[playerI, playerJ] == StgElm.Block)
+        if (fieldList[playerI, playerJ] == StgElm.Block )
         {
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
@@ -777,8 +795,13 @@ public class GameScript : MonoBehaviour
     {
         isTeleCommunicatorBreakFlag = false;
     }
+    private bool isCapital(char c)
+    {
+        if ('A' <= c && c <= 'Z') return true;
+        else return false;
+    }
 
-    
+
 }
 
 public enum Vect

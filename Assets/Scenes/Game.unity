@@ -411,6 +411,7 @@ GameObject:
   - component: {fileID: 251788098}
   - component: {fileID: 251788097}
   - component: {fileID: 251788096}
+  - component: {fileID: 251788099}
   m_Layer: 5
   m_Name: Item
   m_TagString: Untagged
@@ -450,6 +451,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  item: {fileID: 0}
   preVect: 0
   updateFlag: 0
   operationUnit: 2
@@ -462,7 +464,6 @@ MonoBehaviour:
   playerRotation: 0
   myname: {fileID: 0}
   enemyName: {fileID: 0}
-  testDemon: {fileID: 0}
 --- !u!114 &251788097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -560,6 +561,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 251788094}
   m_CullTransparentMesh: 1
+--- !u!114 &251788099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251788094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 886841dad8c9b4917beb0d6f95b5423f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &290443424
 GameObject:
   m_ObjectHideFlags: 0
@@ -1863,6 +1876,7 @@ GameObject:
   - component: {fileID: 1235150576}
   - component: {fileID: 1235150575}
   - component: {fileID: 1235150574}
+  - component: {fileID: 1235150577}
   m_Layer: 5
   m_Name: timerTime
   m_TagString: Untagged
@@ -1902,6 +1916,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  item: {fileID: 0}
   preVect: 0
   updateFlag: 0
   operationUnit: 2
@@ -1914,7 +1929,6 @@ MonoBehaviour:
   playerRotation: 0
   myname: {fileID: 0}
   enemyName: {fileID: 0}
-  testDemon: {fileID: 0}
 --- !u!114 &1235150575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2012,6 +2026,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1235150572}
   m_CullTransparentMesh: 1
+--- !u!114 &1235150577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1235150572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7e8cb9ef70854ae0b734e55e458bb59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemText: {fileID: 251788097}
 --- !u!1 &1346700868
 GameObject:
   m_ObjectHideFlags: 0
@@ -2295,6 +2322,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  item: {fileID: 0}
   preVect: 0
   updateFlag: 0
   operationUnit: 2
@@ -2307,7 +2335,6 @@ MonoBehaviour:
   playerRotation: 0
   myname: {fileID: 1689004256}
   enemyName: {fileID: 455893408}
-  testDemon: {fileID: 0}
 --- !u!1 &1751863044
 GameObject:
   m_ObjectHideFlags: 0
@@ -2337,6 +2364,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  item: {fileID: 0}
   preVect: 0
   updateFlag: 0
   operationUnit: 2
@@ -2349,7 +2377,6 @@ MonoBehaviour:
   playerRotation: 0
   myname: {fileID: 0}
   enemyName: {fileID: 0}
-  testDemon: {fileID: 0}
 --- !u!4 &1751863046
 Transform:
   m_ObjectHideFlags: 0

@@ -4,7 +4,8 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
-
+// ファイル名変えるとguidも新規生成されるからプロジェクト崩壊します。Pyayerは語字だけどこのままで。
+// Do Not Change File Name!!!!!!!!!!!
 public class PyayerScript : MonoBehaviour
 {
     protected int enemyI, enemyJ, preX, preY;
