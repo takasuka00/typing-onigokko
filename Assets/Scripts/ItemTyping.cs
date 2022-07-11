@@ -53,6 +53,9 @@ public class ItemTyping : MonoBehaviour
             }
         }
     }
+    public bool getFreezeActivate(){
+        return itemEffects[(int)EffectType.freeze].isActivated;
+    }
 
     private abstract class ItemEffect
     {

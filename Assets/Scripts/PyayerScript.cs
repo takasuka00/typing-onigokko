@@ -72,7 +72,7 @@ public class PyayerScript : MonoBehaviour
                     enemyI = 17;
                 if (enemyJ > 18)
                     enemyJ = 17;
-                if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block)
+                if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block || gameScript.item.getFreezeActivate())
                 {
                     enemyI = preX;
                     enemyJ = preY;
