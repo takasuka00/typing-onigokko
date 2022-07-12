@@ -23,7 +23,7 @@ public class ControllerConnecting : MonoBehaviour
             Debug.Log("スレッドOK in task");
             tc = new TeleCommunicator();
             tc.tryConnect();
-            Debug.Log(tc.Read());
+            Debug.Log("name is " + tc.Read());
             isNameOk= canGoGame = true;
         });
     }
@@ -32,8 +32,6 @@ public class ControllerConnecting : MonoBehaviour
     {
         if (canGoGame && isNameOk)
         {
-            Debug.Log("update");
-            // Debug.Log("opponent name is " + TeleCommunicator.opponent);
             TeleCommunicator.isGameDebugInput = false;
             SceneManager.LoadScene("Game");
         }

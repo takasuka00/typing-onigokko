@@ -28,39 +28,46 @@ public class TeleCommunicator
     public TeleCommunicator()
     {
         ipHostInfo = Dns.GetHostEntry("127.0.0.1");
+        // ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
         ipAddress = ipHostInfo.AddressList[0];
         remoteEP = new IPEndPoint(ipAddress, 11000);
     }
     public void tryConnect()
     {
-        socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
         // 接続する。失敗するとエラーで落ち、サーバ側として機能
         try // as client
         {
             socket.Connect(remoteEP);
+            socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
             Debug.Log("succes connection as client");
-            Debug.Log(Read());
-            Write("alice");
-
         }
-        catch (Exception e) // as server
+        catch (SocketException e) // as server
         {
-            Debug.Log(e.ToString());
-            Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
-            Debug.Log("making server and wating client...");
-            // ソケットの作成
-            Socket listener = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
-            // 通信の受け入れ準備
-            IPEndPoint localEndPoint = new IPEndPoint(ipAddress, 11000);
-            listener.Bind(localEndPoint);
-            listener.Listen(10);
-            // 通信の確立
-            socket = listener.Accept();
-            Debug.Log("succes connection as server");
-            Write("testname");
-            Debug.Log(Read());
+            try
+            {
+                Debug.Log(e.ToString());
+                Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
+                Debug.Log("making server and wating client...");
+                // ソケットの作成
+                Socket listener = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+                // 通信の受け入れ準備
+                IPEndPoint localEndPoint = new IPEndPoint(ipAddress, 11000);
+                listener.Bind(localEndPoint);
+                listener.Listen(10);
+                // 通信の確立
+                socket = listener.Accept();
+                Debug.Log("succes connection as server");
 
+            }
+            catch (Exception ex)
+            {
+                Debug.Log("予期せぬエラー" + ex.ToString());
+            }
         }
+    }
+    int decidePart(){
+        System.Random r = new System.Random();
+        return r.Next(0,2);
     }
     public void endSocket()
     {
@@ -100,6 +107,7 @@ public class TeleCommunicator
             return "00000000_ERROR";
         }
     }
+
     public bool isGameEnd = false;
     public static bool isGameDebugInput = true;
     private static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1" };
