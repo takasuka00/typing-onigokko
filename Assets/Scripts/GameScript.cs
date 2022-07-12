@@ -11,6 +11,8 @@ public class GameScript : MonoBehaviour
         gameStatus = GameStatus.Preparation;
         operationUnit = StgElm.Orga;
     }
+    public ItemTyping item;
+
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
     {
         { Vect.Left, (-1, 0) },
@@ -739,7 +741,8 @@ public class GameScript : MonoBehaviour
         var operationFugitive = operationUnit == StgElm.Fugitive;
         orgaField.SetActive(!operationFugitive);
         fugitiveField.SetActive(operationFugitive);
-        SelectEnglish(' ');
+        item = new ItemTyping();
+        selectEnglish(' ');
         updateFlag = false;
 
         if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
@@ -802,10 +805,30 @@ public class GameScript : MonoBehaviour
     }
     void Update()
     {
-        if (gameStatus != GameStatus.Play)
-            return;
-        var c = GetKey();
-        updateFlag = MovePlayer(SelectEnglish(c));
+
+        //if (gameStatus != GameStatus.Play)
+        //    return;
+        //var c = GetKey();
+        //updateFlag = MovePlayer(selectEnglish(c));
+
+    
+        if (Input.anyKeyDown)
+        {
+            string keyString = Input.inputString;
+            if (keyString.Length != 0)
+            {
+                Debug.Log(keyString + " is pushed");
+                char c = keyString[0];
+                if (isCapital(c))
+                {
+                    item.fillItemString(c);
+                }
+                else
+                {
+                    updateFlag = MovePlayer(selectEnglish(c));
+                }
+            }
+        }
 
         try
         {
@@ -858,7 +881,6 @@ public class GameScript : MonoBehaviour
         
     }
 
-
     char GetKey()
     {
         if (Input.anyKeyDown)
@@ -867,7 +889,6 @@ public class GameScript : MonoBehaviour
             char i = keyString[0];
             return i;
         }
-
         return ' ';
     }
 
@@ -898,23 +919,32 @@ public class GameScript : MonoBehaviour
         if (playerJ < 0)
             playerJ = 0;
         if (playerI >= fieldSize)
-            playerI = fieldSize-1;
+            playerI = fieldSize - 1;
         if (playerJ >= fieldSize)
-            playerJ = fieldSize-1;
-        if (fieldList[playerI, playerJ] == StgElm.Block)
+            playerJ = fieldSize - 1;
+        if (fieldList[playerI, playerJ] == StgElm.Block )
         {
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
+        }else{
+            // ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
         }
 
-        //  ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
         return true;
     }
 
     private void OnDestroy()
     {
         isTeleCommunicatorBreakFlag = false;
+        ControllerConnecting.listener.Stop();
     }
+    private bool isCapital(char c)
+    {
+        if ('A' <= c && c <= 'Z') return true;
+        else return false;
+    }
+
+
 }
 
 public enum Vect

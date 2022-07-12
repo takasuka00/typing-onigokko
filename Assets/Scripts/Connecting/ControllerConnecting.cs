@@ -12,14 +12,17 @@ public class ControllerConnecting : MonoBehaviour
 {
     // Start is called before the first frame update
     static public TeleCommunicator tc;
-    TcpListener listener;
+    public static TcpListener listener;
     bool canGoGame = false, isGoConnectFail = false;
     bool isNameOk = false;
 
     void Start()
     {
+        TeleCommunicator.setHostName();
+        Debug.Log(TeleCommunicator.hostName);
         Task.Run(() =>
         {
+            Debug.Log("スレッドOK in task");
             try // すでにサーバ側が存在していたらそこに接続
             {
                 var client = new TcpClient(TeleCommunicator.hostName, TeleCommunicator.portNum);
@@ -41,7 +44,7 @@ public class ControllerConnecting : MonoBehaviour
             }
             catch (Exception e) // まだサーバがなければ自分でサーバを作って待つ。
             {
-                Debug.Log(e.ToString());
+                // Debug.Log(e.ToString());
                 Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
                 Debug.Log("connection refused error is OK");
                 Debug.Log("making server and wating client...");
@@ -80,7 +83,7 @@ public class ControllerConnecting : MonoBehaviour
         if (canGoGame && isNameOk)
         {
             Debug.Log("opponent name is " + TeleCommunicator.opponent);
-            TeleCommunicator.isGameDebugInput=false;
+            TeleCommunicator.isGameDebugInput = false;
             SceneManager.LoadScene("Game");
         }
         else if (isGoConnectFail)
@@ -99,4 +102,14 @@ public class ControllerConnecting : MonoBehaviour
             SceneManager.LoadScene("Game");
         }
     }
+    private void OnDestroy()
+    {
+        listener.Stop();
+    }
+    private void OnApplicationQuit()
+    {
+        Debug.Log("通信終わり");
+        listener.Stop();
+    }
+
 }

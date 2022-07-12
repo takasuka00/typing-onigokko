@@ -5,14 +5,32 @@ using System.IO;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
+using System.Net;
 
 public class TeleCommunicator
 {
     public const int portNum = 1333;
-    public const string hostName = "localhost";
+    public static string hostName="localhost";
     public static string name = "自分", opponent = "相手";
     public StgElm part;
     NetworkStream ns;
+
+    public static void setHostName()
+    {
+        var host = Dns.GetHostEntry(Dns.GetHostName());
+        foreach (var ip in host.AddressList)
+        {
+            if (ip.AddressFamily == AddressFamily.InterNetwork)
+            {
+                hostName = ip.ToString();
+            }
+        }
+        if (hostName == null)
+        {
+            hostName = "localhost";
+            Debug.Log("host is local host");
+        }
+    }
     public TeleCommunicator(NetworkStream NS)
     {
         ns = NS;
@@ -70,12 +88,21 @@ public class TeleCommunicator
             File.WriteAllText(fileName, name + " -> " + opponent + ": " + x + ", " + y + "\n");
             isFirst = false;
         }
-        else{
-            if(!(preX==x && preY == y)){
-                File.AppendAllText(fileName, name + " -> " + opponent + ": " + x+", " + y+ "\n");
-                preX=x;preY=y;
+        else
+        {
+            if (!(preX == x && preY == y))
+            {
+                File.AppendAllText(fileName, name + " -> " + opponent + ": " + x + ", " + y + "\n");
+                preX = x; preY = y;
             }
 
-        } 
+        }
     }
+}
+
+public enum ConstProtcol
+{
+    end = 800,
+    Freeze = 600,
+
 }
