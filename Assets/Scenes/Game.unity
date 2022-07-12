@@ -2739,6 +2739,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   preVect: 0
   updateFlag: 0
+  timeLimitMinute: 0.2
   operationUnit: 2
   minute: 0
   seconds: 0

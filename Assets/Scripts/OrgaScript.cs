@@ -9,13 +9,13 @@ public class OrgaScript : PyayerScript
     {
         textObject = (GameObject)Resources.Load("Alphabet");
         int i, j = 0;
-        for (i = 0; i < 19; i++)
+        for (i = 0; i < gameScript.fieldSize; i++)
         {
-            for (j = 0; j < 19; j++)
+            for (j = 0; j < gameScript.fieldSize; j++)
                 if (gameScript.fieldList[i, j] == StgElm.Orga)
                     break;
 
-            if (j < 19 && gameScript.fieldList[i, j] == StgElm.Orga)
+            if (j < gameScript.fieldSize && gameScript.fieldList[i, j] == StgElm.Orga)
                 break;
         }
 

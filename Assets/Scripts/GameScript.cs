@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using System;
-using System.Threading;
 using Random = UnityEngine.Random;
 
 public class GameScript : MonoBehaviour
@@ -10,6 +9,7 @@ public class GameScript : MonoBehaviour
     public GameScript()
     {
         gameStatus = GameStatus.Preparation;
+        operationUnit = StgElm.Orga;
     }
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
     {
@@ -19,31 +19,30 @@ public class GameScript : MonoBehaviour
         { Vect.Up, (0, 1) },
     };
 
-    public Vect preVect;
+    [HideInInspector]public Vect preVect;
 
-    public bool updateFlag;
+    [HideInInspector]public bool updateFlag;
 
-
+    public float timeLimitMinute;
     public readonly int interval = 10;
     public readonly int fieldSize = 19;
-    static public StgElm tmp = StgElm.Orga;
-    public StgElm operationUnit = tmp;
-    [SerializeField] private int minute;
-    [SerializeField] private float seconds;
+    [HideInInspector]public StgElm operationUnit;
+    [HideInInspector][SerializeField] private int minute;
+    [HideInInspector][SerializeField] private float seconds;
     private float _oldSeconds;
     public TextMeshProUGUI timerText;
-    public bool isTeleCommunicatorBreakFlag = true;
+    [HideInInspector]public bool isTeleCommunicatorBreakFlag = true;
 
-    public int playerI;
-    public int playerJ;
-    public int playerRotation;
+    [HideInInspector]public int playerI;
+    [HideInInspector]public int playerJ;
+    [HideInInspector]public int playerRotation;
     [SerializeField]public GameObject startScreen;
     [SerializeField]public GameObject finishScreen;
     [SerializeField] public GameObject winField;
     [SerializeField] public GameObject loseField;
     [SerializeField] public GameObject fugitiveField;
     [SerializeField] public GameObject orgaField;
-
+    
     readonly List<List<string>> _englishList = new List<List<string>>
     {
         new List<string>
@@ -359,7 +358,6 @@ public class GameScript : MonoBehaviour
         new List<string> { "zoom", "zeal", "zero", "zone", "zebra" }
     };
 
-
     public Dictionary<Vect, string> WordList = new Dictionary<Vect, string>()
     {
         { Vect.Up, " " },
@@ -383,7 +381,7 @@ public class GameScript : MonoBehaviour
         }
     }
 
-    List<Vect> selectVect(Vect vector)
+    static List<Vect> SelectVect(Vect vector)
     {
         List<Vect> Vector = new List<Vect> { Vect.Up, Vect.Right, Vect.Down, Vect.Left };
 
@@ -392,9 +390,9 @@ public class GameScript : MonoBehaviour
         return Vector;
     }
 
-    Vect selectEnglish(char i)
+    Vect SelectEnglish(char i)
     {
-        List<Vect> Vector = new List<Vect> { Vect.Up, Vect.Right, Vect.Down, Vect.Left };
+        List<Vect> vector = new List<Vect> { Vect.Up, Vect.Right, Vect.Down, Vect.Left };
 
         // 初期状態の時
         if (_nowVect == Vect.None)
@@ -408,22 +406,22 @@ public class GameScript : MonoBehaviour
                 int m = _englishList[j].Count;
                 int k = Random.Range(0, m);
 
-                WordList[Vector[a]] = _englishList[j][k];
+                WordList[vector[a]] = _englishList[j][k];
 
-                List<Vect> SelectedVector = selectVect(Vector[a]);
+                List<Vect> SelectedVector = SelectVect(vector[a]);
 
                 // 被っていたら再抽選
                 while (
-                    WordList[Vector[a]][0] == WordList[SelectedVector[0]][0]
-                    | WordList[Vector[a]][0] == WordList[SelectedVector[1]][0]
-                    | WordList[Vector[a]][0] == WordList[SelectedVector[2]][0]
+                    WordList[vector[a]][0] == WordList[SelectedVector[0]][0]
+                    | WordList[vector[a]][0] == WordList[SelectedVector[1]][0]
+                    | WordList[vector[a]][0] == WordList[SelectedVector[2]][0]
                 )
                 {
                     j = Random.Range(0, n);
                     m = _englishList[j].Count;
                     k = Random.Range(0, m);
 
-                    WordList[Vector[a]] = _englishList[j][k];
+                    WordList[vector[a]] = _englishList[j][k];
                 }
             }
 
@@ -435,16 +433,16 @@ public class GameScript : MonoBehaviour
         // それ以外の時
         for (int a = 0; a < 4; a++)
         {
-            if (WordList[Vector[a]][0] == i)
+            if (WordList[vector[a]][0] == i)
             {
                 // 確かめている方向以外の方向をリストに
-                List<Vect> SelectedVector = selectVect(Vector[a]);
+                List<Vect> SelectedVector = SelectVect(vector[a]);
 
                 // 始めの一文字消す
-                WordList[Vector[a]] = WordList[Vector[a]].Remove(0, 1);
+                WordList[vector[a]] = WordList[vector[a]].Remove(0, 1);
 
                 // もし単語が打ち終わったら
-                if (WordList[Vector[a]] == "")
+                if (WordList[vector[a]] == "")
                 {
                     // 初めに一度抽選
                     int n = _englishList.Count;
@@ -452,29 +450,29 @@ public class GameScript : MonoBehaviour
                     int m = _englishList[j].Count;
                     int k = Random.Range(0, m);
 
-                    WordList[Vector[a]] = _englishList[j][k];
+                    WordList[vector[a]] = _englishList[j][k];
 
                     // 被っていたら再抽選
                     while (
-                        WordList[Vector[a]][0] == WordList[SelectedVector[0]][0]
-                        | WordList[Vector[a]][0] == WordList[SelectedVector[1]][0]
-                        | WordList[Vector[a]][0] == WordList[SelectedVector[2]][0]
+                        WordList[vector[a]][0] == WordList[SelectedVector[0]][0]
+                        | WordList[vector[a]][0] == WordList[SelectedVector[1]][0]
+                        | WordList[vector[a]][0] == WordList[SelectedVector[2]][0]
                     )
                     {
                         j = Random.Range(0, n);
                         m = _englishList[j].Count;
                         k = Random.Range(0, m);
 
-                        WordList[Vector[a]] = _englishList[j][k];
+                        WordList[vector[a]] = _englishList[j][k];
                     }
                 }
                 else
                 {
                     // 前回と違う方向に進むとき
-                    if (_nowVect != Vector[a])
+                    if (_nowVect != vector[a])
                     {
                         // 前回の方向以外をリストに
-                        List<Vect> SelectedNowVector = selectVect(_nowVect);
+                        List<Vect> SelectedNowVector = SelectVect(_nowVect);
 
                         // 一度抽選
                         int n = _englishList.Count;
@@ -502,10 +500,10 @@ public class GameScript : MonoBehaviour
                     // 一文字消した後、他の単語の一文字目と被っていたら
                     for (int b = 0; b < 3; b++)
                     {
-                        if (WordList[Vector[a]][0] == WordList[SelectedVector[b]][0])
+                        if (WordList[vector[a]][0] == WordList[SelectedVector[b]][0])
                         {
                             // 確かめている方向以外をリストに
-                            List<Vect> SVector = selectVect(Vector[b]);
+                            List<Vect> SVector = SelectVect(vector[b]);
                             List<int> list = new List<int>
                             {
                                 WordList[SVector[0]][0],
@@ -525,7 +523,7 @@ public class GameScript : MonoBehaviour
                 }
 
 
-                _nowVect = Vector[a];
+                _nowVect = vector[a];
 
                 return _nowVect;
             }
@@ -735,16 +733,13 @@ public class GameScript : MonoBehaviour
     [SerializeField] TextMeshProUGUI myname;
     [SerializeField] TextMeshProUGUI enemyName;
 
-//    private static int _enemyX = 10, _enemyY = 10;
-    [SerializeField] public GameObject testDemon;
-
     void Start()
     { 
         startScreen.SetActive(true);
         var operationFugitive = operationUnit == StgElm.Fugitive;
         orgaField.SetActive(!operationFugitive);
         fugitiveField.SetActive(operationFugitive);
-        selectEnglish(' ');
+        SelectEnglish(' ');
         updateFlag = false;
 
         if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
@@ -753,8 +748,8 @@ public class GameScript : MonoBehaviour
             //    enemyName.text = TeleCommunicator.opponent;
         }
 
-        minute = 0;
-        seconds = 0f;
+        minute = (int)timeLimitMinute;
+        seconds = (timeLimitMinute - minute)*60;
         _oldSeconds = 0f;
         //     timerText = GetComponentInChildren<TextMeshProUGUI>();
         // �v���n�u��GameObject�^�Ŏ擾
@@ -805,7 +800,48 @@ public class GameScript : MonoBehaviour
         Invoke(nameof(StartScreenClose),2f);
         
     }
+    void Update()
+    {
+        if (gameStatus != GameStatus.Play)
+            return;
+        var c = GetKey();
+        updateFlag = MovePlayer(SelectEnglish(c));
 
+        try
+        {
+            TimeUpdate(Time.deltaTime);
+            //�@�l���ς�����������e�L�X�gUI���X�V
+            if ((int)seconds != (int)_oldSeconds)
+            {
+                timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
+            }
+
+            _oldSeconds = seconds;
+            // if (enemyX != 10 && enemyY != 10)
+            //     Debug.Log(enemyX + ", " + enemyY);
+        }
+        catch
+        {
+            // ignored
+        }
+    }
+
+    void TimeUpdate(float deltaTime)
+    {
+        
+        seconds -= deltaTime;
+        if (seconds < 0f)
+        {
+            if (minute == 0)
+                gameStatus = GameStatus.OrgaWin;
+            else
+            {
+                minute--;
+                seconds += 60;   
+            }
+        }
+
+    }
     void StartScreenClose()
     {
         Destroy(startScreen);
@@ -821,36 +857,7 @@ public class GameScript : MonoBehaviour
         loseField.SetActive(!winStatus);
         
     }
-    void Update()
-    {
-        if (gameStatus != GameStatus.Play)
-            return;
-        var c = GetKey();
-        updateFlag = MovePlayer(selectEnglish(c));
 
-        try
-        {
-            seconds += Time.deltaTime;
-            if (seconds >= 60f)
-            {
-                minute++;
-                seconds = seconds - 60;
-            }
-
-            //�@�l���ς�����������e�L�X�gUI���X�V
-            if ((int)seconds != (int)_oldSeconds)
-            {
-                timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
-            }
-
-            _oldSeconds = seconds;
-            // if (enemyX != 10 && enemyY != 10)
-            //     Debug.Log(enemyX + ", " + enemyY);
-        }
-        catch (Exception)
-        {
-        }
-    }
 
     char GetKey()
     {
