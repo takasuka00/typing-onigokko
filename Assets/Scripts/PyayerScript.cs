@@ -38,7 +38,7 @@ public class PyayerScript : MonoBehaviour
         }
     }
 
-    protected void Run()
+    protected void Run() // telecommunicator スレッドで別クラスの変数扱えないからここに
     {
         Task.Run(() =>
         {
@@ -62,6 +62,11 @@ public class PyayerScript : MonoBehaviour
                     preY = enemyJ;
                     enemyI = int.Parse(strings[0]);
                     enemyJ = int.Parse(strings[1]);
+                    if(enemyI==(int)ConstProtcol.Freeze){
+                        enemyI=preX;
+                        enemyJ=preY;
+                        gameScript.item.ActivateFreeze();
+                    }
                     //Debug.Log("in Task " + enemyI + ", " + enemyJ);
                 }
                 if (enemyI < 0)

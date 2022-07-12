@@ -35,7 +35,7 @@ public class ItemTyping : MonoBehaviour
             if (key == itemEffects[usingItem].itemString[itemWordIndex])
             {
                 itemWordIndex++;
-                // ControllerConnecting.tc.Write(-600 + "," + usingItem);
+                ControllerConnecting.tc.Write(ConstProtcol.Freeze + "," + usingItem);
                 if (itemWordIndex == itemEffects[usingItem].itemString.Length)
                 {
                     itemEffects[usingItem].ActivateEffect();
@@ -56,8 +56,24 @@ public class ItemTyping : MonoBehaviour
     public bool getFreezeActivate(){
         return itemEffects[(int)EffectType.freeze].isActivated;
     }
+    public void ActivateFreeze(){
+        itemEffects[(int)EffectType.freeze].ActivateEffect();
+    }
 
-    private abstract class ItemEffect
+   
+
+    // クラスメモ
+    /*
+    相手 味方
+    Player player,opponent;
+    player=new fugitive();
+    opponent=new Orga();
+
+
+    */
+}
+
+abstract class ItemEffect
     {
         protected GameObject me, opponent;
         protected GameScript gameScript;
@@ -71,7 +87,9 @@ public class ItemTyping : MonoBehaviour
             // me = (GameObject)Resources.Load("Misaki_win_humanoid");
         }
     }
-    class Freeze : ItemEffect
+    
+
+class Freeze : ItemEffect
     {
         [SerializeField]
         // [Tooltip("発生させるエフェクト(パーティクル)")]
@@ -141,14 +159,3 @@ public class ItemTyping : MonoBehaviour
             );
         }
     }
-
-    // クラスメモ
-    /*
-    相手 味方
-    Player player,opponent;
-    player=new fugitive();
-    opponent=new Orga();
-
-
-    */
-}
