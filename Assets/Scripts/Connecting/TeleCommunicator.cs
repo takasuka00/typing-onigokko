@@ -10,7 +10,7 @@ using System.Net;
 public class TeleCommunicator
 {
     public const int portNum = 1333;
-    public static string hostName="localhost";
+    public static string hostName="192.168.1.4";
     public static string name = "自分", opponent = "相手";
     public StgElm part;
     NetworkStream ns;

@@ -101,4 +101,8 @@ public class ControllerConnecting : MonoBehaviour
             SceneManager.LoadScene("Game");
         }
     }
+    private void OnDestroy()
+    {
+        listener.Stop();
+    }
 }
