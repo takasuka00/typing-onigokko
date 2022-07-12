@@ -2,10 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using System;
+using System.Threading;
 using Random = UnityEngine.Random;
 
 public class GameScript : MonoBehaviour
 {
+    public GameScript()
+    {
+        gameStatus = GameStatus.Preparation;
+    }
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
     {
         { Vect.Left, (-1, 0) },
@@ -32,8 +37,14 @@ public class GameScript : MonoBehaviour
     public int playerI;
     public int playerJ;
     public int playerRotation;
+    [SerializeField]public GameObject startScreen;
+    [SerializeField]public GameObject finishScreen;
+    [SerializeField] public GameObject winField;
+    [SerializeField] public GameObject loseField;
+    [SerializeField] public GameObject fugitiveField;
+    [SerializeField] public GameObject orgaField;
 
-    List<List<string>> EnglishList = new List<List<string>>
+    readonly List<List<string>> _englishList = new List<List<string>>
     {
         new List<string>
         {
@@ -357,7 +368,20 @@ public class GameScript : MonoBehaviour
         { Vect.Left, " " },
     };
 
-    Vect NowVect = Vect.None;
+    private Vect _nowVect = Vect.None;
+    private GameStatus _gameStatus;
+    public GameStatus gameStatus
+    {
+        get => _gameStatus;
+        set
+        {
+            _gameStatus = value;
+            if (value == GameStatus.FugitiveWin || value == GameStatus.OrgaWin)
+            {
+                GameFinish();
+            }
+        }
+    }
 
     List<Vect> selectVect(Vect vector)
     {
@@ -373,18 +397,18 @@ public class GameScript : MonoBehaviour
         List<Vect> Vector = new List<Vect> { Vect.Up, Vect.Right, Vect.Down, Vect.Left };
 
         // 初期状態の時
-        if (NowVect == Vect.None)
+        if (_nowVect == Vect.None)
         {
             // 頭文字が被らないようにランダムで単語設定
             for (int a = 0; a < 4; a++)
             {
                 // 初めに一度抽選
-                int n = EnglishList.Count;
+                int n = _englishList.Count;
                 int j = Random.Range(0, n);
-                int m = EnglishList[j].Count;
+                int m = _englishList[j].Count;
                 int k = Random.Range(0, m);
 
-                WordList[Vector[a]] = EnglishList[j][k];
+                WordList[Vector[a]] = _englishList[j][k];
 
                 List<Vect> SelectedVector = selectVect(Vector[a]);
 
@@ -396,16 +420,16 @@ public class GameScript : MonoBehaviour
                 )
                 {
                     j = Random.Range(0, n);
-                    m = EnglishList[j].Count;
+                    m = _englishList[j].Count;
                     k = Random.Range(0, m);
 
-                    WordList[Vector[a]] = EnglishList[j][k];
+                    WordList[Vector[a]] = _englishList[j][k];
                 }
             }
 
             //  仮でRightに設定
-            NowVect = Vect.Right;
-            return NowVect;
+            _nowVect = Vect.Right;
+            return _nowVect;
         }
 
         // それ以外の時
@@ -423,12 +447,12 @@ public class GameScript : MonoBehaviour
                 if (WordList[Vector[a]] == "")
                 {
                     // 初めに一度抽選
-                    int n = EnglishList.Count;
+                    int n = _englishList.Count;
                     int j = Random.Range(0, n);
-                    int m = EnglishList[j].Count;
+                    int m = _englishList[j].Count;
                     int k = Random.Range(0, m);
 
-                    WordList[Vector[a]] = EnglishList[j][k];
+                    WordList[Vector[a]] = _englishList[j][k];
 
                     // 被っていたら再抽選
                     while (
@@ -438,40 +462,40 @@ public class GameScript : MonoBehaviour
                     )
                     {
                         j = Random.Range(0, n);
-                        m = EnglishList[j].Count;
+                        m = _englishList[j].Count;
                         k = Random.Range(0, m);
 
-                        WordList[Vector[a]] = EnglishList[j][k];
+                        WordList[Vector[a]] = _englishList[j][k];
                     }
                 }
                 else
                 {
                     // 前回と違う方向に進むとき
-                    if (NowVect != Vector[a])
+                    if (_nowVect != Vector[a])
                     {
                         // 前回の方向以外をリストに
-                        List<Vect> SelectedNowVector = selectVect(NowVect);
+                        List<Vect> SelectedNowVector = selectVect(_nowVect);
 
                         // 一度抽選
-                        int n = EnglishList.Count;
+                        int n = _englishList.Count;
                         int j = Random.Range(0, n);
-                        int m = EnglishList[j].Count;
+                        int m = _englishList[j].Count;
                         int k = Random.Range(0, m);
 
-                        WordList[NowVect] = EnglishList[j][k];
+                        WordList[_nowVect] = _englishList[j][k];
 
                         // 前回進んだ方向の単語を被ってたら再抽選
                         while (
-                            WordList[NowVect][0] == WordList[SelectedNowVector[0]][0]
-                            | WordList[NowVect][0] == WordList[SelectedNowVector[1]][0]
-                            | WordList[NowVect][0] == WordList[SelectedNowVector[2]][0]
+                            WordList[_nowVect][0] == WordList[SelectedNowVector[0]][0]
+                            | WordList[_nowVect][0] == WordList[SelectedNowVector[1]][0]
+                            | WordList[_nowVect][0] == WordList[SelectedNowVector[2]][0]
                         )
                         {
                             j = Random.Range(0, n);
-                            m = EnglishList[j].Count;
+                            m = _englishList[j].Count;
                             k = Random.Range(0, m);
 
-                            WordList[NowVect] = EnglishList[j][k];
+                            WordList[_nowVect] = _englishList[j][k];
                         }
                     }
 
@@ -489,21 +513,21 @@ public class GameScript : MonoBehaviour
                                 WordList[SVector[2]][0],
                             };
                             list.Sort();
-                            int num = Random.Range(0, EnglishList.Count - 3);
+                            int num = Random.Range(0, _englishList.Count - 3);
                             foreach (var n in list)
                                 if (n <= num)
                                     num++;
-                            int m = EnglishList[num].Count;
+                            int m = _englishList[num].Count;
                             int k = Random.Range(0, m);
-                            WordList[SelectedVector[b]] = EnglishList[num][k];
+                            WordList[SelectedVector[b]] = _englishList[num][k];
                         }
                     }
                 }
 
 
-                NowVect = Vector[a];
+                _nowVect = Vector[a];
 
-                return NowVect;
+                return _nowVect;
             }
         }
 
@@ -518,106 +542,208 @@ public class GameScript : MonoBehaviour
             StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
         },
         {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
             StgElm.None, StgElm.None, StgElm.Block
         },
         {
-            StgElm.Block, StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.Block
         },
         {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.Block, StgElm.None, StgElm.Exit
+        },
+        {
+            StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
+            StgElm.Block, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
             StgElm.None, StgElm.None, StgElm.Block
         },
         {
-            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
             StgElm.None, StgElm.Block, StgElm.Block
         },
         {
-            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block,
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.Block, StgElm.Block, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.Orga, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.None, StgElm.None, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.None, StgElm.Block, StgElm.Block
+        },
+        {
+            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None,
             StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
             StgElm.None, StgElm.None, StgElm.Block
         },
         {
-            StgElm.Exit, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.Block, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
-            StgElm.Block, StgElm.None, StgElm.Orga, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-            StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.Block,
             StgElm.Block, StgElm.None, StgElm.Block
         },
         {
             StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.Block
-        },
-        {
-            StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
             StgElm.None, StgElm.None, StgElm.Block
         },
         {
             StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
-            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block,
-            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
+            StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block, StgElm.Block
         }
     };
+    // public StgElm[,] fieldList = new StgElm[19, 19]
+    // {
+    //     {
+    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
+    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
+    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.Block, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Exit, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.Block, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
+    //         StgElm.Block, StgElm.None, StgElm.Orga, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
+    //         StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.Block, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
+    //         StgElm.None, StgElm.None, StgElm.Block
+    //     },
+    //     {
+    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
+    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block,
+    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
+    //     }
+    // };
 
     // Use this for initialization
     [SerializeField] TextMeshProUGUI myname;
     [SerializeField] TextMeshProUGUI enemyName;
 
-    private static int _enemyX = 10, _enemyY = 10;
+//    private static int _enemyX = 10, _enemyY = 10;
     [SerializeField] public GameObject testDemon;
 
     void Start()
-    {
+    { 
+        startScreen.SetActive(true);
+        var operationFugitive = operationUnit == StgElm.Fugitive;
+        orgaField.SetActive(!operationFugitive);
+        fugitiveField.SetActive(operationFugitive);
         selectEnglish(' ');
         updateFlag = false;
 
@@ -634,6 +760,7 @@ public class GameScript : MonoBehaviour
         // �v���n�u��GameObject�^�Ŏ擾
         GameObject cube = (GameObject)Resources.Load("Cube");
         GameObject exit = (GameObject)Resources.Load("CubeExit");
+        GameObject clearCube = (GameObject)Resources.Load("ClearCube");
         // �v���n�u�����ɁA�C���X�^���X�𐶐��A
         //Instantiate(obj1, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity);
 
@@ -668,12 +795,36 @@ public class GameScript : MonoBehaviour
                         Instantiate(exit, new Vector3(i * interval - 90, 5.0f, j * interval - 90), Quaternion.identity);
                         break;
                 }
+
+                if (fieldList[i,j] != StgElm.Block)
+                {
+                    Instantiate(clearCube, new Vector3(i * interval - 90, 5.0f, j * interval - 90), Quaternion.identity);
+                }
             }
         }
+        Invoke(nameof(StartScreenClose),2f);
+        
     }
 
+    void StartScreenClose()
+    {
+        Destroy(startScreen);
+        gameStatus = GameStatus.Play;
+    }
+
+    void GameFinish()
+    {
+        finishScreen.SetActive(true);
+        var winStatus = gameStatus == GameStatus.FugitiveWin && operationUnit == StgElm.Fugitive ||
+                        gameStatus == GameStatus.OrgaWin && operationUnit == StgElm.Orga;
+        winField.SetActive(winStatus);
+        loseField.SetActive(!winStatus);
+        
+    }
     void Update()
     {
+        if (gameStatus != GameStatus.Play)
+            return;
         var c = GetKey();
         updateFlag = MovePlayer(selectEnglish(c));
 
@@ -777,3 +928,10 @@ public enum StgElm
     Exit
 }
 
+public enum GameStatus
+{
+    Preparation,
+    Play,
+    FugitiveWin,
+    OrgaWin,
+}
