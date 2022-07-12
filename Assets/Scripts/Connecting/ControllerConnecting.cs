@@ -22,6 +22,7 @@ public class ControllerConnecting : MonoBehaviour
         // Debug.Log(TeleCommunicator.hostName);
         Task.Run(() =>
         {
+            Debug.Log("スレッドOK in task");
             try // すでにサーバ側が存在していたらそこに接続
             {
                 var client = new TcpClient(TeleCommunicator.hostName, TeleCommunicator.portNum);
@@ -43,7 +44,7 @@ public class ControllerConnecting : MonoBehaviour
             }
             catch (Exception e) // まだサーバがなければ自分でサーバを作って待つ。
             {
-                Debug.Log(e.ToString());
+                // Debug.Log(e.ToString());
                 Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
                 Debug.Log("connection refused error is OK");
                 Debug.Log("making server and wating client...");

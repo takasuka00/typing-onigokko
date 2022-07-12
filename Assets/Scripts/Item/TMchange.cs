@@ -7,7 +7,7 @@ public class TMchange : MonoBehaviour
 {
     // Start is called before the first frame update
     TextMeshProUGUI itemText;
-    static string str="FREEZEiii";
+    static string str="FREEZE";
     void Start()
     {
         itemText = GetComponent<TextMeshProUGUI>();
