@@ -36,6 +36,7 @@ public class OrgaScript : PyayerScript
     // Update is called once per frame
     void Update()
     {
+        if (gameScript.gameStatus != GameStatus.Play)   return;
         if (gameScript.operationUnit == StgElm.Orga)
         {
             if (gameScript.preVect == Vect.None)

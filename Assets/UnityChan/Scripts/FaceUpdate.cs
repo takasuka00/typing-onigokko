@@ -70,8 +70,8 @@ namespace UnityChan
 		void ChangeFace (string str)
 		{
 			isKeepFace = true;
-			// current = 1;
-			// anim.CrossFade (str, 0);
+			current = 1;
+//			anim.CrossFade (str, 0);
 		}
 	}
 }

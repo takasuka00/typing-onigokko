@@ -35,8 +35,8 @@ public class FugitiveScript : PyayerScript
     // Update is called once per frame
     void Update()
     {
-        
-        if (gameScript.operationUnit == StgElm.Fugitive)
+        if (gameScript.gameStatus != GameStatus.Play)   return;
+            if (gameScript.operationUnit == StgElm.Fugitive)
         {
             if (gameScript.preVect == Vect.None)
                 UpdateText();
@@ -63,9 +63,11 @@ public class FugitiveScript : PyayerScript
         if (other.name == "SD_unitychan_generic")
         {
             Debug.Log("追跡者の勝利");
+            gameScript.gameStatus = GameStatus.OrgaWin;
         }
         else if (other.name == "CubeExit(Clone)")
         {
+            gameScript.gameStatus = GameStatus.FugitiveWin;
             Debug.Log("逃走者の勝利");
         }
     }
