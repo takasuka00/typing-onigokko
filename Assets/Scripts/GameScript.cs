@@ -936,7 +936,6 @@ public class GameScript : MonoBehaviour
     private void OnDestroy()
     {
         isTeleCommunicatorBreakFlag = false;
-        ControllerConnecting.listener.Stop();
     }
     private bool isCapital(char c)
     {

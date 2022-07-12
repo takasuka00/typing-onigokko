@@ -6,41 +6,74 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Net;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 public class TeleCommunicator
 {
+    // IPHostEntry ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
+    IPHostEntry ipHostInfo;
+    IPAddress ipAddress;
+    IPEndPoint remoteEP;
+    public Socket socket;
+
     public const int portNum = 1333;
-    public static string hostName="localhost";
+    public static string hostName = "localhost";
     public static string name = "自分", opponent = "相手";
     public StgElm part;
     NetworkStream ns;
 
-    public static void setHostName()
+
+    public TeleCommunicator()
     {
-        var host = Dns.GetHostEntry(Dns.GetHostName());
-        foreach (var ip in host.AddressList)
+        ipHostInfo = Dns.GetHostEntry("127.0.0.1");
+        ipAddress = ipHostInfo.AddressList[0];
+        remoteEP = new IPEndPoint(ipAddress, 11000);
+    }
+    public void tryConnect()
+    {
+        socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+        // 接続する。失敗するとエラーで落ち、サーバ側として機能
+        try // as client
         {
-            if (ip.AddressFamily == AddressFamily.InterNetwork)
-            {
-                hostName = ip.ToString();
-            }
+            socket.Connect(remoteEP);
+            Debug.Log("succes connection as client");
+            Debug.Log(Read());
+            Write("alice");
+
         }
-        if (hostName == null)
+        catch (Exception e) // as server
         {
-            hostName = "localhost";
-            Debug.Log("host is local host");
+            Debug.Log(e.ToString());
+            Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
+            Debug.Log("making server and wating client...");
+            // ソケットの作成
+            Socket listener = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+            // 通信の受け入れ準備
+            IPEndPoint localEndPoint = new IPEndPoint(ipAddress, 11000);
+            listener.Bind(localEndPoint);
+            listener.Listen(10);
+            // 通信の確立
+            socket = listener.Accept();
+            Debug.Log("succes connection as server");
+            Write("testname");
+            Debug.Log(Read());
+
         }
     }
-    public TeleCommunicator(NetworkStream NS)
+    public void endSocket()
     {
-        ns = NS;
+        // ソケットの終了
+        socket.Shutdown(SocketShutdown.Both);
+        socket.Close();
     }
     public void Write(string str)
     {
         try
         {
-            byte[] bytes = Encoding.ASCII.GetBytes(str);
-            ns?.Write(bytes, 0, bytes.Length);
+            byte[] message = Encoding.UTF8.GetBytes(str);
+            socket.Send(message);
         }
         catch (Exception e)
         {
@@ -52,13 +85,14 @@ public class TeleCommunicator
         byte[] bytes = new byte[1024];
         try
         {
-            int tmp;
+            string data;
             while (true)
             {
-                tmp = ns!.Read(bytes, 0, bytes.Length);
-                if (tmp != 0) break;
+                int bytesRec = socket.Receive(bytes);
+                data = Encoding.UTF8.GetString(bytes, 0, bytesRec);
+                if (data.Length != 0) break;
             }
-            return Encoding.ASCII.GetString(bytes, 0, tmp);
+            return data;
         }
         catch (Exception e)
         {
