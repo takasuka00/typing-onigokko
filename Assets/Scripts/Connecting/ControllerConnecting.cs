@@ -18,6 +18,8 @@ public class ControllerConnecting : MonoBehaviour
 
     void Start()
     {
+        // TeleCommunicator.setHostName();
+        // Debug.Log(TeleCommunicator.hostName);
         Task.Run(() =>
         {
             try // すでにサーバ側が存在していたらそこに接続
@@ -98,5 +100,9 @@ public class ControllerConnecting : MonoBehaviour
             TeleCommunicator.isGameDebugInput = true;
             SceneManager.LoadScene("Game");
         }
+    }
+    private void OnDestroy()
+    {
+        listener.Stop();
     }
 }

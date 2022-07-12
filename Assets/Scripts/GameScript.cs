@@ -785,9 +785,10 @@ public class GameScript : MonoBehaviour
         {
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
+        }else{
+            ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
         }
 
-        //  ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
         return true;
     }
 
