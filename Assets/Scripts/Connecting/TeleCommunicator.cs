@@ -13,6 +13,12 @@ public class TeleCommunicator
     public static string name = "自分", opponent = "相手";
     public StgElm part;
     NetworkStream ns;
+    public enum ConstProcol
+    {
+        end = 800,
+        item=600,
+
+    }
     public TeleCommunicator(NetworkStream NS)
     {
         ns = NS;
