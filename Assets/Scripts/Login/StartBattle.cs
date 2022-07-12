@@ -1,9 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-//using TMPro.EditorUtilities;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 public class StartBattle : MonoBehaviour
@@ -15,10 +11,14 @@ public class StartBattle : MonoBehaviour
     {
         string name = inputField.GetComponent<TMP_InputField>().text;
 
-        if(name==""){
-                    obj.SetActive(true);
-        } else {
-            TeleCommunicator.name=name;
+        if (name == "")
+        {
+            obj.SetActive(true);
+            inputField.Select();
+        }
+        else
+        {
+            TeleCommunicator.name = name;
             SceneManager.LoadScene("ConnectingScene");
         }
     }
