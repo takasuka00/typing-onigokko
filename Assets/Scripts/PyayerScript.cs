@@ -4,8 +4,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
-// ファイル名変えるとguidも新規生成されるからプロジェクト崩壊します。Pyayerは語字だけどこのままで。
-// Do Not Change File Name!!!!!!!!!!!
+
 public class PyayerScript : MonoBehaviour
 {
     protected int enemyI, enemyJ, preX, preY;
@@ -72,7 +71,7 @@ public class PyayerScript : MonoBehaviour
                     enemyI = 17;
                 if (enemyJ > 18)
                     enemyJ = 17;
-                if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block || gameScript.item.getFreezeActivate())
+                if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block)
                 {
                     enemyI = preX;
                     enemyJ = preY;

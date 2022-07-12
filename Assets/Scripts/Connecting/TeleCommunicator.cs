@@ -9,16 +9,10 @@ using System.Threading;
 public class TeleCommunicator
 {
     public const int portNum = 1333;
-    public const string hostName = "localhost";
+    public const string hostName = "192.168.1.6";
     public static string name = "自分", opponent = "相手";
     public StgElm part;
     NetworkStream ns;
-    public enum ConstProcol
-    {
-        end = 800,
-        item=600,
-
-    }
     public TeleCommunicator(NetworkStream NS)
     {
         ns = NS;
