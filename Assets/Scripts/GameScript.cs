@@ -9,7 +9,7 @@ public class GameScript : MonoBehaviour
     public GameScript()
     {
         gameStatus = GameStatus.Preparation;
-        operationUnit = StgElm.Orga;
+        operationUnit = ControllerConnecting.tc.part;
     }
     public ItemTyping item;
 

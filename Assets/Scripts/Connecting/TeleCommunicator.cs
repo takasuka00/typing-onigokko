@@ -61,6 +61,7 @@ public class TeleCommunicator
                     if (ip.AddressFamily == AddressFamily.InterNetwork)
                     {
                         Console.WriteLine("IP Address = " + ip.ToString());
+                        Debug.Log("IP Address = " + ip.ToString());
                     }
                 }
                 // ソケットの作成
