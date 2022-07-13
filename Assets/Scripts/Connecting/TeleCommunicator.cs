@@ -47,7 +47,7 @@ public class TeleCommunicator
             string x = Read();
             string[] strs = x.Split(',');
             opponent = strs[0];
-            part = (strs[1] == "Fugitive" ? StgElm.Orga : StgElm.Fugitive);
+            part = (strs[1] == "Fugitive" ? StgElm.Fugitive: StgElm.Orga);
             Write(name + "," + part);
             Debug.Log("You are "+part + " and opponent name is "+ opponent);
             return true;
@@ -85,7 +85,8 @@ public class TeleCommunicator
 
                 System.Random r = new System.Random();
                 part = r.Next(0, 2) == 0 ? StgElm.Fugitive : StgElm.Orga;
-                Write(TeleCommunicator.name + "," + part);
+                StgElm oppPart=part==StgElm.Fugitive? StgElm.Orga: StgElm.Fugitive;
+                Write(TeleCommunicator.name + "," + oppPart);
                 string x = Read();
                 string[] strs = x.Split(',');
                 opponent = strs[0];
