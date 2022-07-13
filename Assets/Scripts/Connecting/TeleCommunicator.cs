@@ -52,8 +52,8 @@ public class TeleCommunicator
                 // Debug.Log(e.ToString());
                 Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
                 Debug.Log("making server and wating client...");
-                ipHostInfo = Dns.GetHostEntry("127.0.0.1");
-                // ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
+                // ipHostInfo = Dns.GetHostEntry("127.0.0.1");
+                ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
                 ipAddress = ipHostInfo.AddressList[0];
                 remoteEP = new IPEndPoint(ipAddress, 11000);
                 foreach (var ip in ipHostInfo.AddressList)
