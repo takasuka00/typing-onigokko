@@ -392,7 +392,7 @@ public class GameScript : MonoBehaviour
         return Vector;
     }
 
-    Vect SelectEnglish(char i)
+    Vect selectEnglish(char i)
     {
         List<Vect> vector = new List<Vect> { Vect.Up, Vect.Right, Vect.Down, Vect.Left };
 
