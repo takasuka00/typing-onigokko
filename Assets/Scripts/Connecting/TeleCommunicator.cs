@@ -18,50 +18,83 @@ public class TeleCommunicator
     IPEndPoint remoteEP;
     public Socket socket;
 
-    public const int portNum = 1333;
-    public static string hostName = "localhost";
-    public static string name = "自分", opponent = "相手";
+    public static string name = "me", opponent = "相手";
     public StgElm part;
     NetworkStream ns;
 
-
-    public TeleCommunicator()
+    public bool tryConnect()
     {
-        ipHostInfo = Dns.GetHostEntry("127.0.0.1");
-        ipAddress = ipHostInfo.AddressList[0];
-        remoteEP = new IPEndPoint(ipAddress, 11000);
-    }
-    public void tryConnect()
-    {
-        socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
         // 接続する。失敗するとエラーで落ち、サーバ側として機能
         try // as client
         {
+            string ipAddressString = File.ReadAllLines("ip_text.txt")[0];
+            ipHostInfo = Dns.GetHostEntry(ipAddressString);
+            ipAddress = ipHostInfo.AddressList[0];
+            remoteEP = new IPEndPoint(ipAddress, 11000);
+
+            socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
             socket.Connect(remoteEP);
             Debug.Log("succes connection as client");
-            Debug.Log(Read());
-            Write("alice");
+
+            string x = Read();
+            string[] strs = x.Split(',');
+            opponent = strs[0];
+            part = (strs[1] == "Fugitive" ? StgElm.Orga : StgElm.Fugitive);
+            Write(name + "," + part);
+            Debug.Log("You are "+part + " and opponent name is "+ opponent);
+            return true;
 
         }
-        catch (Exception e) // as server
+        catch (SocketException ) // as server
         {
-            Debug.Log(e.ToString());
-            Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
-            Debug.Log("making server and wating client...");
-            // ソケットの作成
-            Socket listener = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
-            // 通信の受け入れ準備
-            IPEndPoint localEndPoint = new IPEndPoint(ipAddress, 11000);
-            listener.Bind(localEndPoint);
-            listener.Listen(10);
-            // 通信の確立
-            socket = listener.Accept();
-            Debug.Log("succes connection as server");
-            Write("testname");
-            Debug.Log(Read());
+            try
+            {
+                // Debug.Log(e.ToString());
+                Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
+                Debug.Log("making server and wating client...");
+                ipHostInfo = Dns.GetHostEntry("127.0.0.1");
+                // ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
+                ipAddress = ipHostInfo.AddressList[0];
+                remoteEP = new IPEndPoint(ipAddress, 11000);
+                foreach (var ip in ipHostInfo.AddressList)
+                {
+                    if (ip.AddressFamily == AddressFamily.InterNetwork)
+                    {
+                        Console.WriteLine("IP Address = " + ip.ToString());
+                    }
+                }
+                // ソケットの作成
+                socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+                // 通信の受け入れ準備
+                IPEndPoint localEndPoint = new IPEndPoint(ipAddress, 11000);
+                socket.Bind(localEndPoint);
+                socket.Listen(10);
+                // 通信の確立
+                socket = socket.Accept();
+                Debug.Log("succes connection as server");
 
+                System.Random r = new System.Random();
+                part = r.Next(0, 2) == 0 ? StgElm.Fugitive : StgElm.Orga;
+                Write(TeleCommunicator.name + "," + part);
+                string x = Read();
+                string[] strs = x.Split(',');
+                opponent = strs[0];
+                Debug.Log("You are "+part + " and opponent name is "+ opponent);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Debug.Log("予期せぬエラー" + ex.ToString());
+            }
         }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message);
+            Debug.Log(e.Message);
+        }
+        return false;
     }
+
     public void endSocket()
     {
         // ソケットの終了
@@ -70,14 +103,23 @@ public class TeleCommunicator
     }
     public void Write(string str)
     {
-        try
+        if (isGameDebugInput)
         {
-            byte[] message = Encoding.UTF8.GetBytes(str);
-            socket.Send(message);
+            Debug.Log("DebugMode is true");
         }
-        catch (Exception e)
+        else
         {
-            Console.WriteLine(e.ToString());
+            try
+            {
+                byte[] message = Encoding.UTF8.GetBytes(str);
+                socket.Send(message);
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.ToString());
+                Debug.Log(e.ToString());
+                SceneManager.LoadScene("ConnectingFailed");
+            }
         }
     }
     public string Read()
@@ -100,8 +142,9 @@ public class TeleCommunicator
             return "00000000_ERROR";
         }
     }
+
     public bool isGameEnd = false;
-    public static bool isGameDebugInput = true;
+    public static bool isGameDebugInput = false;
     private static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1" };
     private static int di = 0;
     public static string ReadDebug()
@@ -111,26 +154,6 @@ public class TeleCommunicator
         di = r.Next(0, debugInput.Length);
         String ret = debugInput[di];
         return ret;
-    }
-    private static string fileName = "receiveLog.txt";
-    private static bool isFirst = true;
-    private static int preX, preY;
-    public static void WriteDebug(int x, int y)
-    {
-        if (isFirst)
-        {
-            File.WriteAllText(fileName, name + " -> " + opponent + ": " + x + ", " + y + "\n");
-            isFirst = false;
-        }
-        else
-        {
-            if (!(preX == x && preY == y))
-            {
-                File.AppendAllText(fileName, name + " -> " + opponent + ": " + x + ", " + y + "\n");
-                preX = x; preY = y;
-            }
-
-        }
     }
 }
 

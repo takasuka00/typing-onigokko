@@ -35,7 +35,7 @@ public class ItemTyping : MonoBehaviour
             if (key == itemEffects[usingItem].itemString[itemWordIndex])
             {
                 itemWordIndex++;
-                // ControllerConnecting.tc.Write(ConstProtcol.Freeze + "," + usingItem);
+                ControllerConnecting.tc.Write(ConstProtcol.Freeze + "," + usingItem);
                 if (itemWordIndex == itemEffects[usingItem].itemString.Length)
                 {
                     itemEffects[usingItem].ActivateEffect();
