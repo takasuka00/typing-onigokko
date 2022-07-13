@@ -834,7 +834,6 @@ public class GameScript : MonoBehaviour
             string keyString = Input.inputString;
             if (keyString.Length != 0)
             {
-                Debug.Log(keyString + " is pushed");
                 char c = keyString[0];
                 if (isCapital(c))
                 {
@@ -915,9 +914,10 @@ public class GameScript : MonoBehaviour
         {
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
-        }else{
-            // ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
         }
+        Debug.Log(playerI+","+playerJ);
+        ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
+
 
         return true;
     }
