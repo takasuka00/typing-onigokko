@@ -378,6 +378,8 @@ public class GameScript : MonoBehaviour
             _gameStatus = value;
             if (value == GameStatus.FugitiveWin || value == GameStatus.OrgaWin)
             {
+                Debug.Log(GameStatus.FugitiveWin + " , "+ GameStatus.OrgaWin);
+                Debug.Log("you are "+ControllerConnecting.tc.part +"and  opponent name is "+ TeleCommunicator.opponent);
                 GameFinish();
             }
         }
@@ -386,9 +388,7 @@ public class GameScript : MonoBehaviour
     static List<Vect> SelectVect(Vect vector)
     {
         List<Vect> Vector = new List<Vect> { Vect.Up, Vect.Right, Vect.Down, Vect.Left };
-
         Vector.Remove(vector);
-
         return Vector;
     }
 
@@ -744,12 +744,6 @@ public class GameScript : MonoBehaviour
         item = new ItemTyping();
         selectEnglish(' ');
         updateFlag = false;
-
-        if (TeleCommunicator.name != null && TeleCommunicator.opponent != null)
-        {
-            //    myname.text = TeleCommunicator.name;
-            //    enemyName.text = TeleCommunicator.opponent;
-        }
 
         minute = (int)timeLimitMinute;
         seconds = (timeLimitMinute - minute)*60;
