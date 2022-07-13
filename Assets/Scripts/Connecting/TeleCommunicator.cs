@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 
 public class TeleCommunicator
 {
+    public static bool allThreadbreak=false; 
     // IPHostEntry ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
     IPHostEntry ipHostInfo;
     IPAddress ipAddress;
@@ -20,19 +21,26 @@ public class TeleCommunicator
 
     public static string name = "me", opponent = "相手";
     public StgElm part;
-    NetworkStream ns;
-
+    bool isServer=false;
     public bool tryConnect()
     {
         // 接続する。失敗するとエラーで落ち、サーバ側として機能
         try // as client
         {
             string ipAddressString = File.ReadAllLines("ip_text.txt")[0];
+            Debug.Log("try connecting " + ipAddressString);
             ipHostInfo = Dns.GetHostEntry(ipAddressString);
             ipAddress = ipHostInfo.AddressList[0];
             remoteEP = new IPEndPoint(ipAddress, 11000);
 
             socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+            // Task.Run(()=>{
+            //     Thread.Sleep(30);
+            //     if(!isServer){
+                    
+            //         throw new SocketException();
+            //     }
+            // });
             socket.Connect(remoteEP);
             Debug.Log("succes connection as client");
 
@@ -47,6 +55,7 @@ public class TeleCommunicator
         }
         catch (SocketException ) // as server
         {
+            isServer=true;
             try
             {
                 // Debug.Log(e.ToString());

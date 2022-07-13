@@ -10,7 +10,6 @@ public class opponent : MonoBehaviour
     {
         itemText = GetComponent<TextMeshProUGUI>();
         itemText.text=TeleCommunicator.opponent;
-        Debug.Log(itemText.text);
     }
 
     // Update is called once per frame

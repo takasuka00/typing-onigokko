@@ -42,7 +42,7 @@ public class PlayerScript : MonoBehaviour
     {
         Task.Run(() =>
         {
-            while (gameScript.isTeleCommunicatorBreakFlag)
+            while (gameScript.isTeleCommunicatorBreakFlag || !TeleCommunicator.allThreadbreak)
             {
                 string tmp;
                 if (TeleCommunicator.isGameDebugInput)
@@ -98,5 +98,8 @@ public class PlayerScript : MonoBehaviour
 
             textObjectList[vector.Key] = list;
         }
+    }
+    void OnDestroy(){
+        TeleCommunicator.allThreadbreak=true;
     }
 }
