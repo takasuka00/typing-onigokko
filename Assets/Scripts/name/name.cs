@@ -10,8 +10,6 @@ public class name : MonoBehaviour
     {
         itemText = GetComponent<TextMeshProUGUI>();
         itemText.text=TeleCommunicator.name;
-        Debug.Log(itemText.text);
-        Debug.Log(TeleCommunicator.name+"TC name");
     }
 
     // Update is called once per frame

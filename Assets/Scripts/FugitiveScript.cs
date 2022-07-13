@@ -53,7 +53,6 @@ public class FugitiveScript : PlayerScript
         else if (gameScript.operationUnit == StgElm.Orga)
         {
             transform.position = new Vector3(enemyI * 10 - 90, 0.0f, enemyJ * 10 - 90);
-          //  ControllerConnecting.tc.Write(gameScript.playerI+","+gameScript.playerJ);
         }
     }
 
