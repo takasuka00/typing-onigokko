@@ -942,7 +942,10 @@ public class GameScript : MonoBehaviour
         if ('A' <= c && c <= 'Z') return true;
         else return false;
     }
-
+    private void OnApplicationQuit()
+    {
+        isTeleCommunicatorBreakFlag=false;
+    }
 
 }
 
