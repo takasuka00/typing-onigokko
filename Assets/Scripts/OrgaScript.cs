@@ -1,7 +1,7 @@
 using System.Threading;
 using UnityEngine;
 
-public class OrgaScript : PyayerScript
+public class OrgaScript : PlayerScript
 {
 
     // Start is called before the first frame update
@@ -18,7 +18,6 @@ public class OrgaScript : PyayerScript
             if (j < gameScript.fieldSize && gameScript.fieldList[i, j] == StgElm.Orga)
                 break;
         }
-
         enemyI = i;
         enemyJ = j;
         if (gameScript.operationUnit == StgElm.Fugitive)
@@ -53,7 +52,7 @@ public class OrgaScript : PyayerScript
         else if (gameScript.operationUnit == StgElm.Fugitive)
         {
             transform.position = new Vector3(enemyI * 10 - 90, 0.0f, enemyJ * 10 - 90);
-            ControllerConnecting.tc.Write(gameScript.playerI +","+gameScript.playerJ);
+            //ControllerConnecting.tc.Write(gameScript.playerI +","+gameScript.playerJ);
         }
     }    
 }

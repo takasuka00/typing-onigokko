@@ -6,7 +6,7 @@ using TMPro;
 using UnityEngine;
 // ファイル名変えるとguidも新規生成されるからプロジェクト崩壊します。Pyayerは語字だけどこのままで。
 // Do Not Change File Name!!!!!!!!!!!
-public class PyayerScript : MonoBehaviour
+public class PlayerScript : MonoBehaviour
 {
     protected int enemyI, enemyJ, preX, preY;
     protected Dictionary<Vect, List<GameObject>> textObjectList = new Dictionary<Vect, List<GameObject>>();

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using System;
 using Random = UnityEngine.Random;
 
 public class GameScript : MonoBehaviour
@@ -828,7 +827,7 @@ public class GameScript : MonoBehaviour
                 }
             }
         }
-
+        
         try
         {
             TimeUpdate(Time.deltaTime);
@@ -850,7 +849,8 @@ public class GameScript : MonoBehaviour
 
     void TimeUpdate(float deltaTime)
     {
-        
+        if (gameStatus != GameStatus.Play)
+            return;
         seconds -= deltaTime;
         if (seconds < 0f)
         {
