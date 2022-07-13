@@ -22,9 +22,12 @@ public class ControllerConnecting : MonoBehaviour
         {
             Debug.Log("スレッドOK in task");
             tc = new TeleCommunicator();
-            tc.tryConnect();
-            Debug.Log("name is " + tc.Read());
-            isNameOk= canGoGame = true;
+            string tmp;
+            if(tc.tryConnect()){
+                tmp = tc.Read();   
+                Debug.Log("name is " + TeleCommunicator.opponent);
+                isNameOk= canGoGame = true;
+            }
         });
     }
 

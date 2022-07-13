@@ -18,28 +18,31 @@ public class TeleCommunicator
     IPEndPoint remoteEP;
     public Socket socket;
 
-    public const int portNum = 1333;
-    public static string hostName = "localhost";
     public static string name = "自分", opponent = "相手";
     public StgElm part;
     NetworkStream ns;
 
-
-    public TeleCommunicator()
-    {
-        ipHostInfo = Dns.GetHostEntry("127.0.0.1");
-        // ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
-        ipAddress = ipHostInfo.AddressList[0];
-        remoteEP = new IPEndPoint(ipAddress, 11000);
-    }
-    public void tryConnect()
+    public bool tryConnect()
     {
         // 接続する。失敗するとエラーで落ち、サーバ側として機能
         try // as client
         {
-            socket.Connect(remoteEP);
+            string ipAddressString = File.ReadAllLines("ip_text.txt")[0];
+            ipHostInfo = Dns.GetHostEntry(ipAddressString);
+            ipAddress = ipHostInfo.AddressList[0];
+            remoteEP = new IPEndPoint(ipAddress, 11000);
+
             socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+            socket.Connect(remoteEP);
             Debug.Log("succes connection as client");
+
+            string[] x= Read().Split(",");
+            opponent=x[0];
+            int opponentPart = int.Parse(x[1]);
+            part=(opponentPart==(int)StgElm.Fugitive?StgElm.Orga:StgElm.Fugitive);
+            Write(name +","+ part);
+            return true;
+
         }
         catch (SocketException e) // as server
         {
@@ -48,27 +51,44 @@ public class TeleCommunicator
                 Debug.Log(e.ToString());
                 Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
                 Debug.Log("making server and wating client...");
+                ipHostInfo = Dns.GetHostEntry("127.0.0.1");
+                // ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
+                ipAddress = ipHostInfo.AddressList[0];
+                remoteEP = new IPEndPoint(ipAddress, 11000);
+                foreach (var ip in ipHostInfo.AddressList)
+                {
+                    if (ip.AddressFamily == AddressFamily.InterNetwork)
+                    {
+                        Console.WriteLine("IP Address = " + ip.ToString());
+                    }
+                }
                 // ソケットの作成
-                Socket listener = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
+                socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
                 // 通信の受け入れ準備
                 IPEndPoint localEndPoint = new IPEndPoint(ipAddress, 11000);
-                listener.Bind(localEndPoint);
-                listener.Listen(10);
+                socket.Bind(localEndPoint);
+                socket.Listen(10);
                 // 通信の確立
-                socket = listener.Accept();
+                socket = socket.Accept();
                 Debug.Log("succes connection as server");
 
+                System.Random r = new System.Random();
+                part = r.Next(0, 2) == 0 ? StgElm.Fugitive : StgElm.Orga;
+                Write(TeleCommunicator.name +","+ part);
+                return true;
             }
             catch (Exception ex)
             {
                 Debug.Log("予期せぬエラー" + ex.ToString());
             }
         }
+        catch (Exception e)
+        {
+            Console.WriteLine(e.Message);
+        }
+        return false;
     }
-    int decidePart(){
-        System.Random r = new System.Random();
-        return r.Next(0,2);
-    }
+
     public void endSocket()
     {
         // ソケットの終了
