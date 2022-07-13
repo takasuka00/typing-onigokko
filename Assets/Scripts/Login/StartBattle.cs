@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Threading;
 
 public class StartBattle : MonoBehaviour
 {
@@ -20,6 +21,26 @@ public class StartBattle : MonoBehaviour
         inputField.Select();
     }
 
+    private void Update () {
+    if (Input.GetKey(KeyCode.Return)) {
+        // Torigger
+        string name = inputField.GetComponent<TMP_InputField>().text;
+
+        if (name == "")
+        {
+            audioSource.PlayOneShot( audioClip2 );
+            obj.SetActive(true);
+            inputField.Select();
+        }
+        else
+        {
+            audioSource.PlayOneShot( audioClip );
+            TeleCommunicator.name = name;
+            SceneManager.LoadScene("ConnectingScene");
+        }
+    }
+}
+
     public void OnClick()
     {
         string name = inputField.GetComponent<TMP_InputField>().text;
@@ -34,6 +55,7 @@ public class StartBattle : MonoBehaviour
         {
             audioSource.PlayOneShot( audioClip );
             TeleCommunicator.name = name;
+            Thread.Sleep(600);
             SceneManager.LoadScene("ConnectingScene");
         }
     }
