@@ -8,7 +8,7 @@ public class GameScript : MonoBehaviour
     public GameScript()
     {
         gameStatus = GameStatus.Preparation;
-        operationUnit = ControllerConnecting.tc.part;
+        Debug.Log("this is "+ operationUnit.ToString());
     }
     public ItemTyping item;
 
@@ -27,7 +27,7 @@ public class GameScript : MonoBehaviour
     public float timeLimitMinute;
     public readonly int interval = 10;
     public readonly int fieldSize = 19;
-    [HideInInspector]public StgElm operationUnit;
+    public static StgElm operationUnit = StgElm.None;
     [HideInInspector][SerializeField] private int minute;
     [HideInInspector][SerializeField] private float seconds;
     private float _oldSeconds;
@@ -735,7 +735,8 @@ public class GameScript : MonoBehaviour
     [SerializeField] TextMeshProUGUI enemyName;
 
     void Start()
-    { 
+    {
+        Debug.Log(operationUnit);
         startScreen.SetActive(true);
         var operationFugitive = operationUnit == StgElm.Fugitive;
         orgaField.SetActive(!operationFugitive);

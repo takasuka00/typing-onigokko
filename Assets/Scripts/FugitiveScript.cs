@@ -20,7 +20,7 @@ public class FugitiveScript : PlayerScript
 
         enemyI = i;
         enemyJ = j;
-        if (gameScript.operationUnit == StgElm.Orga)
+        if (GameScript.operationUnit == StgElm.Orga)
         {
             Run();
         }
@@ -36,7 +36,7 @@ public class FugitiveScript : PlayerScript
     void Update()
     {
         if (gameScript.gameStatus != GameStatus.Play)   return;
-            if (gameScript.operationUnit == StgElm.Fugitive)
+            if (GameScript.operationUnit == StgElm.Fugitive)
         {
             if (gameScript.preVect == Vect.None)
                 UpdateText();
@@ -50,7 +50,7 @@ public class FugitiveScript : PlayerScript
                 ControllerConnecting.tc.Write(gameScript.playerI+","+gameScript.playerJ);
             }
         }
-        else if (gameScript.operationUnit == StgElm.Orga)
+        else if (GameScript.operationUnit == StgElm.Orga)
         {
             transform.position = new Vector3(enemyI * 10 - 90, 0.0f, enemyJ * 10 - 90);
         }
