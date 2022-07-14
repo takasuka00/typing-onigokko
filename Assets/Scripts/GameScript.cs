@@ -11,6 +11,7 @@ public class GameScript : MonoBehaviour
         operationUnit = ControllerConnecting.tc.part;
     }
     public ItemTyping item;
+    public bool isPlayerFreezed=false;
 
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
     {
@@ -20,30 +21,30 @@ public class GameScript : MonoBehaviour
         { Vect.Up, (0, 1) },
     };
 
-    [HideInInspector]public Vect preVect;
+    [HideInInspector] public Vect preVect;
 
-    [HideInInspector]public bool updateFlag;
+    [HideInInspector] public bool updateFlag;
 
     public float timeLimitMinute;
     public readonly int interval = 10;
     public readonly int fieldSize = 19;
-    [HideInInspector]public StgElm operationUnit;
+    [HideInInspector] public StgElm operationUnit;
     [HideInInspector][SerializeField] private int minute;
     [HideInInspector][SerializeField] private float seconds;
     private float _oldSeconds;
     public TextMeshProUGUI timerText;
-    [HideInInspector]public bool isTeleCommunicatorBreakFlag = true;
+    [HideInInspector] public bool isTeleCommunicatorBreakFlag = true;
 
-    [HideInInspector]public int playerI;
-    [HideInInspector]public int playerJ;
-    [HideInInspector]public int playerRotation;
-    [SerializeField]public GameObject startScreen;
-    [SerializeField]public GameObject finishScreen;
+    [HideInInspector] public int playerI;
+    [HideInInspector] public int playerJ;
+    [HideInInspector] public int playerRotation;
+    [SerializeField] public GameObject startScreen;
+    [SerializeField] public GameObject finishScreen;
     [SerializeField] public GameObject winField;
     [SerializeField] public GameObject loseField;
     [SerializeField] public GameObject fugitiveField;
     [SerializeField] public GameObject orgaField;
-    
+
     readonly List<List<string>> _englishList = new List<List<string>>
     {
         new List<string>
@@ -377,8 +378,8 @@ public class GameScript : MonoBehaviour
             _gameStatus = value;
             if (value == GameStatus.FugitiveWin || value == GameStatus.OrgaWin)
             {
-                Debug.Log(GameStatus.FugitiveWin + " , "+ GameStatus.OrgaWin);
-                Debug.Log("you are "+ControllerConnecting.tc.part +"and  opponent name is "+ TeleCommunicator.opponent);
+                Debug.Log(GameStatus.FugitiveWin + " , " + GameStatus.OrgaWin);
+                Debug.Log("you are " + ControllerConnecting.tc.part + "and  opponent name is " + TeleCommunicator.opponent);
                 GameFinish();
             }
         }
@@ -735,7 +736,9 @@ public class GameScript : MonoBehaviour
     [SerializeField] TextMeshProUGUI enemyName;
 
     void Start()
-    { 
+    {
+        operationUnit = ControllerConnecting.tc.part;
+
         startScreen.SetActive(true);
         var operationFugitive = operationUnit == StgElm.Fugitive;
         orgaField.SetActive(!operationFugitive);
@@ -745,7 +748,7 @@ public class GameScript : MonoBehaviour
         updateFlag = false;
 
         minute = (int)timeLimitMinute;
-        seconds = (timeLimitMinute - minute)*60;
+        seconds = (timeLimitMinute - minute) * 60;
         _oldSeconds = 0f;
         //     timerText = GetComponentInChildren<TextMeshProUGUI>();
         // �v���n�u��GameObject�^�Ŏ擾
@@ -787,14 +790,14 @@ public class GameScript : MonoBehaviour
                         break;
                 }
 
-                if (fieldList[i,j] != StgElm.Block)
+                if (fieldList[i, j] != StgElm.Block)
                 {
                     Instantiate(clearCube, new Vector3(i * interval - 90, 5.0f, j * interval - 90), Quaternion.identity);
                 }
             }
         }
-        Invoke(nameof(StartScreenClose),2f);
-        
+        Invoke(nameof(StartScreenClose), 2f);
+
     }
     void Update()
     {
@@ -804,7 +807,7 @@ public class GameScript : MonoBehaviour
         //var c = GetKey();
         //updateFlag = MovePlayer(selectEnglish(c));
 
-    
+
         if (Input.anyKeyDown)
         {
             string keyString = Input.inputString;
@@ -815,13 +818,13 @@ public class GameScript : MonoBehaviour
                 {
                     item.fillItemString(c);
                 }
-                else
+                else if(!isPlayerFreezed)
                 {
                     updateFlag = MovePlayer(selectEnglish(c));
                 }
             }
         }
-        
+
         try
         {
             TimeUpdate(Time.deltaTime);
@@ -853,7 +856,7 @@ public class GameScript : MonoBehaviour
             else
             {
                 minute--;
-                seconds += 60;   
+                seconds += 60;
             }
         }
 
@@ -871,7 +874,6 @@ public class GameScript : MonoBehaviour
                         gameStatus == GameStatus.OrgaWin && operationUnit == StgElm.Orga;
         winField.SetActive(winStatus);
         loseField.SetActive(!winStatus);
-        
     }
 
     char GetKey()
@@ -915,13 +917,13 @@ public class GameScript : MonoBehaviour
             playerI = fieldSize - 1;
         if (playerJ >= fieldSize)
             playerJ = fieldSize - 1;
-        if (fieldList[playerI, playerJ] == StgElm.Block )
+        if (fieldList[playerI, playerJ] == StgElm.Block)
         {
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
         }
-        Debug.Log(playerI+","+playerJ);
-        ControllerConnecting.tc.Write(playerI+","+playerJ);//逆かも？
+        Debug.Log(playerI + "," + playerJ);
+        ControllerConnecting.tc.Write(playerI + "," + playerJ);//逆かも？
 
 
         return true;
@@ -938,7 +940,7 @@ public class GameScript : MonoBehaviour
     }
     private void OnApplicationQuit()
     {
-        isTeleCommunicatorBreakFlag=false;
+        isTeleCommunicatorBreakFlag = false;
     }
 
 }

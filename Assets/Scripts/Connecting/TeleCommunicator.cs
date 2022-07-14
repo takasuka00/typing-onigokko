@@ -9,10 +9,11 @@ using System.Net;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-
+// server役の時 自分の名前, 相手の役職で送る。
 public class TeleCommunicator
 {
-    public static bool allThreadbreak=false; 
+    public static bool allThreadbreak = false;
+    public static bool isDebugMode = false;
     // IPHostEntry ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
     IPHostEntry ipHostInfo;
     IPAddress ipAddress;
@@ -21,9 +22,20 @@ public class TeleCommunicator
 
     public static string name = "me", opponent = "相手";
     public StgElm part;
-    bool isServer=false;
+    bool isServer = false;
     public bool tryConnect()
     {
+        if (isDebugMode)
+        {
+            Debug.Log("Now DebugMode, No communication");
+            string x = Read();
+            string[] strs = x.Split(',');
+            opponent = strs[0];
+            part = (strs[1] == "Fugitive" ? StgElm.Orga : StgElm.Fugitive);
+            Write(name + "," + part);
+            Debug.Log("You are " + part + " and opponent name is " + opponent);
+            return true;
+        }
         // 接続する。失敗するとエラーで落ち、サーバ側として機能
         try // as client
         {
@@ -37,25 +49,26 @@ public class TeleCommunicator
             // Task.Run(()=>{
             //     Thread.Sleep(30);
             //     if(!isServer){
-                    
             //         throw new SocketException();
             //     }
             // });
+
             socket.Connect(remoteEP);
             Debug.Log("succes connection as client");
 
             string x = Read();
+            Debug.Log(x);
             string[] strs = x.Split(',');
             opponent = strs[0];
-            part = (strs[1] == "Fugitive" ? StgElm.Fugitive: StgElm.Orga);
+            part = (strs[1] == "Fugitive" ? StgElm.Orga : StgElm.Fugitive);
             Write(name + "," + part);
-            Debug.Log("You are "+part + " and opponent name is "+ opponent);
+            Debug.Log("You are " + part + " and opponent name is " + opponent);
             return true;
 
         }
-        catch (SocketException ) // as server
+        catch (SocketException) // as server
         {
-            isServer=true;
+            isServer = true;
             try
             {
                 // Debug.Log(e.ToString());
@@ -85,12 +98,14 @@ public class TeleCommunicator
 
                 System.Random r = new System.Random();
                 part = r.Next(0, 2) == 0 ? StgElm.Fugitive : StgElm.Orga;
-                StgElm oppPart=part==StgElm.Fugitive? StgElm.Orga: StgElm.Fugitive;
+                StgElm oppPart = part == StgElm.Fugitive ? StgElm.Orga : StgElm.Fugitive;
                 Write(TeleCommunicator.name + "," + oppPart);
+                Debug.Log(TeleCommunicator.name + "," + oppPart);
+
                 string x = Read();
                 string[] strs = x.Split(',');
                 opponent = strs[0];
-                Debug.Log("You are "+part + " and opponent name is "+ opponent);
+                Debug.Log("You are " + part + " and opponent name is " + opponent);
                 return true;
             }
             catch (Exception ex)
@@ -114,9 +129,9 @@ public class TeleCommunicator
     }
     public void Write(string str)
     {
-        if (isGameDebugInput)
+        if (isDebugMode)
         {
-            Debug.Log("DebugMode is true");
+            // Debug.Log("DebugMode is true");
         }
         else
         {
@@ -138,8 +153,8 @@ public class TeleCommunicator
         byte[] bytes = new byte[1024];
         try
         {
-            string data;
-            while (true)
+            string data = "";
+            while (!allThreadbreak)
             {
                 int bytesRec = socket.Receive(bytes);
                 data = Encoding.UTF8.GetString(bytes, 0, bytesRec);
@@ -152,16 +167,83 @@ public class TeleCommunicator
             Console.WriteLine(e.ToString());
             return "00000000_ERROR";
         }
+
+    }
+    public void interpret(ref int x, ref int y, ref GameScript gameScript/*, ref int itemFreeze, ref bool gameEnd*/)
+    {
+        if (!isDebugMode)
+        {
+            string tmp;
+            tmp = Read();
+            try
+            {
+                var strings = tmp.Split(',');
+                int p = int.Parse(strings[0]);
+
+                if (p == (int)ConstProtcol.Freeze)
+                {
+                    gameScript.isPlayerFreezed = true;
+                }
+                else if (p == (int)ConstProtcol.end)
+                {
+
+                }
+                else
+                {
+                    x = int.Parse(strings[0]);
+                    y = int.Parse(strings[1]);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.Log("Received String Error, Can't Split or parse int");
+                Debug.Log(ex.ToString());
+            }
+        }
+        else
+        {
+            string tmp;
+            tmp = ReadDebug();
+            var strings = tmp.Split(',');
+            int p = int.Parse(strings[0]);
+
+
+            if (p == (int)ConstProtcol.Freeze)
+            {
+                gameScript.isPlayerFreezed = true;
+            }
+            else if (p == (int)ConstProtcol.end)
+            {
+
+            }
+            else
+            {
+                x += int.Parse(strings[0]);
+                y += int.Parse(strings[1]);
+            }
+        }
+
     }
 
-    public bool isGameEnd = false;
-    public static bool isGameDebugInput = false;
     private static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1" };
     private static int di = 0;
-    public static string ReadDebug()
+    private static bool isFirstRead = true;
+    private static int cnt=0;
+    public string ReadDebug()
     {
-        Thread.Sleep(10);
+        cnt++;   
         System.Random r = new System.Random();
+        if (isFirstRead)
+        {
+            isFirstRead = false;
+            if (r.Next(0, 2) == 0)
+                return "Debugger,Orga";
+            else
+                return "Debugger,Fugitive";
+        }else if(cnt == 30 && part==StgElm.Fugitive){
+            return (int)ConstProtcol.Freeze + ",9";
+        }
+        Thread.Sleep(10);
         di = r.Next(0, debugInput.Length);
         String ret = debugInput[di];
         return ret;

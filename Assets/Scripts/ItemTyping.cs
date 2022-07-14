@@ -56,6 +56,7 @@ public class ItemTyping : MonoBehaviour
     public bool getFreezeActivate(){
         return itemEffects[(int)EffectType.freeze].isActivated;
     }
+    
     public void ActivateFreeze(){
         itemEffects[(int)EffectType.freeze].ActivateEffect();
     }
