@@ -12,7 +12,7 @@ public class PlayerScript : MonoBehaviour
     protected Dictionary<Vect, List<GameObject>> textObjectList = new Dictionary<Vect, List<GameObject>>();
     public GameScript gameScript;
     protected GameObject textObject;
-    
+
 
     protected GameObject Dead(Vect vect, int index)
     {
@@ -45,7 +45,9 @@ public class PlayerScript : MonoBehaviour
         {
             while (gameScript.isTeleCommunicatorBreakFlag || !TeleCommunicator.allThreadbreak)
             {
+                Debug.Log(enemyI+","+enemyJ);
                 ControllerConnecting.tc.interpret(ref enemyI, ref enemyJ, ref gameScript);
+                Debug.Log(enemyI + ","+enemyJ);
 
                 if (enemyI < 0)
                     enemyI = 1;

@@ -13,7 +13,7 @@ public enum EffectType
     dispel = 2,
     automove = 3
 }
-public class ItemTyping : MonoBehaviour
+public class ItemTyping
 {
     private const int EffectN = 4;
     private ItemEffect[] itemEffects = new ItemEffect[EffectN];

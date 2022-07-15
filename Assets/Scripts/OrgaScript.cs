@@ -20,13 +20,15 @@ public class OrgaScript : PlayerScript
         }
         enemyI = i;
         enemyJ = j;
-        
+        GameScript.operationUnit=ControllerConnecting.tc.part;
         if (GameScript.operationUnit == StgElm.Fugitive)
         {
+            Debug.Log("here");
             Run();
         }
         else
         {
+            Debug.Log("here is in orga" + GameScript.operationUnit);
             InitList();
             UpdateText();
         }

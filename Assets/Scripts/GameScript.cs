@@ -378,7 +378,6 @@ public class GameScript : MonoBehaviour
             _gameStatus = value;
             if (value == GameStatus.FugitiveWin || value == GameStatus.OrgaWin)
             {
-                Debug.Log(GameStatus.FugitiveWin + " , " + GameStatus.OrgaWin);
                 Debug.Log("you are " + ControllerConnecting.tc.part + "and  opponent name is " + TeleCommunicator.opponent);
                 GameFinish();
             }

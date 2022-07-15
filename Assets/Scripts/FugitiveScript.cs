@@ -20,12 +20,16 @@ public class FugitiveScript : PlayerScript
 
         enemyI = i;
         enemyJ = j;
+        GameScript.operationUnit=ControllerConnecting.tc.part;
         if (GameScript.operationUnit == StgElm.Orga)
         {
+            Debug.Log("here, in fugitive");
+
             Run();
         }
         else
         {
+            Debug.Log("here is in fugi" + GameScript.operationUnit);
             InitList();
             UpdateText();
         }
