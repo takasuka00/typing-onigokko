@@ -45,10 +45,8 @@ public class PlayerScript : MonoBehaviour
         {
             while (gameScript.isTeleCommunicatorBreakFlag || !TeleCommunicator.allThreadbreak)
             {
-                Debug.Log(enemyI+","+enemyJ);
+                preX=enemyI;preY=enemyJ;
                 ControllerConnecting.tc.interpret(ref enemyI, ref enemyJ, ref gameScript);
-                Debug.Log(enemyI + ","+enemyJ);
-
                 if (enemyI < 0)
                     enemyI = 1;
                 if (enemyJ < 0)

@@ -23,12 +23,11 @@ public class OrgaScript : PlayerScript
         GameScript.operationUnit=ControllerConnecting.tc.part;
         if (GameScript.operationUnit == StgElm.Fugitive)
         {
-            Debug.Log("here");
+            TMchange.setInvsible();
             Run();
         }
         else
         {
-            Debug.Log("here is in orga" + GameScript.operationUnit);
             InitList();
             UpdateText();
         }

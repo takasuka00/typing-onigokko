@@ -2,16 +2,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Random = UnityEngine.Random;
+using System.Threading.Tasks;
+using System.Threading;
 
 public class GameScript : MonoBehaviour
 {
     public GameScript()
     {
         gameStatus = GameStatus.Preparation;
-        Debug.Log("this is "+ operationUnit.ToString());
+        Debug.Log("this is " + operationUnit.ToString());
     }
     public ItemTyping item;
-    public bool isPlayerFreezed=false;
+    public bool isPlayerFreezed = false;
+    public static int FreezeTime = 3000;
 
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
     {
@@ -737,8 +740,6 @@ public class GameScript : MonoBehaviour
     void Start()
     {
         operationUnit = ControllerConnecting.tc.part;
-
-        Debug.Log(operationUnit);
         startScreen.SetActive(true);
         var operationFugitive = operationUnit == StgElm.Fugitive;
         orgaField.SetActive(!operationFugitive);
@@ -813,14 +814,23 @@ public class GameScript : MonoBehaviour
             string keyString = Input.inputString;
             if (keyString.Length != 0)
             {
+                Debug.Log("gameScript" + keyString);
                 char c = keyString[0];
                 if (isCapital(c))
                 {
-                    item.fillItemString(c);
+                    if (operationUnit == StgElm.Orga)
+                    {
+                        item.fillItemString(c);
+                    }
                 }
-                else if(!isPlayerFreezed)
+                else if (!isPlayerFreezed)
                 {
+                    Debug.Log("do you move? as fugitive");
                     updateFlag = MovePlayer(selectEnglish(c));
+                }
+                else
+                {
+                    Debug.Log(isPlayerFreezed);
                 }
             }
         }
@@ -842,6 +852,14 @@ public class GameScript : MonoBehaviour
         {
             // ignored
         }
+    }
+    public void RecoverFreeze()
+    {
+        Task.Run(() =>
+        {
+            Thread.Sleep(GameScript.FreezeTime);
+            isPlayerFreezed = false;
+        });
     }
 
     void TimeUpdate(float deltaTime)

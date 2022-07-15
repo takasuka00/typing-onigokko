@@ -8,6 +8,8 @@ public class TMchange : MonoBehaviour
     // Start is called before the first frame update
     TextMeshProUGUI itemText;
     static string str="FREEZE";
+    static bool isVisible=true;
+    private static bool isActivate=true;
     void Start()
     {
         itemText = GetComponent<TextMeshProUGUI>();
@@ -17,8 +19,13 @@ public class TMchange : MonoBehaviour
     void Update()
     {
         itemText.text=str;
+        if(!isVisible){
+            itemText.enabled=false;
+        }
     }
+    // MonoBehaviour あるとnew演算子で警告でるからstatic関数->static変数-> Updateでstatic変数の変化に気づくという形で
     public static void changeText(string all, int inputted, string color){
+        if(!isActivate)return;
         string displayColor="<color="+color+">", displayVanila="";
         for (int i = 0; i < inputted; i++)
         {
@@ -30,5 +37,9 @@ public class TMchange : MonoBehaviour
             displayColor+=all[i];
         }
         str=(displayColor+displayVanila);
+    }
+    public static void setInvsible(){
+        isVisible=false;
+        isActivate=false;
     }
 }

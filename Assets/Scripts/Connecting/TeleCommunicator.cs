@@ -186,6 +186,8 @@ public class TeleCommunicator
                 if (p == (int)ConstProtcol.Freeze)
                 {
                     gameScript.isPlayerFreezed = true;
+                    Debug.Log("opponent orga have used FREEZE");
+                    gameScript.RecoverFreeze();
                 }
                 else if (p == (int)ConstProtcol.end)
                 {
@@ -209,8 +211,6 @@ public class TeleCommunicator
             tmp = ReadDebug();
             var strings = tmp.Split(',');
             int p = int.Parse(strings[0]);
-
-
             if (p == (int)ConstProtcol.Freeze)
             {
                 gameScript.isPlayerFreezed = true;
@@ -244,7 +244,7 @@ public class TeleCommunicator
             else
                 return "Debugger,Fugitive";
         }
-        else if (cnt == 30 && part == StgElm.Fugitive)
+        else if (cnt == 15000 && part == StgElm.Fugitive)
         {
             return (int)ConstProtcol.Freeze + ",9";
         }
