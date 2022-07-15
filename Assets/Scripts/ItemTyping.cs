@@ -16,7 +16,6 @@ public enum EffectType
 public class ItemTyping : MonoBehaviour
 {
     private const int EffectN = 4;
-    TMchange itemText= new TMchange();
     private ItemEffect[] itemEffects = new ItemEffect[EffectN];
     int usingItem = 0;
     private int itemWordIndex = 0;
@@ -43,11 +42,11 @@ public class ItemTyping : MonoBehaviour
                     itemWordIndex = 0;
                     usingItem++;
                     usingItem %= EffectN;
-                    itemText.changeText(itemEffects[usingItem].itemString, itemWordIndex, itemEffects[usingItem].color);
+                    TMchange.changeText(itemEffects[usingItem].itemString, itemWordIndex, itemEffects[usingItem].color);
                 }
                 else
                 {
-                    itemText.changeText(itemEffects[usingItem].itemString, itemWordIndex, itemEffects[usingItem].color);
+                    TMchange.changeText(itemEffects[usingItem].itemString, itemWordIndex, itemEffects[usingItem].color);
                     // テキストの文字の色を変える change text color
                 }
             }
@@ -60,18 +59,6 @@ public class ItemTyping : MonoBehaviour
     public void ActivateFreeze(){
         itemEffects[(int)EffectType.freeze].ActivateEffect();
     }
-
-   
-
-    // クラスメモ
-    /*
-    相手 味方
-    Player player,opponent;
-    player=new fugitive();
-    opponent=new Orga();
-
-
-    */
 }
 
 abstract class ItemEffect

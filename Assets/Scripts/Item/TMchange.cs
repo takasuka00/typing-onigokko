@@ -18,7 +18,7 @@ public class TMchange : MonoBehaviour
     {
         itemText.text=str;
     }
-    public void changeText(string all, int inputted, string color){
+    public static void changeText(string all, int inputted, string color){
         string displayColor="<color="+color+">", displayVanila="";
         for (int i = 0; i < inputted; i++)
         {
