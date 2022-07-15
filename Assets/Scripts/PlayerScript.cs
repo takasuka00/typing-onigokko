@@ -13,6 +13,7 @@ public class PlayerScript : MonoBehaviour
     public GameScript gameScript;
     protected GameObject textObject;
 
+
     protected GameObject Dead(Vect vect, int index)
     {
         var (i, j) = gameScript.vectorDictionary[vect];
@@ -44,31 +45,8 @@ public class PlayerScript : MonoBehaviour
         {
             while (gameScript.isTeleCommunicatorBreakFlag || !TeleCommunicator.allThreadbreak)
             {
-                string tmp;
-                if (TeleCommunicator.isGameDebugInput)
-                {
-                    tmp = TeleCommunicator.ReadDebug();
-                    var strings = tmp.Split(',');
-                    preX = enemyI;
-                    preY = enemyJ;
-                    enemyI += int.Parse(strings[0]);
-                    enemyJ += int.Parse(strings[1]);
-                }
-                else
-                {
-                    tmp = ControllerConnecting.tc.Read();
-                    var strings = tmp.Split(',');
-                    preX = enemyI;
-                    preY = enemyJ;
-                    enemyI = int.Parse(strings[0]);
-                    enemyJ = int.Parse(strings[1]);
-                    if(enemyI==(int)ConstProtcol.Freeze){
-                        enemyI=preX;
-                        enemyJ=preY;
-                        gameScript.item.ActivateFreeze();
-                    }
-                    //Debug.Log("in Task " + enemyI + ", " + enemyJ);
-                }
+                preX=enemyI;preY=enemyJ;
+                ControllerConnecting.tc.interpret(ref enemyI, ref enemyJ, ref gameScript);
                 if (enemyI < 0)
                     enemyI = 1;
                 if (enemyJ < 0)
@@ -99,7 +77,8 @@ public class PlayerScript : MonoBehaviour
             textObjectList[vector.Key] = list;
         }
     }
-    void OnDestroy(){
-        TeleCommunicator.allThreadbreak=true;
+    void OnDestroy()
+    {
+        TeleCommunicator.allThreadbreak = true;
     }
 }

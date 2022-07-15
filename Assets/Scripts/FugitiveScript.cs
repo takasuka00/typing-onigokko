@@ -20,6 +20,7 @@ public class FugitiveScript : PlayerScript
 
         enemyI = i;
         enemyJ = j;
+        GameScript.operationUnit=ControllerConnecting.tc.part;
         if (GameScript.operationUnit == StgElm.Orga)
         {
             Run();
