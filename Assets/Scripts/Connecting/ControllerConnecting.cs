@@ -49,9 +49,6 @@ public class ControllerConnecting : MonoBehaviour
         {
             tc.endSocket();
             SceneManager.LoadScene("ConnectingFailed");
-        }else if(Input.GetKey(KeyCode.D)){
-            TeleCommunicator.isDebugMode=true;
-            SceneManager.LoadScene("Game");
         }
     }
     private void OnDestroy()

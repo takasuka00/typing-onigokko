@@ -38,6 +38,21 @@ public class StartBattle : MonoBehaviour
             TeleCommunicator.name = name;
             SceneManager.LoadScene("ConnectingScene");
         }
+    }else if(Input.GetKey(KeyCode.Tab)){
+        string name = inputField.GetComponent<TMP_InputField>().text;
+        if (name == "")
+        {
+            audioSource.PlayOneShot( audioClip2 );
+            obj.SetActive(true);
+            inputField.Select();
+        }
+        else
+        {
+            TeleCommunicator.isDebugMode=true;
+            audioSource.PlayOneShot( audioClip );
+            TeleCommunicator.name = name;
+            SceneManager.LoadScene("ConnectingScene");
+        }
     }
 }
 

@@ -22,18 +22,19 @@ public class TeleCommunicator
 
     public static string name = "me", opponent = "相手";
     public StgElm part;
-    bool isServer = false;
+    bool isConnectOk = false;
     public bool tryConnect()
     {
         if (isDebugMode)
         {
             Debug.Log("Now DebugMode, No communication");
-            string x = Read();
+            string x = ReadDebug();
             string[] strs = x.Split(',');
             opponent = strs[0];
             part = (strs[1] == "Fugitive" ? StgElm.Orga : StgElm.Fugitive);
             Write(name + "," + part);
             Debug.Log("You are " + part + " and opponent name is " + opponent);
+            Thread.Sleep(2000);
             return true;
         }
         // 接続する。失敗するとエラーで落ち、サーバ側として機能
@@ -46,14 +47,15 @@ public class TeleCommunicator
             remoteEP = new IPEndPoint(ipAddress, 11000);
 
             socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
-            // Task.Run(()=>{
-            //     Thread.Sleep(30);
-            //     if(!isServer){
-            //         throw new SocketException();
-            //     }
-            // });
+            Task.Run(()=>{
+                Thread.Sleep(3000);
+                if(!isConnectOk){
+                    throw new SocketException();
+                }
+            });
 
             socket.Connect(remoteEP);
+            isConnectOk=true;
             Debug.Log("succes connection as client");
 
             string x = Read();
@@ -68,7 +70,7 @@ public class TeleCommunicator
         }
         catch (SocketException) // as server
         {
-            isServer = true;
+            isConnectOk = true;
             try
             {
                 // Debug.Log(e.ToString());
@@ -228,10 +230,10 @@ public class TeleCommunicator
     private static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1" };
     private static int di = 0;
     private static bool isFirstRead = true;
-    private static int cnt=0;
+    private static int cnt = 0;
     public string ReadDebug()
     {
-        cnt++;   
+        cnt++;
         System.Random r = new System.Random();
         if (isFirstRead)
         {
@@ -240,7 +242,9 @@ public class TeleCommunicator
                 return "Debugger,Orga";
             else
                 return "Debugger,Fugitive";
-        }else if(cnt == 30 && part==StgElm.Fugitive){
+        }
+        else if (cnt == 30 && part == StgElm.Fugitive)
+        {
             return (int)ConstProtcol.Freeze + ",9";
         }
         Thread.Sleep(10);
