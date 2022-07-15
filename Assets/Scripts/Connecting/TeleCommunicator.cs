@@ -60,9 +60,10 @@ public class TeleCommunicator
             Debug.Log(x);
             string[] strs = x.Split(',');
             opponent = strs[0];
-            part = (strs[1] == "Fugitive" ? StgElm.Orga : StgElm.Fugitive);
+            part = (strs[1] == "Fugitive" ? StgElm.Fugitive : StgElm.Orga);
             Write(name + "," + part);
-            Debug.Log("You are " + part + " and opponent name is " + opponent);
+            GameScript.operationUnit = part;
+            Debug.Log("You are "+part + " and opponent name is "+ opponent);
             return true;
 
         }
