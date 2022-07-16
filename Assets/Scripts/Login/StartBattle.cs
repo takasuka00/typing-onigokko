@@ -26,6 +26,8 @@ public class StartBattle : MonoBehaviour
         inputField.Select();
     }
 
+    
+
     private void Update () {
     if (Input.GetKey(KeyCode.Return)) {
         // Torigger
@@ -41,7 +43,7 @@ public class StartBattle : MonoBehaviour
         {
             audioSource.PlayOneShot( audioClip );
             TeleCommunicator.name = name;
-            SceneManager.LoadScene("ConnectingScene");
+            SceneManager.LoadScene ("ConnectingScene");
         }
     }else if(Input.GetKey(KeyCode.Tab)){
         string name = inputField.GetComponent<TMP_InputField>().text;
@@ -56,8 +58,9 @@ public class StartBattle : MonoBehaviour
             TeleCommunicator.isDebugMode=true;
             audioSource.PlayOneShot( audioClip );
             TeleCommunicator.name = name;
-            SceneManager.LoadScene("ConnectingScene");
+            SceneManager.LoadScene ("ConnectingScene");
         }
+    }
     }
 
     void OnClick()
@@ -80,9 +83,8 @@ public class StartBattle : MonoBehaviour
             //fadeController.isFadeOut=true;
             audioSource.PlayOneShot( audioClip );
             TeleCommunicator.name = name;
-            FadeManager.Instance.LoadScene ("ConnectingScene", 0.5f);
+            SceneManager.LoadScene ("ConnectingScene");
             //SceneManager.LoadScene("ConnectingScene");
         }
-    }
     }
 }
