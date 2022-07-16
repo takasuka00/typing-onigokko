@@ -19,6 +19,7 @@ public class ItemTyping
     private ItemEffect[] itemEffects = new ItemEffect[EffectN];
     int usingItem = 0;
     private int itemWordIndex = 0;
+    private bool isCoolTime = false;
     public ItemTyping()
     {
         itemEffects[0] = new Freeze();
@@ -29,18 +30,27 @@ public class ItemTyping
     {
         if (0 <= itemWordIndex && itemWordIndex < itemEffects[usingItem].itemString.Length)
         {
-            if (key == itemEffects[usingItem].itemString[itemWordIndex])
+            if (!isCoolTime && key == itemEffects[usingItem].itemString[itemWordIndex])
             {
                 itemWordIndex++;
                 ControllerConnecting.tc.Write(ConstProtcol.Freeze + "," + usingItem);
                 if (itemWordIndex == itemEffects[usingItem].itemString.Length)
                 {
                     itemEffects[usingItem].ActivateEffect();
-                    Debug.Log(itemEffects[usingItem].itemString+"!!");
+                    // Debug.Log(itemEffects[usingItem].itemString+"!!");
+                    TMchange.changeText(itemEffects[usingItem].itemString, itemWordIndex--, itemEffects[usingItem].color);
                     itemWordIndex = 0;
                     usingItem++;
                     usingItem %= EffectN;
-                    TMchange.changeText(itemEffects[usingItem].itemString, itemWordIndex, itemEffects[usingItem].color);
+                    isCoolTime = true;
+
+                    Task.Run(() =>
+                    {
+                        Thread.Sleep(3000);
+                        TMchange.changeText(itemEffects[usingItem].itemString, itemWordIndex, itemEffects[usingItem].color);
+                        isCoolTime = false;
+                    });
+
                 }
                 else
                 {
@@ -50,44 +60,45 @@ public class ItemTyping
             }
         }
     }
-    public bool getFreezeActivate(){
+    public bool getFreezeActivate()
+    {
         return itemEffects[(int)EffectType.freeze].isActivated;
     }
-    
-    public void ActivateFreeze(){
+
+    public void ActivateFreeze()
+    {
         itemEffects[(int)EffectType.freeze].ActivateEffect();
     }
 }
 
 abstract class ItemEffect
-    {
-        public string itemString;
-        public string color="blue";
-        public bool isActivated = false;
-        abstract public void ActivateEffect();
-    }
-    
+{
+    public string itemString;
+    public string color = "blue";
+    public bool isActivated = false;
+    abstract public void ActivateEffect();
+}
+
 
 class Freeze : ItemEffect
+{
+    [SerializeField]
+    // [Tooltip("発生させるエフェクト(パーティクル)")]
+    private ParticleSystem particle;
+    public Freeze() : base()
     {
-        [SerializeField]
-        // [Tooltip("発生させるエフェクト(パーティクル)")]
-        private ParticleSystem particle;
-        public Freeze() : base()
-        {
-            color ="#00ffff";
-            itemString = "FREEZE";
-        }
-        override public void ActivateEffect()
-        {
-            isActivated = true;
-            Debug.Log("Freeze");
-
-            Task.Run(() =>
-            {
-                Thread.Sleep(2000);
-                isActivated = false;
-            });
-        }
+        color = "#00ffff";
+        itemString = "FREEZE";
     }
-  
+    override public void ActivateEffect()
+    {
+        isActivated = true;
+        Debug.Log("Freeze");
+
+        Task.Run(() =>
+        {
+            Thread.Sleep(2000);
+            isActivated = false;
+        });
+    }
+}

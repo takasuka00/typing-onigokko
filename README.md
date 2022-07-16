@@ -6,10 +6,13 @@
 ログイン画面で名前を入力後、**Tabキー**を押すとデバッグモードが有効になる。相手の名前がDebuggerとなっていればOK。
 接続中画面になって3秒立つとgame画面に移行する。
 ### 通常の通信
-同じLANに接続しているとする。
-サーバ側を担当するPCは先に名前を入力し、Enterキーを押す。この時PCのWifi設定などからIPアドレスを取得しておく。UnityのConsoleにもmaking server and wating client...の後にIPアドレスが表示される。
-
-プロジェクトフォルダ直下にあるip_text.txtの**1行目**に、上で取得したサーバのIPアドレスを書いておき保存する。その後、クライアント側を担当するPCはログイン画面で後からEnterキーを押す。
+1. 同じLANに接続していることを確認。
+1. PC-Aは先に名前を入力し、Enterキーを押す。PC-Aがサーバを担当する
+1. PC-AのIPアドレスを調べる
+    * PCのWifi設定などからIPアドレスを取得しておく。
+    * UnityのConsoleにもmaking server and wating client...の後にIPアドレスが表示される。
+1. PC-Bはプロジェクトフォルダ直下にあるip_text.txtの**1行目**に、上で取得したサーバのIPアドレスを書いておき保存する。
+1. PC-Bはログイン画面で後からEnterキーを押す。
 
 ## 参考資料
 * [Github, プルリクエスト, branch](https://docs.google.com/presentation/d/1EwjQnoqzzYsijrMNEsWGAj54yfQlbr2mvuxrDtKl-Ww/edit#slide=id.gcda03b9aa0_1_1208)
