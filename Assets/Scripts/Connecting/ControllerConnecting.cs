@@ -38,22 +38,22 @@ public class ControllerConnecting : MonoBehaviour
         if (canGoGame && isNameOk)
         {
             TeleCommunicator.isGameDebugInput = false;
-            SceneManager.LoadScene("Game");
+            FadeManager.Instance.LoadScene("Game",0.5f);
         }
         else if (isGoConnectFail)
         {
-            SceneManager.LoadScene("ConnectingFailed");
+            FadeManager.Instance.LoadScene("ConnectingFailed",0.5f);
         }
         //spaceが押されたら、sceneがConnectingFailedに変更される。
         if (Input.GetKey(KeyCode.Space))
         {
-            SceneManager.LoadScene("ConnectingFailed");
+            FadeManager.Instance.LoadScene("ConnectingFailed",0.5f);
             tc.endSocket();
         }
         else if (Input.GetKey(KeyCode.A))// デバッグ用 aを押したら通信相手がいなくてもGameシーンに遷移する
         {
             TeleCommunicator.isGameDebugInput = true;
-            SceneManager.LoadScene("Game");
+            FadeManager.Instance.LoadScene("Game",0.5f);
         }
     }
     private void OnDestroy()
