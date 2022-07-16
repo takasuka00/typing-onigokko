@@ -84,4 +84,5 @@ public class StartBattle : MonoBehaviour
             //SceneManager.LoadScene("ConnectingScene");
         }
     }
+    }
 }
