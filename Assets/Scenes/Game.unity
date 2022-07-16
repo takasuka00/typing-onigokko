@@ -606,7 +606,6 @@ RectTransform:
   - {fileID: 433325374}
   - {fileID: 160994518}
   - {fileID: 1549342456}
-  - {fileID: 885949028}
   m_Father: {fileID: 1865066502}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
@@ -786,7 +785,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 90, y: 0}
+  m_AnchoredPosition: {x: 110, y: 0}
   m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &251788097
@@ -5636,7 +5635,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  item: {fileID: 0}
+  isPlayerFreezed: 0
   preVect: 0
   updateFlag: 0
   timeLimitMinute: 3

@@ -45,17 +45,12 @@ public class TeleCommunicator
             ipHostInfo = Dns.GetHostEntry(ipAddressString);
             ipAddress = ipHostInfo.AddressList[0];
             remoteEP = new IPEndPoint(ipAddress, 11000);
-
             socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
-            Task.Run(()=>{
-                Thread.Sleep(3000);
-                if(!isConnectOk){
-                    throw new SocketException();
-                }
-            });
 
+            timeOut();
+            Debug.Log("connecting... ");
             socket.Connect(remoteEP);
-            isConnectOk=true;
+            isConnectOk = true;
             Debug.Log("succes connection as client");
 
             string x = Read();
@@ -65,27 +60,26 @@ public class TeleCommunicator
             part = (strs[1] == "Fugitive" ? StgElm.Fugitive : StgElm.Orga);
             Write(name + "," + part);
             GameScript.operationUnit = part;
-            Debug.Log("You are "+part + " and opponent name is "+ opponent);
+            Debug.Log("You are " + part + " and opponent name is " + opponent);
             return true;
 
         }
-        catch (SocketException) // as server
+        catch (SocketException se) // as server
         {
             isConnectOk = true;
             try
             {
-                // Debug.Log(e.ToString());
                 Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
+                Debug.Log(se.ToString());
                 Debug.Log("making server and wating client...");
-                // ipHostInfo = Dns.GetHostEntry("127.0.0.1");
-                ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
+                ipHostInfo = Dns.GetHostEntry("127.0.0.1");
+                // ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
                 ipAddress = ipHostInfo.AddressList[0];
-                remoteEP = new IPEndPoint(ipAddress, 11000);
+                // remoteEP = new IPEndPoint(ipAddress, 11000);
                 foreach (var ip in ipHostInfo.AddressList)
                 {
                     if (ip.AddressFamily == AddressFamily.InterNetwork)
                     {
-                        Console.WriteLine("IP Address = " + ip.ToString());
                         Debug.Log("IP Address = " + ip.ToString());
                     }
                 }
@@ -99,12 +93,8 @@ public class TeleCommunicator
                 socket = socket.Accept();
                 Debug.Log("succes connection as server");
 
-                System.Random r = new System.Random();
-                part = r.Next(0, 2) == 0 ? StgElm.Fugitive : StgElm.Orga;
-                StgElm oppPart = part == StgElm.Fugitive ? StgElm.Orga : StgElm.Fugitive;
+                StgElm oppPart = getOpponentPartAndSetMyPart();
                 Write(TeleCommunicator.name + "," + oppPart);
-                Debug.Log(TeleCommunicator.name + "," + oppPart);
-
                 string x = Read();
                 string[] strs = x.Split(',');
                 opponent = strs[0];
@@ -122,6 +112,24 @@ public class TeleCommunicator
             Debug.Log(e.Message);
         }
         return false;
+    }
+    private void timeOut()
+    {
+        Task.Run(() =>
+        {
+            Thread.Sleep(3000);
+            if (!isConnectOk)
+            {
+                throw new SocketException();
+            }
+        });
+    }
+    private StgElm getOpponentPartAndSetMyPart()
+    {
+        System.Random r = new System.Random();
+        part = r.Next(0, 2) == 0 ? StgElm.Fugitive : StgElm.Orga;
+        StgElm oppPart = part == StgElm.Fugitive ? StgElm.Orga : StgElm.Fugitive;
+        return oppPart;
     }
 
     public void endSocket()
@@ -172,7 +180,7 @@ public class TeleCommunicator
         }
 
     }
-    public void interpret(ref int x, ref int y, ref GameScript gameScript/*, ref int itemFreeze, ref bool gameEnd*/)
+    public void interpret(ref int x, ref int y, ref GameScript gameScript)
     {
         if (!isDebugMode)
         {
@@ -228,6 +236,7 @@ public class TeleCommunicator
 
     }
 
+    /* debug */
     private static String[] debugInput = { "1,0", "0,1", "-1,0", "0,-1" };
     private static int di = 0;
     private static bool isFirstRead = true;
@@ -259,5 +268,7 @@ public enum ConstProtcol
 {
     end = 800,
     Freeze = 600,
+    Bind = 700,
+    Dispel = 800,
 
 }
