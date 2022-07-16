@@ -28,7 +28,8 @@ public class ControllerConnecting : MonoBehaviour
             }
             else
             {
-                Debug.Log("socket error tc.tryConnect()");
+                isGoConnectFail=true;
+                Debug.Log("socket error in tc.tryConnect()");
             }
         });
     }
@@ -37,8 +38,7 @@ public class ControllerConnecting : MonoBehaviour
     {
         if (canGoGame && isNameOk)
         {
-            TeleCommunicator.isGameDebugInput = false;
-            FadeManager.Instance.LoadScene("Game",0.5f);
+            SceneManager.LoadScene("Game");
         }
         else if (isGoConnectFail)
         {
@@ -47,13 +47,8 @@ public class ControllerConnecting : MonoBehaviour
         //spaceが押されたら、sceneがConnectingFailedに変更される。
         if (Input.GetKey(KeyCode.Space))
         {
-            FadeManager.Instance.LoadScene("ConnectingFailed",0.5f);
             tc.endSocket();
-        }
-        else if (Input.GetKey(KeyCode.A))// デバッグ用 aを押したら通信相手がいなくてもGameシーンに遷移する
-        {
-            TeleCommunicator.isGameDebugInput = true;
-            FadeManager.Instance.LoadScene("Game",0.5f);
+            SceneManager.LoadScene("ConnectingFailed");
         }
     }
     private void OnDestroy()

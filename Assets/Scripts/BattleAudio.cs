@@ -39,8 +39,6 @@ public class BattleAudio : MonoBehaviour
             case 5:
                 audioSource.PlayOneShot( audioClip5 );
                 break;
-            deault:
-                break;
         }
 
     }
