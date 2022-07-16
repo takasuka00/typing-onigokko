@@ -42,7 +42,7 @@ public class ControllerConnecting : MonoBehaviour
         }
         else if (isGoConnectFail)
         {
-            FadeManager.Instance.LoadScene("ConnectingFailed",0.5f);
+            SceneManager.LoadScene("ConnectingFailed");
         }
         //spaceが押されたら、sceneがConnectingFailedに変更される。
         if (Input.GetKey(KeyCode.Space))
