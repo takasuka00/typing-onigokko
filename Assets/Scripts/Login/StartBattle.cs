@@ -12,6 +12,11 @@ public class StartBattle : MonoBehaviour
     public AudioClip audioClip,audioClip2;
     AudioSource audioSource,audioSource2;
 
+    /*
+    public GameObject fadeObject;
+    FadeController fadeController;
+    */
+
     private void Start()
     {
         audioSource = gameObject.GetComponent<AudioSource>();
@@ -54,11 +59,15 @@ public class StartBattle : MonoBehaviour
             SceneManager.LoadScene("ConnectingScene");
         }
     }
-}
 
-    public void OnClick()
+    void OnClick()
     {
+        ChangeScene();
+    }
+
+    void ChangeScene(){
         string name = inputField.GetComponent<TMP_InputField>().text;
+        //fadeController = fadeObject.GetComponent<FadeController>();
 
         if (name == "")
         {
@@ -68,10 +77,11 @@ public class StartBattle : MonoBehaviour
         }
         else
         {
+            //fadeController.isFadeOut=true;
             audioSource.PlayOneShot( audioClip );
             TeleCommunicator.name = name;
-            Thread.Sleep(600);
-            SceneManager.LoadScene("ConnectingScene");
+            FadeManager.Instance.LoadScene ("ConnectingScene", 0.5f);
+            //SceneManager.LoadScene("ConnectingScene");
         }
     }
 }
