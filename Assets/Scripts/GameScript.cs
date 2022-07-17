@@ -12,7 +12,7 @@ public class GameScript : MonoBehaviour
         gameStatus = GameStatus.Preparation;
         Debug.Log("this is " + operationUnit.ToString());
     }
-    public ItemTyping item;
+    public ItemTyping2 item;
     public bool isPlayerFreezed = false;
     public static int FreezeTime = 3000;
 
@@ -744,7 +744,7 @@ public class GameScript : MonoBehaviour
         var operationFugitive = operationUnit == StgElm.Fugitive;
         orgaField.SetActive(!operationFugitive);
         fugitiveField.SetActive(operationFugitive);
-        item = new ItemTyping();
+        item = new ItemTyping2();
         selectEnglish(' ');
         updateFlag = false;
 
