@@ -10,7 +10,7 @@ public class GameScript : MonoBehaviour
     public GameScript()
     {
         gameStatus = GameStatus.Preparation;
-        Debug.Log("this is " + operationUnit.ToString());
+        Debug.Log("this is " + operationUnit);
     }
     public ItemTyping2 item;
     public bool isPlayerFreezed = false;

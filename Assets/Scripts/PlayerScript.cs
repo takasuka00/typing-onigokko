@@ -1,15 +1,12 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
-// ファイル名変えるとguidも新規生成されるからプロジェクト崩壊します。Pyayerは語字だけどこのままで。
-// Do Not Change File Name!!!!!!!!!!!
+
 public class PlayerScript : MonoBehaviour
 {
     protected int enemyI, enemyJ, preX, preY;
-    protected Dictionary<Vect, List<GameObject>> textObjectList = new Dictionary<Vect, List<GameObject>>();
+    private Dictionary<Vect, List<GameObject>> textObjectList = new Dictionary<Vect, List<GameObject>>();
     public GameScript gameScript;
     protected GameObject textObject;
 
@@ -17,8 +14,9 @@ public class PlayerScript : MonoBehaviour
     protected GameObject Dead(Vect vect, int index)
     {
         var (i, j) = gameScript.vectorDictionary[vect];
+        var position = transform.position;
         var obj = Instantiate(textObject,
-            new Vector3(gameScript.interval * i * (index + 1) + transform.position.x, 11f, gameScript.interval * j * (index + 1) + transform.position.z), Quaternion.identity);
+            new Vector3(gameScript.interval * i * (index + 1) + position.x, 11f, gameScript.interval * j * (index + 1) + position.z), Quaternion.identity);
         obj.transform.SetParent(transform);
         obj.transform.Rotate(90, 0.0f, 0f);
         return obj;

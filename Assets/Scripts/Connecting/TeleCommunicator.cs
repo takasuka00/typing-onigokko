@@ -6,8 +6,6 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 using System.Net;
-using System.Collections;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 // server役の時 自分の名前, 相手の役職で送る。
 public class TeleCommunicator
@@ -32,6 +30,7 @@ public class TeleCommunicator
             string[] strs = x.Split(',');
             opponent = strs[0];
             part = (strs[1] == "Fugitive" ? StgElm.Orga : StgElm.Fugitive);
+            GameScript.operationUnit = part;
             Write(name + "," + part);
             Debug.Log("You are " + part + " and opponent name is " + opponent);
             Thread.Sleep(2000);
@@ -59,6 +58,7 @@ public class TeleCommunicator
             opponent = strs[0];
             part = (strs[1] == "Fugitive" ? StgElm.Fugitive : StgElm.Orga);
             Write(name + "," + part);
+            
             GameScript.operationUnit = part;
             Debug.Log("You are " + part + " and opponent name is " + opponent);
             return true;
