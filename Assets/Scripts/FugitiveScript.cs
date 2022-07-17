@@ -61,6 +61,7 @@ public class FugitiveScript : PlayerScript
 
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log(other.name + "," + other.tag);
         if (other.name == orga.name)
         {
             Debug.Log("追跡者の勝利");

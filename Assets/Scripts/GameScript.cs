@@ -9,8 +9,6 @@ public class GameScript : MonoBehaviour
 {
     public GameScript()
     {
-        gameStatus = GameStatus.Preparation;
-        Debug.Log("this is " + operationUnit);
     }
     public ItemTyping2 item;
     public bool isPlayerFreezed = false;
@@ -738,7 +736,8 @@ public class GameScript : MonoBehaviour
 
     void Start()
     {
-//        operationUnit = ControllerConnecting.tc.part;
+        gameStatus = GameStatus.Preparation;
+        Debug.Log("this is " + operationUnit);
         startScreen.SetActive(true);
         var operationFugitive = operationUnit == StgElm.Fugitive;
         orgaField.SetActive(!operationFugitive);
@@ -804,7 +803,7 @@ public class GameScript : MonoBehaviour
             string keyString = Input.inputString;
             if (keyString.Length != 0)
             {
-                Debug.Log("gameScript" + keyString);
+//                Debug.Log("gameScript" + keyString);
                 char c = keyString[0];
                 if (isCapital(c))
                 {
@@ -929,7 +928,7 @@ public class GameScript : MonoBehaviour
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
         }
-        Debug.Log(playerI + "," + playerJ);
+//        Debug.Log(playerI + "," + playerJ);
         ControllerConnecting.tc.Write(playerI + "," + playerJ);//逆かも？
 
 
