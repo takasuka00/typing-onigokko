@@ -971,7 +971,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
 --- !u!1 &330495081
 GameObject:
@@ -1493,7 +1493,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9b60fa405b425fc4e9f690dfa4b39998, type: 2}
     - target: {fileID: 6533329216297050210, guid: 9e38efb0b594b754e9d9f5c78172a9e1, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6533329216297050210, guid: 9e38efb0b594b754e9d9f5c78172a9e1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4599,7 +4599,7 @@ Transform:
   - {fileID: 1667945658}
   - {fileID: 1402457474}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &977435115
 GameObject:
@@ -5954,7 +5954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400056, guid: e39dd657be7298d408f1a135c76c3d9a, type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 400056, guid: e39dd657be7298d408f1a135c76c3d9a, type: 3}
       propertyPath: m_LocalScale.x
@@ -9748,7 +9748,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 455938, guid: ada6fe60e74b3c84f852f19a76d76872, type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 455938, guid: ada6fe60e74b3c84f852f19a76d76872, type: 3}
       propertyPath: m_LocalScale.x
@@ -14868,8 +14868,8 @@ MonoBehaviour:
   finishScreen: {fileID: 1549342455}
   winField: {fileID: 713393320}
   loseField: {fileID: 241246493}
-  fugitiveField: {fileID: 1219795730}
-  orgaField: {fileID: 1176656166}
+  fugitiveField: {fileID: 1711908704}
+  orgaField: {fileID: 592506591}
   myname: {fileID: 0}
   enemyName: {fileID: 0}
 --- !u!4 &1751863046
@@ -14884,7 +14884,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1849957361
 GameObject:
@@ -15020,7 +15020,7 @@ Transform:
   m_Children:
   - {fileID: 179321129}
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 80, y: 0, z: 0}
 --- !u!1 &1866677538
 GameObject:
@@ -15250,7 +15250,7 @@ Transform:
   m_LocalScale: {x: 45, y: 45, z: 45}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1951070534
 GameObject:
