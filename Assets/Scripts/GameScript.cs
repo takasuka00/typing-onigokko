@@ -16,8 +16,7 @@ public class GameScript : MonoBehaviour
     public bool isPlayerFreezed = false;
     public static int FreezeTime = 3000;
 
-    public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
-    {
+    public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)> {
         { Vect.Left, (-1, 0) },
         { Vect.Down, (0, -1) },
         { Vect.Right, (1, 0) },
@@ -751,13 +750,9 @@ public class GameScript : MonoBehaviour
         minute = (int)timeLimitMinute;
         seconds = (timeLimitMinute - minute) * 60;
         _oldSeconds = 0f;
-        //     timerText = GetComponentInChildren<TextMeshProUGUI>();
-        // �v���n�u��GameObject�^�Ŏ擾
         GameObject cube = (GameObject)Resources.Load("Cube");
         GameObject exit = (GameObject)Resources.Load("CubeExit");
         GameObject clearCube = (GameObject)Resources.Load("ClearCube");
-        // �v���n�u�����ɁA�C���X�^���X�𐶐��A
-        //Instantiate(obj1, new Vector3(0.0f, 0.0f, 0.0f), Quaternion.identity);
 
         for (int i = 0; i < 19; i++)
         {
@@ -803,11 +798,6 @@ public class GameScript : MonoBehaviour
     void Update()
     {
 
-        //if (gameStatus != GameStatus.Play)
-        //    return;
-        //var c = GetKey();
-        //updateFlag = MovePlayer(selectEnglish(c));
-
 
         if (Input.anyKeyDown)
         {
@@ -825,7 +815,7 @@ public class GameScript : MonoBehaviour
                 }
                 else if (!isPlayerFreezed)
                 {
-                    Debug.Log("do you move? as fugitive");
+//                    Debug.Log("do you move? as fugitive");
                     updateFlag = MovePlayer(selectEnglish(c));
                 }
                 else
@@ -838,7 +828,6 @@ public class GameScript : MonoBehaviour
         try
         {
             TimeUpdate(Time.deltaTime);
-            //�@�l���ς�����������e�L�X�gUI���X�V
             if ((int)seconds != (int)_oldSeconds)
             {
                 timerText.text = minute.ToString("00") + ":" + ((int)seconds).ToString("00");
