@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class FugitiveScript : PlayerScript
 {
+    public GameObject orga;
     // Start is called before the first frame update
     void Start()
     {
@@ -59,7 +60,7 @@ public class FugitiveScript : PlayerScript
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.name == "SD_unitychan_generic")
+        if (other.name == orga.name)
         {
             Debug.Log("追跡者の勝利");
             gameScript.gameStatus = GameStatus.OrgaWin;
