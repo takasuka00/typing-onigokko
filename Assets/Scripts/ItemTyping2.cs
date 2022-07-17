@@ -13,14 +13,14 @@ public enum EffectType
     dispel = 2,
     automove = 3
 }
-public class ItemTyping
+public class ItemTyping2
 {
     private const int EffectN = 1;
     private ItemEffect[] itemEffects = new ItemEffect[EffectN];
     int usingItem = 0;
     private int itemWordIndex = 0;
     private bool isCoolTime = false;
-    public ItemTyping()
+    public ItemTyping2()
     {
         itemEffects[0] = new Freeze();
         // itemEffects[1] = new Bind();
