@@ -739,7 +739,7 @@ public class GameScript : MonoBehaviour
 
     void Start()
     {
-        operationUnit = ControllerConnecting.tc.part;
+//        operationUnit = ControllerConnecting.tc.part;
         startScreen.SetActive(true);
         var operationFugitive = operationUnit == StgElm.Fugitive;
         orgaField.SetActive(!operationFugitive);
