@@ -20,7 +20,6 @@ public class OrgaScript : PlayerScript
         }
         enemyI = i;
         enemyJ = j;
-        GameScript.operationUnit=ControllerConnecting.tc.part;
         if (GameScript.operationUnit == StgElm.Fugitive)
         {
             TMchange.setInvsible();

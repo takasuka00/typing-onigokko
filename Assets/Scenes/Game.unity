@@ -456,6 +456,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gameScript: {fileID: 1751863045}
   orga: {fileID: 157916649}
+  exit: {fileID: 1021089163934477841, guid: ec469196780497e4998e5f715d719938, type: 3}
 --- !u!65 &163544175
 BoxCollider:
   m_ObjectHideFlags: 0

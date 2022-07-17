@@ -4,6 +4,8 @@ using UnityEngine;
 public class FugitiveScript : PlayerScript
 {
     public GameObject orga;
+
+    public GameObject exit;
     // Start is called before the first frame update
     void Start()
     {
@@ -21,7 +23,6 @@ public class FugitiveScript : PlayerScript
 
         enemyI = i;
         enemyJ = j;
-        GameScript.operationUnit=ControllerConnecting.tc.part;
         if (GameScript.operationUnit == StgElm.Orga)
         {
             Run();
@@ -65,7 +66,7 @@ public class FugitiveScript : PlayerScript
             Debug.Log("追跡者の勝利");
             gameScript.gameStatus = GameStatus.OrgaWin;
         }
-        else if (other.name == "CubeExit(Clone)")
+        else if (other.CompareTag(exit.tag))
         {
             gameScript.gameStatus = GameStatus.FugitiveWin;
             Debug.Log("逃走者の勝利");
