@@ -38704,7 +38704,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96229ddea35c91840ad13662b0e9e2ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isPlayerFreezed: 0
   preVect: 0
   updateFlag: 0
   timeLimitMinute: 3
