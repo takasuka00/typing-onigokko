@@ -12,7 +12,7 @@ public class GameScript : MonoBehaviour
     }
     public ItemTyping2 item;
     public bool isPlayerFreezed = false;
-    public static int FreezeTime = 3000;
+    public static int FreezeTime = 3000, FreezeCT=10000;
 
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)> {
         { Vect.Left, (-1, 0) },
@@ -835,8 +835,6 @@ public class GameScript : MonoBehaviour
             }
 
             _oldSeconds = seconds;
-            // if (enemyX != 10 && enemyY != 10)
-            //     Debug.Log(enemyX + ", " + enemyY);
         }
         catch
         {
@@ -847,7 +845,7 @@ public class GameScript : MonoBehaviour
     {
         Task.Run(() =>
         {
-            Thread.Sleep(GameScript.FreezeTime);
+            Thread.Sleep(GameScript.FreezeCT);
             isPlayerFreezed = false;
         });
     }

@@ -46,8 +46,10 @@ public class ItemTyping2
 
                     Task.Run(() =>
                     {
-                        Thread.Sleep(3000);
-                        TMchange.changeText(itemEffects[usingItem].itemString, itemWordIndex, itemEffects[usingItem].color);
+                        Thread.Sleep(GameScript.FreezeTime);
+                        TMchange.changeText(itemEffects[usingItem].itemString,itemEffects[usingItem].itemString.Length-1 , 	"#FFFF00");
+                        Thread.Sleep(GameScript.FreezeCT-GameScript.FreezeTime);
+                        TMchange.changeText(itemEffects[usingItem].itemString,0, itemEffects[usingItem].color);
                         isCoolTime = false;
                     });
 
@@ -97,7 +99,7 @@ class Freeze : ItemEffect
 
         Task.Run(() =>
         {
-            Thread.Sleep(2000);
+            Thread.Sleep(GameScript.FreezeTime);
             isActivated = false;
         });
     }
