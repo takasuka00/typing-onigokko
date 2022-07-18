@@ -192,6 +192,7 @@ public class TeleCommunicator
             {
                 var strings = tmp.Split(',');
                 int p = int.Parse(strings[0]);
+                Debug.Log(strings);
 
                 if (p == (int)ConstProtcol.Freeze)
                 {

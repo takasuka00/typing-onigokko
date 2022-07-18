@@ -819,7 +819,7 @@ public class GameScript : MonoBehaviour
                 }
                 else if (!isPlayerFreezed)
                 {
-//                    Debug.Log("do you move? as fugitive");
+                    Debug.Log("do you move? as fugitive");
                     updateFlag = MovePlayer(selectEnglish(c));
                 }
                 else
@@ -939,7 +939,7 @@ public class GameScript : MonoBehaviour
             playerJ -= vectorDictionary[vect].Item2;
         }
 //        Debug.Log(playerI + "," + playerJ);
-        ControllerConnecting.tc.Write(playerI + "," + playerJ);//逆かも？
+        ControllerConnecting.tc.Write(playerI + "," + playerJ+",");//逆かも？
 
 
         return true;
