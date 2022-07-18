@@ -7,6 +7,7 @@ public class BattleAudio : MonoBehaviour
     public AudioClip audioClip,audioClip2,audioClip3,audioClip4,audioClip5;
     AudioSource audioSource,audioSource2,audioSource3,audioSource4,audioSource5;
     // Start is called before the first frame update
+    int x;
     void Start()
     {
         audioSource = gameObject.GetComponent<AudioSource>();
@@ -21,30 +22,31 @@ public class BattleAudio : MonoBehaviour
         audioSource4.clip = audioClip4;
         audioSource5.clip = audioClip5;
 
-        int x=Random.Range(1,6);
-        switch(x){
-            case 1:
-                audioSource.PlayOneShot( audioClip );
-                break;
-            case 2:
-                audioSource.PlayOneShot( audioClip2 );
-                break;
-            case 3:
-                audioSource.PlayOneShot( audioClip3 );
-                break;
-            case 4:
-                audioSource.PlayOneShot( audioClip4 );
-                break;
-            case 5:
-                audioSource.PlayOneShot( audioClip5 );
-                break;
-        }
+        x=Random.Range(1,6);
 
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        if(!audioSource.isPlaying&&!audioSource2.isPlaying&&!audioSource3.isPlaying&&!audioSource4.isPlaying&&!audioSource5.isPlaying){
+            switch(x){
+            case 1:
+                audioSource.PlayOneShot( audioClip );
+                break;
+            case 2:
+                audioSource2.PlayOneShot( audioClip2 );
+                break;
+            case 3:
+                audioSource3.PlayOneShot( audioClip3 );
+                break;
+            case 4:
+                audioSource4.PlayOneShot( audioClip4 );
+                break;
+            case 5:
+                audioSource5.PlayOneShot( audioClip5 );
+                break;
+        }
+        }
     }
 }
