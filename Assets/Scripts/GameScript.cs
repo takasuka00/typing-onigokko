@@ -817,11 +817,7 @@ public class GameScript : MonoBehaviour
                 }
                 else if (isPlayerFreezed)
                 {
-<<<<<<< HEAD
-                    updateFlag = MovePlayer(selectEnglish(c));
-=======
                     Debug.Log("in Update "+isPlayerFreezed);
->>>>>>> 442ea78a926ae24ecb367b7a512d4fe946afcd75
                 }
                 else
                 {
