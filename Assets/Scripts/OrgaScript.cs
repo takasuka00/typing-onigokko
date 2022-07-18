@@ -47,7 +47,7 @@ public class OrgaScript : PlayerScript
                 UpdateText();
                 transform.position = new Vector3(gameScript.playerI * 10 - 90, 0.0f, gameScript.playerJ * 10 - 90);
                 transform.rotation = Quaternion.Euler(0.0f, 90.0f * gameScript.playerRotation, 0.0f);
-                ControllerConnecting.tc.Write(gameScript.playerI +","+gameScript.playerJ);
+                // ControllerConnecting.tc.Write(gameScript.playerI +","+gameScript.playerJ+",");
             }
         }
         else if (GameScript.operationUnit == StgElm.Fugitive)

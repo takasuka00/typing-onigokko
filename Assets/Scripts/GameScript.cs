@@ -801,8 +801,6 @@ public class GameScript : MonoBehaviour
     }
     void Update()
     {
-
-
         if (Input.anyKeyDown)
         {
             string keyString = Input.inputString;
@@ -817,14 +815,13 @@ public class GameScript : MonoBehaviour
                         item.fillItemString(c);
                     }
                 }
-                else if (!isPlayerFreezed)
+                else if (isPlayerFreezed)
                 {
-                    Debug.Log("do you move? as fugitive");
-                    updateFlag = MovePlayer(selectEnglish(c));
+                    Debug.Log("in Update "+isPlayerFreezed);
                 }
                 else
                 {
-                    Debug.Log(isPlayerFreezed);
+                    updateFlag = MovePlayer(selectEnglish(c));
                 }
             }
         }
