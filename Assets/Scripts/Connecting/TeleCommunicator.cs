@@ -206,6 +206,7 @@ public class TeleCommunicator
                 }
                 else
                 {
+                    Debug.Log("FREEZE in interpret");
                     x = int.Parse(strings[0]);
                     y = int.Parse(strings[1]);
                 }

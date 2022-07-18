@@ -938,7 +938,6 @@ public class GameScript : MonoBehaviour
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
         }
-//        Debug.Log(playerI + "," + playerJ);
         ControllerConnecting.tc.Write(playerI + "," + playerJ+",");//逆かも？
 
 
