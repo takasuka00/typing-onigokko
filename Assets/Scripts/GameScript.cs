@@ -819,7 +819,6 @@ public class GameScript : MonoBehaviour
                 }
                 else if (!isPlayerFreezed)
                 {
-                    Debug.Log("do you move? as fugitive");
                     updateFlag = MovePlayer(selectEnglish(c));
                 }
                 else
