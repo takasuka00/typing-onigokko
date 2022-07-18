@@ -40,10 +40,15 @@ public class GameScript : MonoBehaviour
     [HideInInspector] public int playerRotation;
     [SerializeField] public GameObject startScreen;
     [SerializeField] public GameObject finishScreen;
-    [SerializeField] public GameObject winField;
-    [SerializeField] public GameObject loseField;
+    [SerializeField] public GameObject orgaWinField;
+    [SerializeField] public GameObject orgaLoseField;
+    [SerializeField] public GameObject fugitiveWinField;
+    [SerializeField] public GameObject fugitiveLoseField;
     [SerializeField] public GameObject fugitiveField;
     [SerializeField] public GameObject orgaField;
+    [SerializeField] public GameObject endFugitiveField;
+    [SerializeField] public GameObject endOrgaField;
+
 
     readonly List<List<string>> _englishList = new List<List<string>>
     {
@@ -876,10 +881,15 @@ public class GameScript : MonoBehaviour
     void GameFinish()
     {
         finishScreen.SetActive(true);
+        var isFugitive = operationUnit == StgElm.Fugitive;
         var winStatus = gameStatus == GameStatus.FugitiveWin && operationUnit == StgElm.Fugitive ||
                         gameStatus == GameStatus.OrgaWin && operationUnit == StgElm.Orga;
-        winField.SetActive(winStatus);
-        loseField.SetActive(!winStatus);
+        endOrgaField.SetActive(!isFugitive);
+        endFugitiveField.SetActive(isFugitive);
+        fugitiveWinField.SetActive(winStatus && isFugitive);
+        fugitiveLoseField.SetActive(!winStatus && isFugitive);
+        orgaWinField.SetActive(winStatus && !isFugitive);
+        orgaLoseField.SetActive(!winStatus && !isFugitive);
     }
 
     char GetKey()
