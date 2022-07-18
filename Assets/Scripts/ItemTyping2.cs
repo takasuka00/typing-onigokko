@@ -33,9 +33,9 @@ public class ItemTyping2
             if (!isCoolTime && key == itemEffects[usingItem].itemString[itemWordIndex])
             {
                 itemWordIndex++;
-                ControllerConnecting.tc.Write(ConstProtcol.Freeze + "," + usingItem);
                 if (itemWordIndex == itemEffects[usingItem].itemString.Length)
                 {
+                    ControllerConnecting.tc.Write(ConstProtcol.Freeze + "," + usingItem);
                     itemEffects[usingItem].ActivateEffect();
                     // Debug.Log(itemEffects[usingItem].itemString+"!!");
                     TMchange.changeText(itemEffects[usingItem].itemString, itemWordIndex--, itemEffects[usingItem].color);
