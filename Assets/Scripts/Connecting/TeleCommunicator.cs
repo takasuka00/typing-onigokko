@@ -188,6 +188,7 @@ public class TeleCommunicator
         {
             string tmp;
             tmp = Read();
+            Debug.Log(tmp);
             try
             {
                 var strings = tmp.Split(',');
