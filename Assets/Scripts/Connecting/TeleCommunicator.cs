@@ -45,7 +45,7 @@ public class TeleCommunicator
             ipAddress = ipHostInfo.AddressList[0];
             remoteEP = new IPEndPoint(ipAddress, 11000);
             socket = new Socket(ipAddress.AddressFamily, SocketType.Stream, ProtocolType.Tcp);
-
+            
             timeOut();
             Debug.Log("connecting... ");
             socket.Connect(remoteEP);
@@ -213,7 +213,7 @@ public class TeleCommunicator
             }
             catch (Exception ex)
             {
-                Debug.Log("Received String Error, Can't Split or parse int");
+                Debug.Log(tmp+": Received String Error, Can't Split or parse int");
                 Debug.Log(ex.ToString());
             }
         }

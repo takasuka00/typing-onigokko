@@ -801,8 +801,6 @@ public class GameScript : MonoBehaviour
     }
     void Update()
     {
-
-
         if (Input.anyKeyDown)
         {
             string keyString = Input.inputString;
