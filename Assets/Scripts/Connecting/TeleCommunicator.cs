@@ -72,8 +72,8 @@ public class TeleCommunicator
                 Console.WriteLine("既存サーバがないので、サーバを立ち上げます。");
                 Debug.Log(se.ToString());
                 Debug.Log("making server and wating client...");
-                ipHostInfo = Dns.GetHostEntry("127.0.0.1");
-                // ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
+                // ipHostInfo = Dns.GetHostEntry("127.0.0.1");
+                ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
                 ipAddress = ipHostInfo.AddressList[0];
                 // remoteEP = new IPEndPoint(ipAddress, 11000);
                 foreach (var ip in ipHostInfo.AddressList)
@@ -98,6 +98,8 @@ public class TeleCommunicator
                 string x = Read();
                 string[] strs = x.Split(',');
                 opponent = strs[0];
+                GameScript.operationUnit = part;
+
                 Debug.Log("You are " + part + " and opponent name is " + opponent);
                 return true;
             }

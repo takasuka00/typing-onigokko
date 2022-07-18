@@ -47,8 +47,8 @@ public class ControllerConnecting : MonoBehaviour
         //spaceが押されたら、sceneがConnectingFailedに変更される。
         if (Input.GetKey(KeyCode.Space))
         {
-            tc.endSocket();
             SceneManager.LoadScene("ConnectingFailed");
+            tc.endSocket();
         }
     }
     private void OnDestroy()
