@@ -192,18 +192,14 @@ public class TeleCommunicator
             try
             {
                 var strings = tmp.Split(',');
-                int p = int.Parse(strings[0]);
+                // int p = int.Parse(strings[0]);
                 Debug.Log(strings);
 
-                if (p == (int)ConstProtcol.Freeze)
+                if (strings[0] == "Freeze")
                 {
                     gameScript.isPlayerFreezed = true;
                     Debug.Log("opponent orga have used FREEZE");
                     gameScript.RecoverFreeze();
-                }
-                else if (p == (int)ConstProtcol.end)
-                {
-
                 }
                 else
                 {
