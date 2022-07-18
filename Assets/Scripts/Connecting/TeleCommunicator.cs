@@ -197,7 +197,7 @@ public class TeleCommunicator
 
                 if (strings[0] == "Freeze")
                 {
-                    gameScript.isPlayerFreezed = true;
+                    GameScript.isPlayerFreezed = true;
                     Debug.Log("opponent orga have used FREEZE");
                     gameScript.RecoverFreeze();
                 }
@@ -221,7 +221,7 @@ public class TeleCommunicator
             int p = int.Parse(strings[0]);
             if (p == (int)ConstProtcol.Freeze)
             {
-                gameScript.isPlayerFreezed = true;
+                GameScript.isPlayerFreezed = true;
             }
             else if (p == (int)ConstProtcol.end)
             {

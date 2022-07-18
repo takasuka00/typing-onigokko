@@ -13,8 +13,6 @@ public class AlphabetScript : MonoBehaviour
     private float alpha;
     private TextMeshProUGUI text;
 
-    public GameScript gameScript;
-
     // Start is called before the first frame update
     void Start()
     {
@@ -28,7 +26,7 @@ public class AlphabetScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (gameScript.isPlayerFreezed)
+        if (GameScript.isPlayerFreezed)
             text.color = Color.cyan;
         else
             text.color = Color.red;
