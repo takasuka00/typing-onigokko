@@ -815,13 +815,17 @@ public class GameScript : MonoBehaviour
                         item.fillItemString(c);
                     }
                 }
-                else if (!isPlayerFreezed)
+                else if (isPlayerFreezed)
                 {
+<<<<<<< HEAD
                     updateFlag = MovePlayer(selectEnglish(c));
+=======
+                    Debug.Log("in Update "+isPlayerFreezed);
+>>>>>>> 442ea78a926ae24ecb367b7a512d4fe946afcd75
                 }
                 else
                 {
-                    Debug.Log(isPlayerFreezed);
+                    updateFlag = MovePlayer(selectEnglish(c));
                 }
             }
         }
@@ -935,7 +939,6 @@ public class GameScript : MonoBehaviour
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;
         }
-//        Debug.Log(playerI + "," + playerJ);
         ControllerConnecting.tc.Write(playerI + "," + playerJ+",");//逆かも？
 
 
