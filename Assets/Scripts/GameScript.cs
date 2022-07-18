@@ -11,7 +11,7 @@ public class GameScript : MonoBehaviour
     {
     }
     public ItemTyping2 item;
-    public bool isPlayerFreezed = false;
+    [HideInInspector]public bool isPlayerFreezed = false;
     public static int FreezeTime = 3000;
 
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)> {
