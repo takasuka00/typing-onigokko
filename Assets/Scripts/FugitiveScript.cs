@@ -14,10 +14,10 @@ public class FugitiveScript : PlayerScript
         for (i = 0; i < gameScript.fieldSize; i++)
         {
             for (j = 0; j < gameScript.fieldSize; j++)
-                if (gameScript.fieldList[i, j] == StgElm.Fugitive)
+                if (gameScript.fieldList[GameScript.fieldNum,i, j] == StgElm.Fugitive)
                     break;
 
-            if (j < gameScript.fieldSize && gameScript.fieldList[i, j] == StgElm.Fugitive)
+            if (j < gameScript.fieldSize && gameScript.fieldList[GameScript.fieldNum,i, j] == StgElm.Fugitive)
                 break;
         }
 
