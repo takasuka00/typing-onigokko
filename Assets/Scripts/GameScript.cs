@@ -7,16 +7,15 @@ using System.Threading;
 
 public class GameScript : MonoBehaviour
 {
-    public GameScript()
-    {
-    }
+
     public ItemTyping2 item;
 
     public static bool isPlayerFreezed = false;
-    public static int FreezeTime = 3000, FreezeCT=10000;
+    public static int FreezeTime = 3000, FreezeCT = 10000;
+    public static int fieldNum = 0;
 
-
-    public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)> {
+    public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
+    {
         { Vect.Left, (-1, 0) },
         { Vect.Down, (0, -1) },
         { Vect.Right, (1, 0) },
@@ -31,8 +30,8 @@ public class GameScript : MonoBehaviour
     public readonly int interval = 10;
     public readonly int fieldSize = 19;
     public static StgElm operationUnit = StgElm.None;
-    [HideInInspector][SerializeField] private int minute;
-    [HideInInspector][SerializeField] private float seconds;
+    [HideInInspector] [SerializeField] private int minute;
+    [HideInInspector] [SerializeField] private float seconds;
     private float _oldSeconds;
     public TextMeshProUGUI timerText;
     [HideInInspector] public bool isTeleCommunicatorBreakFlag = true;
@@ -377,6 +376,7 @@ public class GameScript : MonoBehaviour
 
     private Vect _nowVect = Vect.None;
     private GameStatus _gameStatus;
+
     public GameStatus gameStatus
     {
         get => _gameStatus;
@@ -385,7 +385,8 @@ public class GameScript : MonoBehaviour
             _gameStatus = value;
             if (value == GameStatus.FugitiveWin || value == GameStatus.OrgaWin)
             {
-                Debug.Log("you are " + ControllerConnecting.tc.part + "and  opponent name is " + TeleCommunicator.opponent);
+                Debug.Log("you are " + ControllerConnecting.tc.part + "and  opponent name is " +
+                          TeleCommunicator.opponent);
                 GameFinish();
             }
         }
@@ -540,7 +541,7 @@ public class GameScript : MonoBehaviour
         return Vect.None;
     }
 
-    public StgElm[,] fieldList = new StgElm[19, 19]
+    public StgElm[,,] fieldList = new StgElm[1, 19, 19]{
     {
         {
             StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
@@ -548,7 +549,8 @@ public class GameScript : MonoBehaviour
             StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
         },
         {
-            StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
+            StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.None,
             StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
             StgElm.None, StgElm.None, StgElm.Block
         },
@@ -588,8 +590,10 @@ public class GameScript : MonoBehaviour
             StgElm.None, StgElm.Block, StgElm.Block
         },
         {
-            StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block,
-            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
+            StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None,
+            StgElm.Block,
+            StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None,
+            StgElm.Block,
             StgElm.Block, StgElm.Block, StgElm.Block
         },
         {
@@ -637,108 +641,9 @@ public class GameScript : MonoBehaviour
             StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
             StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block, StgElm.Block
         }
-    };
-    // public StgElm[,] fieldList = new StgElm[19, 19]
-    // {
-    //     {
-    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
-    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
-    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.Block, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Exit, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.Block, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
-    //         StgElm.Block, StgElm.None, StgElm.Orga, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-    //         StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.Block, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-    //         StgElm.None, StgElm.None, StgElm.Block
-    //     },
-    //     {
-    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
-    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block,
-    //         StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
-    //     }
-    // };
+    } };
 
-    // Use this for initialization
-    [SerializeField] TextMeshProUGUI myname;
+[SerializeField] TextMeshProUGUI myname;
     [SerializeField] TextMeshProUGUI enemyName;
 
     void Start()
@@ -764,7 +669,7 @@ public class GameScript : MonoBehaviour
         {
             for (int j = 0; j < 19; j++)
             {
-                switch (fieldList[i, j])
+                switch (fieldList[fieldNum,i, j])
                 {
                     case StgElm.Block:
                         Instantiate(cube, new Vector3(i * interval - 90, 5.0f, j * interval - 90), Quaternion.identity);
@@ -792,7 +697,7 @@ public class GameScript : MonoBehaviour
                         break;
                 }
 
-                if (fieldList[i, j] != StgElm.Block)
+                if (fieldList[fieldNum,i, j] != StgElm.Block)
                 {
                     Instantiate(clearCube, new Vector3(i * interval - 90, 5.0f, j * interval - 90), Quaternion.identity);
                 }
@@ -930,7 +835,7 @@ public class GameScript : MonoBehaviour
             playerI = fieldSize - 1;
         if (playerJ >= fieldSize)
             playerJ = fieldSize - 1;
-        if (fieldList[playerI, playerJ] == StgElm.Block)
+        if (fieldList[fieldNum,playerI, playerJ] == StgElm.Block)
         {
             playerI -= vectorDictionary[vect].Item1;
             playerJ -= vectorDictionary[vect].Item2;

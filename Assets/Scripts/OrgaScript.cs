@@ -12,10 +12,10 @@ public class OrgaScript : PlayerScript
         for (i = 0; i < gameScript.fieldSize; i++)
         {
             for (j = 0; j < gameScript.fieldSize; j++)
-                if (gameScript.fieldList[i, j] == StgElm.Orga)
+                if (gameScript.fieldList[GameScript.fieldNum,i, j] == StgElm.Orga)
                     break;
 
-            if (j < gameScript.fieldSize && gameScript.fieldList[i, j] == StgElm.Orga)
+            if (j < gameScript.fieldSize && gameScript.fieldList[GameScript.fieldNum,i, j] == StgElm.Orga)
                 break;
         }
         enemyI = i;

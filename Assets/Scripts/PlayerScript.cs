@@ -53,7 +53,7 @@ public class PlayerScript : MonoBehaviour
                     enemyI = 17;
                 if (enemyJ > 18)
                     enemyJ = 17;
-                if (gameScript.fieldList[enemyI, enemyJ] == StgElm.Block || gameScript.item.getFreezeActivate())
+                if (gameScript.fieldList[GameScript.fieldNum,enemyI, enemyJ] == StgElm.Block || gameScript.item.getFreezeActivate())
                 {
                     enemyI = preX;
                     enemyJ = preY;
