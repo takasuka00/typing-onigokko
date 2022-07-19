@@ -7,6 +7,8 @@ using System.Text;
 using System.Threading;
 using System.Net;
 using System.Threading.Tasks;
+using Random = System.Random;
+
 // server役の時 自分の名前, 相手の役職で送る。
 public class TeleCommunicator
 {
@@ -63,7 +65,7 @@ public class TeleCommunicator
             opponent = strs[0];
             part = (strs[1] == "Fugitive" ? StgElm.Fugitive : StgElm.Orga);
             Write(name + "," + part);
-            
+            GameScript.fieldNum = int.Parse(strs[2]);
             GameScript.operationUnit = part;
             Debug.Log("You are " + part + " and opponent name is " + opponent);
             return true;
@@ -99,12 +101,14 @@ public class TeleCommunicator
                 Debug.Log("succes connection as server");
 
                 StgElm oppPart = getOpponentPartAndSetMyPart();
-                Write(TeleCommunicator.name + "," + oppPart);
+                Random r = new Random();
+                GameScript.fieldNum = r.Next(0,GameScript.NumOfField);
+                Write(name + "," + oppPart + "," + GameScript.fieldNum);
                 string x = Read();
                 string[] strs = x.Split(',');
                 opponent = strs[0];
                 GameScript.operationUnit = part;
-
+                
                 Debug.Log("You are " + part + " and opponent name is " + opponent);
                 return true;
             }
