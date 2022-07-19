@@ -11,8 +11,10 @@ public class GameScript : MonoBehaviour
 
     public static bool isPlayerFreezed = false;
     public static int FreezeTime = 3000, FreezeCT = 10000;
-    public static int fieldNum = 0;
-    public const int NumOfField = 1;
+    public static int fieldNum = 3;
+
+    public const int NumOfField = 8;
+
     //ここにfieldの最大個数を入れるよ!!!!!
     public readonly Dictionary<Vect, (int, int)> vectorDictionary = new Dictionary<Vect, (int, int)>
     {
@@ -400,129 +402,178 @@ public class GameScript : MonoBehaviour
     }
 
     //ここの末尾にfieldを追加していくよ!!!!!
-    public readonly StgElm[,,] fieldList = new StgElm[NumOfField, 19, 19]{
+    public readonly StgElm[,,] fieldList = new StgElm[NumOfField, 19, 19]
+    {
         {
-            {
-                StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
-                StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
-                StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,
-                StgElm.None,
-                StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-                StgElm.None, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
-                StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
-                StgElm.None,
-                StgElm.None, StgElm.Block, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.Block,
-                StgElm.Block, StgElm.None, StgElm.Exit
-            },
-            {
-                StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None,
-                StgElm.Block,
-                StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None,
-                StgElm.None,
-                StgElm.Block, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None,
-                StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None,
-                StgElm.Block, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-                StgElm.Block,
-                StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-                StgElm.Block,
-                StgElm.Block, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None,
-                StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-                StgElm.Block,
-                StgElm.None, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,
-                StgElm.None,
-                StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None, StgElm.Block, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None,
-                StgElm.Block,
-                StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None,
-                StgElm.Block,
-                StgElm.Block, StgElm.Block, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.Block, StgElm.Orga, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-                StgElm.None,
-                StgElm.None, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
-                StgElm.None,
-                StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None,
-                StgElm.Block, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.Block, StgElm.None,
-                StgElm.None,
-                StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block,
-                StgElm.None,
-                StgElm.None, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,
-                StgElm.None,
-                StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.Block,
-                StgElm.None, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,
-                StgElm.None,
-                StgElm.None, StgElm.Block, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None,
-                StgElm.None,
-                StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-                StgElm.None,
-                StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,
-                StgElm.Block,
-                StgElm.Block, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,
-                StgElm.None, StgElm.None, StgElm.Block
-            },
-            {
-                StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
-                StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,
-                StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block, StgElm.Block
+            {StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block },
+            {StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,StgElm.None, StgElm.None, StgElm.Block },
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None,StgElm.None, StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.Block,StgElm.Block, StgElm.None, StgElm.Exit},
+            {StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None,StgElm.Block,StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None,StgElm.None,StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,StgElm.None,StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,StgElm.None,StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,StgElm.Block,StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,StgElm.Block,StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,StgElm.None,StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,StgElm.Block,StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,StgElm.None,StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.Block, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None,StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None,StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.Block, StgElm.Orga, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,StgElm.None,StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None,StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,StgElm.None,StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.Block, StgElm.None,StgElm.None,StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block,StgElm.None,StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block,StgElm.None,StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.Block,StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None,StgElm.None, StgElm.Block, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None,StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,StgElm.None,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,StgElm.Block,StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block, StgElm.Block
             }
         },
+        {
+            {StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block},
+            {StgElm.Block, StgElm.Fugitive, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Exit},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None,StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.Block, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.Block, StgElm.Orga, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block,StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.Block, StgElm.Block, StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block, StgElm.None,StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block, StgElm.None, StgElm.None,StgElm.None, StgElm.Block, StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.Block,StgElm.None, StgElm.Block, StgElm.None, StgElm.Block, StgElm.Block},
+            {StgElm.Block, StgElm.None, StgElm.Block, StgElm.None, StgElm.None, StgElm.None, StgElm.Block,StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None, StgElm.None,StgElm.None, StgElm.None, StgElm.None, StgElm.Block},
+            {StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block, StgElm.Block,StgElm.Block, StgElm.Exit, StgElm.Block, StgElm.Block, StgElm.Block
+            }
+        },
+        {
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Exit,StgElm.Block,StgElm.Block,StgElm.Block},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Orga,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Exit,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Fugitive,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+},
+        {
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Exit,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Orga,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Exit,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Fugitive,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+},
+        {
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Fugitive,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Exit,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Orga,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Exit,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+},
+        {
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Fugitive,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Exit,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Orga,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Exit,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+},
+        {
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Exit,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Orga,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Exit,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Fugitive,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+},
+        {
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Exit,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Orga,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.Block,StgElm.None,StgElm.Exit,},
+{StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Fugitive,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,StgElm.None,StgElm.None,StgElm.None,StgElm.Block,},
+{StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,StgElm.Block,},
+},
     };
 
 
@@ -775,6 +826,7 @@ public class GameScript : MonoBehaviour
 
         return Vect.None;
     }
+
     public void RecoverFreeze()
     {
         Task.Run(() =>
