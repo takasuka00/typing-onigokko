@@ -847,7 +847,7 @@ public class GameScript : MonoBehaviour
     {
         Task.Run(() =>
         {
-            Thread.Sleep(GameScript.FreezeCT);
+            Thread.Sleep(GameScript.FreezeTime);
             isPlayerFreezed = false;
         });
     }

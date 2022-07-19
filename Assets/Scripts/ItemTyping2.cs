@@ -47,7 +47,7 @@ public class ItemTyping2
                     Task.Run(() =>
                     {
                         Thread.Sleep(GameScript.FreezeTime);
-                        TMchange.changeText(itemEffects[usingItem].itemString,itemEffects[usingItem].itemString.Length-1 , 	"#FFFF00");
+                        TMchange.changeText(itemEffects[usingItem].itemString,itemEffects[usingItem].itemString.Length , 	"#FFFF00");
                         Thread.Sleep(GameScript.FreezeCT-GameScript.FreezeTime);
                         TMchange.changeText(itemEffects[usingItem].itemString,0, itemEffects[usingItem].color);
                         isCoolTime = false;
