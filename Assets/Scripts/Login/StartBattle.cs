@@ -96,6 +96,9 @@ public class StartBattle : MonoBehaviour
             audioSource.PlayOneShot( audioClip );
             File.WriteAllText("ip_text.txt", ip_text);
             TeleCommunicator.name = name;
+            if(ip_text==""){
+                TeleCommunicator.asServer=true;
+            }
             SceneManager.LoadScene ("ConnectingScene");
             //SceneManager.LoadScene("ConnectingScene");
         }

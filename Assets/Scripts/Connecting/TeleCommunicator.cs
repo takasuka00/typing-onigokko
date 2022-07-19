@@ -12,6 +12,7 @@ public class TeleCommunicator
 {
     public static bool allThreadbreak = false;
     public static bool isDebugMode = false;
+    public static bool asServer=false;
     // IPHostEntry ipHostInfo = Dns.GetHostEntry(Dns.GetHostName());
     IPHostEntry ipHostInfo;
     IPAddress ipAddress;
@@ -39,6 +40,10 @@ public class TeleCommunicator
         // 接続する。失敗するとエラーで落ち、サーバ側として機能
         try // as client
         {
+            if(asServer){
+                Debug.Log("go server work");
+                throw new SocketException();
+            }
             string ipAddressString = File.ReadAllLines("ip_text.txt")[0];
             Debug.Log("try connecting " + ipAddressString);
             ipHostInfo = Dns.GetHostEntry(ipAddressString);
